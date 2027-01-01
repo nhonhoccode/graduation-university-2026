@@ -1,0 +1,11 @@
+name = "duanbimat-telegram"
+main = "workers/telegram-dispatcher.js"
+compatibility_date = "2026-10-01"
+workers_dev = false
+[triggers]
+crons = ["* * * * *"]
+[[d1_databases]]
+binding = "DB"
+database_name = "duanbimat"
+# Dùng cùng database_id của wrangler.toml.
+database_id = "THAY-BANG-D1-DATABASE-ID-THAT"

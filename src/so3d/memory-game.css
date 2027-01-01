@@ -1,0 +1,239 @@
+.memory-game,
+.memory-game * { box-sizing: border-box; }
+.memory-game [hidden] { display: none !important; }
+
+.memory-game {
+  width: 100%;
+  color: #243044;
+  border: 2px solid #173b76;
+  background: #fffaf0;
+  box-shadow: 0 7px 0 #cbbd9e;
+  font-family: "Be Vietnam Pro", sans-serif;
+}
+.memory-game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: clamp(16px, 4vw, 25px);
+  color: #fffaf0;
+  background: #173b76;
+  border-bottom: 3px solid #e7bd53;
+}
+.memory-game-heading { min-width: 0; }
+.memory-game-eyebrow {
+  color: #f3dc8e;
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .17em;
+}
+.memory-game-heading h2 {
+  margin: 5px 0 4px;
+  font: 400 clamp(2rem, 8vw, 3rem)/1 "Be Vietnam Pro", "Be Vietnam Pro", sans-serif;
+  letter-spacing: .03em;
+}
+.memory-game-heading p { margin: 0; color: #dce8f4; font-size: .87rem; line-height: 1.4; }
+.memory-game-header-mark {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 66px;
+  aspect-ratio: 1;
+  border: 2px solid #f3dc8e;
+  border-radius: 8px;
+  color: #173b76;
+  background: #f3dc8e;
+  box-shadow: 5px 5px 0 #0e2a54;
+  font-size: 2.9rem;
+  transform: rotate(9deg);
+}
+.memory-game-body { padding: clamp(14px, 3.5vw, 24px); }
+.memory-game-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 13px;
+}
+.memory-game-best {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  color: #173b76;
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+.memory-game-best-value { font-size: .87rem; letter-spacing: normal; font-variant-numeric: tabular-nums; }
+.memory-game-hint { margin: 0; color: #5e655d; font-size: .78rem; line-height: 1.35; }
+.memory-game-console {
+  padding: clamp(11px, 3vw, 20px);
+  border: 2px solid #092a55;
+  background: #0e2a54;
+  box-shadow: 4px 4px 0 #c5b89e;
+}
+.memory-game-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.memory-game-stat {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 7px 9px;
+  border: 1px solid #6384ae;
+  background: #183b70;
+  color: #dce8f4;
+}
+.memory-game-stat > span { font-size: .6rem; font-weight: 800; letter-spacing: .13em; }
+.memory-game-stat-value { color: #fffaf0; font: 400 clamp(1.45rem, 6vw, 2rem)/1 "Be Vietnam Pro", "Be Vietnam Pro", sans-serif; font-variant-numeric: tabular-nums; }
+.memory-game-progress { display: flex; gap: 5px; margin: 12px 0 14px; }
+.memory-game-progress-piece {
+  height: 5px;
+  flex: 1;
+  border-radius: 9px;
+  background: #41618c;
+  transition: background .25s ease, box-shadow .25s ease;
+}
+.memory-game-progress-piece.is-filled { background: #f3dc8e; box-shadow: 0 0 12px rgb(243 220 142 / .5); }
+.memory-game-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(7px, 1.7vw, 11px);
+  width: min(100%, 445px);
+  margin: 0 auto;
+  perspective: 900px;
+}
+.memory-game-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5 / 6;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.memory-game-card:disabled { cursor: default; }
+.memory-game-card-inner {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-style: preserve-3d;
+  transition: transform .38s cubic-bezier(.2, .8, .2, 1);
+}
+.memory-game-card.is-revealed .memory-game-card-inner { transform: rotateY(180deg); }
+.memory-game-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 7px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.memory-game-face-back {
+  border: 2px solid #f3dc8e;
+  background:
+    radial-gradient(circle at 15% 18%, #5e88b6 0 2px, transparent 3px),
+    radial-gradient(circle at 86% 78%, #5e88b6 0 2px, transparent 3px),
+    #28558f;
+  box-shadow: inset 0 0 0 4px #28558f, inset 0 0 0 5px #9db5d1, 0 4px 0 #061e3d;
+  color: #f3dc8e;
+}
+.memory-game-card-emblem { font: 400 clamp(2rem, 8vw, 3.5rem)/1 "Be Vietnam Pro", "Be Vietnam Pro", sans-serif; transform: rotate(-8deg); }
+.memory-game-face-front {
+  gap: 3px;
+  padding: 4px;
+  transform: rotateY(180deg);
+  border: 2px solid #e4c365;
+  background: #fff3cb;
+  box-shadow: inset 0 0 0 4px rgb(255 255 255 / .55), 0 4px 0 #061e3d;
+  color: #174273;
+}
+.memory-game-glyph { font: 400 clamp(2.1rem, 8vw, 3.8rem)/1 "Be Vietnam Pro", system-ui, sans-serif; }
+.memory-game-symbol-name { max-width: 100%; overflow: hidden; color: #263d5c; font-size: clamp(.55rem, 2vw, .72rem); font-weight: 750; text-overflow: ellipsis; white-space: nowrap; }
+.memory-game-card[data-symbol='heart'] .memory-game-face-front { background: #ffe2dc; border-color: #e6a59e; color: #b94958; }
+.memory-game-card[data-symbol='sun'] .memory-game-face-front { background: #ffe5a9; border-color: #efbd5d; color: #bd7221; }
+.memory-game-card[data-symbol='music'] .memory-game-face-front { background: #e4e0fa; border-color: #aaa0d8; color: #6555a3; }
+.memory-game-card[data-symbol='diamond'] .memory-game-face-front { background: #daf2e7; border-color: #8fc7ad; color: #207d63; }
+.memory-game-card[data-symbol='moon'] .memory-game-face-front { background: #dceafb; border-color: #9cb9e3; color: #315c9a; }
+.memory-game-card.is-matched .memory-game-face-front { box-shadow: inset 0 0 0 4px rgb(255 255 255 / .6), 0 0 0 3px #88d6af, 0 4px 0 #061e3d; }
+.memory-game-card.is-matched .memory-game-face-front::after {
+  content: '✓';
+  position: absolute;
+  top: 4px;
+  right: 5px;
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #12764d;
+  color: #fff;
+  font: 800 .7rem/1 "Be Vietnam Pro", sans-serif;
+}
+.memory-game-status { min-height: 2.6em; margin: 15px 0 11px; color: #f3e8c9; font-size: .87rem; font-weight: 650; line-height: 1.35; text-align: center; }
+.memory-game-result {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid #e7c66c;
+  background: #f3dc8e;
+  color: #173b76;
+  font-size: .88rem;
+  font-weight: 750;
+  line-height: 1.4;
+  text-align: center;
+}
+.memory-game-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 9px; margin: 0 0 14px; }
+.memory-game-actions button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 2px solid #f3dc8e;
+  border-bottom-width: 4px;
+  border-radius: 4px;
+  font: 750 .9rem/1.2 "Be Vietnam Pro", sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.memory-game-control { background: #f3dc8e; color: #173b76; }
+.memory-game-replay { background: transparent; color: #f3dc8e; }
+.memory-game :is(button):focus-visible { outline: 3px solid #65d6a0; outline-offset: 3px; }
+@media (hover: hover) {
+  .memory-game-card:not(:disabled):hover .memory-game-face-back { background-color: #3971ad; }
+  .memory-game-control:hover { background: #ffebac; }
+  .memory-game-replay:hover { background: #234576; }
+}
+@media (max-width: 360px) {
+  .memory-game-header-mark { width: 46px; font-size: 2.1rem; }
+  .memory-game-stat { padding: 6px; }
+  .memory-game-stat > span { font-size: .55rem; letter-spacing: .07em; }
+  .memory-game-symbol-name { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .memory-game-card-inner, .memory-game-progress-piece { transition: none; }
+}
+
+/* Quân bài giữ nguyên vị trí; chỉ hai mặt thẻ chuyển động. */
+.memory-game{border-width:1px;box-shadow:none}
+.memory-game-header{border-bottom-width:1px}.memory-game-heading h2{font:500 clamp(1.85rem,6vw,2.6rem)/1.1 "Be Vietnam Pro", system-ui, sans-serif;letter-spacing:-.03em}
+.memory-game-header-mark{width:48px;border-width:1px;border-radius:4px;box-shadow:none;font-size:2rem;transform:rotate(6deg)}
+.memory-game-console{border:0;box-shadow:none;border-radius:4px;background:#173455}
+.memory-game-stat{border-color:#4b6480;background:transparent;border-radius:2px}.memory-game-stat-value{font:600 clamp(1.4rem,5vw,1.9rem)/1.15 "Be Vietnam Pro",sans-serif;letter-spacing:-.03em}
+.memory-game-progress-piece.is-filled{box-shadow:none}
+.memory-game-card{transition:opacity .18s;isolation:isolate}.memory-game-card-inner{transition:transform .26s cubic-bezier(.22,.7,.22,1),opacity .18s;transform:rotateY(0deg)}
+.memory-game-face-back{border:1px solid #c4ad70;box-shadow:inset 0 0 0 4px #28558f,inset 0 0 0 5px #7b9bbc;color:#f3dc8e}
+.memory-game-face-front{border-width:1px;box-shadow:inset 0 0 0 3px #ffffff55}
+.memory-game-symbol-name{font-size:clamp(.57rem,1.8vw,.72rem);font-weight:500;white-space:normal;text-overflow:clip;line-height:1.25}
+.memory-game-card.is-matched .memory-game-face-front{box-shadow:inset 0 0 0 2px #5e9f79;animation:memory-found .32s ease-out}
+.memory-game-card.is-matched .memory-game-face-front::after{width:16px;height:16px;font-size:10px;top:4px;right:4px}
+.memory-game-card[aria-disabled=true]{cursor:default}.memory-game-actions button{border-width:1px;border-radius:3px;transition:background-color .15s}
+.memory-game-status{font-size:12px;font-weight:500;line-height:1.6;margin-bottom:4px}
+.memory-game-board{position:relative}.memory-game.is-paused .memory-game-card-inner{opacity:.12}
+.memory-game.is-paused .memory-game-board::after{content:'Đã tạm dừng';position:absolute;left:0;right:0;top:45%;text-align:center;color:#f3dc8e;font:500 18px "Be Vietnam Pro", system-ui, sans-serif;pointer-events:none}
+.game-hub-panel:has(.memory-game){padding:0}
+@keyframes memory-found{from{opacity:.65}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.memory-game-card-inner,.memory-game-card,.memory-game-actions button{transition:none}.memory-game-card.is-matched .memory-game-face-front{animation:none}}

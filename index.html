@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <link rel="preload" href="/fonts/BeVietnamPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="only light">
+  <meta name="theme-color" content="#1c1815">
+  <title>Sổ lưu bút, hẹn nhau ngày 25.11</title>
+  <meta name="description" content="Thiệp mời lễ tốt nghiệp ngày 25/11/2026, kẹp trong một cuốn sổ lưu bút.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sổ lưu bút, hẹn nhau ngày 25.11">
+  <meta property="og:description" content="Thiệp mời lễ tốt nghiệp ngày 25/11/2026, kẹp trong một cuốn sổ lưu bút.">
+  <meta property="og:image" content="/og.png">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="/src/so3d/style.css">
+  <link rel="stylesheet" href="/src/styles/experience.css">
+</head>
+<body>
+  <canvas id="canh" aria-hidden="true"></canvas>
+
+  <header class="tren">
+    <p class="chu-so">Sổ lưu bút của Nhơn</p>
+    <p class="dem" id="dem" aria-live="polite"></p>
+  </header>
+
+  <section class="mo" id="mo">
+    <div class="thu-nho">
+      <img class="thu-nv" src="/nv/chao.webp" alt="" width="560" height="560">
+      <h1 class="thu-gui" id="thu-gui">Gửi bạn,</h1>
+      <p class="thu-than" id="mo-cau"></p>
+      <p class="thu-ky" id="thu-ky">Nhơn</p>
+    </div>
+    <button class="nut" id="nut-mo" type="button" disabled>Đang mở sổ…</button>
+    <div class="mo-lua-chon"><a class="lien" id="bo-qua" href="#">Xem thiệp ngay</a><a class="lien" id="mo-map-3d" href="/san-truong.html">Khám phá map 3D</a></div>
+  </section>
+
+  <p class="goi-y" id="goi-y" hidden></p>
+  <p class="loa" id="loa" role="status" hidden></p>
+  <div class="loe" id="loe" aria-hidden="true"></div>
+  <section class="book-map-layer" id="book-map-layer" aria-label="Hành trình trong sổ" hidden>
+    <iframe id="book-map-frame" title="Khuôn viên IUH trong cuốn sổ" allow="autoplay"></iframe>
+    <div class="book-map-loading" id="book-map-loading" role="status">
+      <div><p id="book-map-message">Đang mở khuôn viên trong sổ…</p><button type="button" id="book-map-cancel">Trở về sổ</button></div>
+    </div>
+  </section>
+  <div class="huong" id="huong" aria-hidden="true" hidden>➜</div>
+  <div class="phim" id="phim" role="group" aria-label="Điều khiển di chuyển" hidden>
+    <button type="button" data-huong="up" aria-label="Đi lên">▲</button>
+    <button type="button" data-huong="left" aria-label="Sang trái">◀</button>
+    <button type="button" data-huong="right" aria-label="Sang phải">▶</button>
+    <button type="button" data-huong="down" aria-label="Đi xuống">▼</button>
+  </div>
+  <nav class="duoi" id="duoi" hidden>
+    <button class="nut nut-lui" id="nut-lui" type="button" aria-label="Trang trước">‹</button>
+    <button class="nut" id="nut-tiep" type="button">Lật tiếp</button>
+    <a class="lien" id="toi-thiep" href="#">Xem thiệp</a>
+    <a class="lien" id="vao-san" href="/san-truong.html" hidden>Vào lại sân trường</a>
+  </nav>
+
+  <nav class="cuoi" id="cuoi" hidden>
+    <button class="nut" id="nut-chinh" type="button">Mở thiệp</button>
+    <button class="nut nut-phu" id="nut-hai" type="button">Gửi lời chúc</button>
+    <a class="lien" id="chi-duong" href="#" target="_blank" rel="noopener">Chỉ đường</a>
+    <a class="lien" id="doc-lai" href="#">Đọc lại từ đầu</a>
+    <a class="lien" id="vao-san-cuoi" href="/san-truong.html" hidden>Vào lại sân trường</a>
+  </nav>
+
+  <dialog class="tam" id="tam" aria-label="Thiệp mời, trò chơi và lời chúc">
+    <header class="tam-masthead">
+      <div class="tam-header">
+        <button class="tam-brand" id="ve-thiep" type="button" aria-label="Mở thiệp mời của Nhơn">
+          <strong id="header-owner">Nhơn.</strong>
+          <span class="tam-brand-note">Hẹn nhau ngày tốt nghiệp.</span>
+          <span class="tam-brand-date" id="header-mobile-date">25.11.2026 · IUH</span>
+        </button>
+        <time class="tam-date" id="header-date" datetime="2026-11-25"><span id="header-day">25.11</span><span id="header-time">2026 · 8h30 sáng</span></time>
+      </div>
+    </header>
+    <div class="tam-dau">
+      <div class="tam-toolbar">
+        <nav class="tam-links" aria-label="Các phần trong thiệp">
+          <button class="tam-nav" id="mo-thiep" type="button" aria-current="location">Thiệp mời</button>
+          <button class="tam-nav" id="mo-game" type="button">Trò chơi</button>
+          <button class="tam-nav" id="mo-luu-but" type="button">Lưu bút</button>
+        </nav>
+        <button class="tam-attend" id="du-le" type="button" disabled><span id="du-le-label">Đang chuẩn bị…</span><span class="tam-attend-mobile" aria-hidden="true">Vào E4</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+    <div class="trang-thiep" id="tam-noi"></div>
+  </dialog>
+
+  <section class="thuong" id="thuong" hidden></section>
+  <noscript><p class="thuong">Trình duyệt đang tắt JavaScript nên chưa mở được sổ. Bật JavaScript rồi tải lại trang nha.</p></noscript>
+
+  <script type="module" src="/src/so3d/main.js"></script>
+</body>
+</html>

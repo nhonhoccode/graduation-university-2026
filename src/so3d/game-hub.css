@@ -1,0 +1,68 @@
+.game-hub,
+.game-hub * { box-sizing: border-box; }
+
+.game-hub {
+  width: min(100%, 640px);
+  margin: 10px auto 0;
+  scroll-margin-top: 82px;
+  border: 2px solid #173b76;
+  background: #fffaf0;
+  color: #2b2622;
+  box-shadow: 0 8px 0 #c9bda9, 0 15px 28px rgb(43 38 34 / .15);
+}
+.game-hub-head { padding: 23px 24px 17px; }
+.game-hub-kicker {
+  margin: 0 0 4px;
+  color: #0f7d45;
+  font: 700 .75rem/1.2 "Be Vietnam Pro", sans-serif;
+  letter-spacing: .13em;
+}
+.game-hub-head h2 {
+  margin: 0;
+  color: #173b76;
+  font: 400 clamp(2rem, 7vw, 3rem)/1.05 "Be Vietnam Pro", "Be Vietnam Pro", sans-serif;
+}
+.game-hub-intro { max-width: 52ch; margin: 9px 0 0; color: #4d4641; font-size: .9375rem; line-height: 1.5; }
+.game-hub-modes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  padding: 0 24px 22px;
+}
+.game-hub-mode {
+  display: grid;
+  justify-items: start;
+  align-content: center;
+  gap: 2px;
+  min-width: 0;
+  min-height: 96px;
+  padding: 9px 12px;
+  border: 2px solid #173b76;
+  background: #f7f0df;
+  color: #173b76;
+  text-align: left;
+  font-family: "Be Vietnam Pro", sans-serif;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #a7a6a2;
+}
+.game-hub-mode[aria-pressed="true"] { background: #173b76; color: #fffaf0; box-shadow: 0 4px 0 #0d2344; }
+.game-hub-mode-icon { font-size: 1.375rem; line-height: 1; }
+.game-hub-mode strong { font-size: .9375rem; line-height: 1.2; }
+.game-hub-mode small { font-size: .75rem; line-height: 1.2; opacity: .8; }
+.game-hub-panel { min-width: 0; padding: 24px; border-top: 2px solid #173b76; background: #f8f1e5; }
+.game-hub .arcade-game { width: 100%; margin: 0; border: 0; box-shadow: none; }
+.game-hub .arcade-game-summary { display: none; }
+.game-hub .arcade-game-body { padding: 0; }
+.game-hub .memory-game { border: 0; box-shadow: none; }
+.game-hub :is(button, summary):focus-visible { outline: 3px solid #0f7d45; outline-offset: 3px; }
+@media (hover: hover) {
+  .game-hub-mode:hover:not([aria-pressed="true"]) { background: #f3dc8e; }
+}
+@media (max-width: 360px) {
+  .game-hub-head { padding: 17px 15px 15px; }
+  .game-hub-modes { gap: 6px; padding: 0 15px 16px; }
+  .game-hub-mode { min-height: 92px; padding: 7px; }
+  .game-hub-mode strong { font-size: .8125rem; }
+  .game-hub-mode small { font-size: .6875rem; }
+  .game-hub-panel { padding: 15px; }
+}

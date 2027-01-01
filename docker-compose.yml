@@ -1,0 +1,65 @@
+name: duanbimat
+
+services:
+  # Cuốn thiệp + toàn bộ /api/*. Chỉ nghe trên 127.0.0.1 của máy anh:
+  # ống cloudflared đi vào qua mạng nội bộ của compose, không cần hở ra LAN.
+  thiep:
+    build: .
+    image: duanbimat:local
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:8788:8788'
+    volumes:
+      # Lưu bút, RSVP, danh sách thiệp, thống kê — tất cả nằm ở đây.
+      # Volume có tên nên `docker compose down` KHÔNG mất. Chỉ `down -v` mới xoá.
+      - d1:/data
+      - ./.dev.vars:/app/.dev.vars:ro
+      # dist/ mount từ máy thay vì chỉ dùng bản nướng trong ảnh: thêm khách bằng
+      # `npm run quan-ly` → Lưu và build là link /m/<mã>/ mới có hiệu lực ngay,
+      # không phải build lại ảnh Docker. Ảnh vẫn nướng sẵn dist nên bỏ dòng này
+      # container vẫn chạy được một mình.
+      - ./dist:/app/dist:ro
+      # migrations/ cũng mount: nó được nướng vào ảnh, nên thêm một migration mà không build lại
+      # ảnh thì container vẫn chạy bản cũ và lặng lẽ báo "No migrations to apply".
+      - ./migrations:/app/migrations:ro
+      # functions/ cũng vậy. Không mount thì sửa endpoint xong vẫn thấy hành vi cũ, mà không có
+      # dấu hiệu nào báo — kiểu lỗi tốn cả buổi để nhận ra.
+      - ./functions:/app/functions:ro
+    healthcheck:
+      test: ['CMD', 'node', '-e', "fetch('http://127.0.0.1:8788/').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+
+  # Cách 1 — ống nhanh, không cần tên miền, KHÔNG cần tài khoản.
+  #   docker compose --profile nhanh up -d
+  # URL *.trycloudflare.com in ra trong log, và ĐỔI mỗi lần khởi động lại.
+  # Chỉ dùng để thử, đừng gửi cho khách.
+  ong-nhanh:
+    image: cloudflare/cloudflared:latest
+    profiles: [nhanh]
+    restart: unless-stopped
+    command: tunnel --no-autoupdate --url http://thiep:8788
+    depends_on:
+      thiep:
+        condition: service_healthy
+
+  # Cách 2 — ống có tên, hostname cố định. Cần một tên miền đã trỏ về Cloudflare.
+  #   CLOUDFLARED_TOKEN=... docker compose --profile ten-mien up -d
+  # Token lấy ở dash.cloudflare.com → Zero Trust → Networks → Tunnels → Create.
+  # Truyền qua biến môi trường, không đặt trong `command`: token không hiện ra ở `docker ps`,
+  # và compose không bắt buộc phải có nó khi anh chỉ chạy profile khác.
+  ong-ten-mien:
+    image: cloudflare/cloudflared:latest
+    profiles: [ten-mien]
+    restart: unless-stopped
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARED_TOKEN:-}
+    command: tunnel --no-autoupdate run
+    depends_on:
+      thiep:
+        condition: service_healthy
+
+volumes:
+  d1:

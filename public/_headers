@@ -1,0 +1,76 @@
+# Mặc định cho toàn site.
+#
+# Trang thiệp CỐ Ý vẫn cho nhúng iframe: Zalo và Messenger có thể mở link trong khung của app, siết
+# ở đây mà chưa thử trên máy thật là có nguy cơ khách bấm vào thấy trang trắng. Rủi ro chấp nhận
+# được vì trang thiệp không có nút nào gây hậu quả khi bị lừa bấm. Trang quản lý thì khác — xem dưới.
+#
+# Permissions-Policy: dự án không dùng camera, micro, vị trí hay cảm biến nào (đã rà src/).
+# KHÔNG liệt kê clipboard-write: nút "Sao chép link" ở trang quản lý và nút chia sẻ thiệp cần nó.
+#
+# Content-Security-Policy: siết được chặt vì bản build KHÔNG có script nội tuyến, không style nội
+# tuyến trong HTML, không Worker, không tải gì từ tên miền ngoài (đã kiểm dist/). Ba chỗ phải chừa:
+#   img-src data: blob:  — GLTFLoader đọc ảnh data:, và thiệp cá nhân dùng createObjectURL
+#   style-src 'unsafe-inline' — vài chỗ đặt style bằng JS (ô đếm fps, bảng bay)
+#   frame-ancestors        — KHÔNG đặt ở đây, vì mỗi trang một kiểu, xem các khối bên dưới
+# Nếu sau này thêm thư viện tải từ CDN hay script nội tuyến, nhớ nới ở đây, không thì nó chết im.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: accelerometer=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=(), xr-spatial-tracking=()
+  Content-Security-Policy: default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self'; worker-src 'self' blob:; frame-src 'self'
+  # 180 ngày, KHÔNG includeSubDomains: nếu sau này site nằm ở tên miền gốc thì chỉ thị đó ép
+  # MỌI tên miền con phải có HTTPS hợp lệ — một cái chưa sẵn sàng là chết cả nó. Thêm sau cũng được.
+  Strict-Transport-Security: max-age=15552000
+
+# Trang khách: không cho máy tìm kiếm lập chỉ mục, không để lộ token qua Referer.
+/m/*
+  X-Robots-Tag: noindex, nofollow
+  Referrer-Policy: no-referrer
+
+# ── Chống clickjacking ────────────────────────────────────────────────────────
+# Trang quản lý là chỗ duy nhất có nút gây hậu quả: xoá thiệp, ẩn lưu bút, dọn lịch sử ghé thăm.
+# Mã quản lý nằm trong sessionStorage, nên nếu kẻ xấu nhúng được trang này vào site của họ rồi phủ
+# nút giả lên trên, anh bấm nhầm là họ thao tác được với phiên đã đăng nhập của anh.
+# frame-ancestors 'none' cho trình duyệt mới, X-Frame-Options cho trình duyệt cũ.
+/quan-ly-thiep*
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Frame-Options: DENY
+  X-Robots-Tag: noindex, nofollow
+  Referrer-Policy: no-referrer
+  Cache-Control: no-store
+
+/api/admin/*
+  X-Frame-Options: DENY
+  Cache-Control: no-store
+
+# Sân trường 3D ĐƯỢC nhúng bởi chính cuốn sổ (cùng origin), nên 'self' chứ không phải 'none'.
+/san-truong*
+  Content-Security-Policy: frame-ancestors 'self'
+
+# ── Bộ nhớ đệm ────────────────────────────────────────────────────────────────
+# Mặc định của Pages là `max-age=0, must-revalidate`: mỗi lần khách mở lại trang là thêm một vòng
+# hỏi-đáp cho TỪNG tệp. Riêng sân trường có hơn 120 tệp, nên khách mở lần hai vẫn chờ gần như từ đầu.
+#
+# Thời hạn chia theo mức an toàn, KHÔNG để `immutable` một năm cho tất cả: thay một tấm ảnh mà giữ
+# nguyên tên thì khách cũ ôm bản cũ tới hết hạn, không cách nào ép họ tải lại.
+
+# Vite băm tên tệp (`main-sypZCCfs.css`), đổi nội dung là đổi tên — giữ vĩnh viễn được.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Font không bao giờ đổi.
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Mô hình 3D: tài sản bên thứ ba (Kenney, Quaternius…), gần như không đụng tới. 30 ngày.
+/models/*
+  Cache-Control: public, max-age=2592000
+
+# Ảnh vật phẩm, ảnh nhân vật, âm thanh: tự quản, có thể thay trong lúc sửa nội dung. 7 ngày đủ
+# nhanh cho khách mở lại, mà sửa xong thì một tuần sau là mọi người thấy bản mới.
+/art/*
+  Cache-Control: public, max-age=604800
+/nv/*
+  Cache-Control: public, max-age=604800
+/audio/*
+  Cache-Control: public, max-age=604800

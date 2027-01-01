@@ -1,0 +1,76 @@
+/* Thư cuối sổ. Đọc như một trang giấy viết tay chứ không như hộp thoại hệ thống:
+   lề rộng, dòng thưa, chữ ký ở cuối, rồi mới tới mấy chỗ liên hệ. */
+.closing-letter{width:min(640px,calc(100% - 32px));max-height:calc(100dvh - 48px);margin:auto;padding:0;border:0;border-radius:var(--ui-radius-lg);background:var(--ui-paper);color:var(--ui-text);box-shadow:0 26px 80px rgb(10 23 37 / .3);overflow:auto;overscroll-behavior:contain}
+.closing-letter::backdrop{background:rgb(17 30 46 / .72)}
+.closing-paper{padding:36px 44px 34px;border-top:3px solid var(--ui-accent)}
+
+.closing-eyebrow{margin:0 0 10px;color:var(--ui-accent-ink);font:700 11px/1.5 var(--font-ui);letter-spacing:.14em;text-transform:uppercase}
+.closing-letter h2{margin:0 0 20px;color:var(--ui-ink);font:700 clamp(27px,3.1vw,34px)/1.2 var(--font-ui);letter-spacing:-.035em}
+.closing-letter h2:focus{outline:none}
+.closing-greeting{margin:0 0 15px;color:var(--ui-ink);font:600 16px/1.6 var(--font-ui)}
+.closing-body{display:grid;gap:13px;margin:0 0 24px;max-width:52ch}
+.closing-body p{margin:0;font:400 15.5px/1.85 var(--font-ui);color:var(--ui-text)}
+
+.closing-sign{display:grid;gap:2px;margin:0 0 24px;padding-top:17px;border-top:1px solid var(--ui-line);color:var(--ui-muted);font:400 14px/1.6 var(--font-ui)}
+.closing-sign strong{color:var(--ui-ink);font:700 19px/1.4 var(--font-ui);letter-spacing:-.02em}
+
+.closing-contact{margin:0 0 22px;padding:17px 18px;border-radius:var(--ui-radius);background:var(--ui-ground)}
+.closing-contact-lead{margin:0 0 12px;color:var(--ui-text);font:400 13.5px/1.75 var(--font-ui)}
+.closing-channels{display:grid;gap:8px}
+.closing-channel{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;min-height:48px;padding:10px 14px;border:1px solid var(--ui-edge);border-radius:var(--ui-radius);background:var(--ui-paper);color:var(--ui-ink);text-decoration:none;transition:background-color .16s,border-color .16s}
+.closing-channel:hover{background:var(--ui-accent-soft);border-color:var(--ui-accent-ink)}
+/* 12px là sàn chữ theo DESIGN.md mục "Điện thoại — ba luật đo được". Nhãn này từng là 11px, lọt
+   vì phép đo qa:mobile chỉ quét trang sân trường, không mở hộp thư cuối sổ. Đừng hạ lại: chữ viết
+   hoa toàn bộ và giãn chữ .09em vốn đã khó đọc hơn chữ thường cùng cỡ. */
+.closing-channel-label{font:700 12px/1.5 var(--font-ui);letter-spacing:.09em;text-transform:uppercase;color:var(--ui-accent-ink)}
+.closing-channel-value{min-width:0;font:600 14.5px/1.5 var(--font-ui);overflow-wrap:anywhere}
+.closing-channel-go{grid-column:3;color:var(--ui-muted);font-size:15px}
+
+.closing-extra{margin:0 0 20px;color:var(--ui-muted);font:400 13.5px/1.75 var(--font-ui)}
+.closing-letter .closing-go{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px;border:0;cursor:pointer}
+.closing-letter :focus-visible{outline:3px solid var(--ui-accent-ink);outline-offset:3px}
+
+
+@media(max-width:760px){
+ .closing-letter{width:100%;max-width:none;max-height:92dvh;margin:auto 0 0;border-radius:16px 16px 0 0}
+ .closing-paper{padding:26px 22px 28px}
+ .closing-letter h2{margin-bottom:18px}
+ .closing-greeting{margin-bottom:14px;font-size:15px}
+ .closing-body{gap:13px;margin-bottom:22px}
+ .closing-body p{font-size:14.5px;line-height:1.85}
+ .closing-sign{margin-bottom:22px;padding-top:16px}.closing-sign strong{font-size:17px}
+ .closing-contact{margin-bottom:20px;padding:16px 15px}
+ .closing-channel{min-height:48px;padding:9px 12px}   /* 56px là cỡ hồi còn dòng chú thích hai hàng */
+ .closing-letter .closing-go{display:flex;width:100%}
+}
+
+/* Chỗ liên hệ sau lễ. Dùng lại .closing-channel cho Zalo/email nên chỉ cần tả phần khung và form.
+   Ô nhập tối thiểu 44px theo luật chạm ở DESIGN.md; chữ tối thiểu 12px. */
+.lien-he{margin-top:28px;padding:20px;border:1px solid var(--ui-edge);border-radius:var(--ui-radius);background:var(--ui-paper)}
+.lien-he-tieu-de{margin:0 0 14px;font-family:var(--font-ui);font-size:19px;line-height:1.35;color:var(--ui-ink)}
+.lien-he-kenh{margin-bottom:16px}
+.lien-he-form{display:grid;gap:10px}
+.lien-he-ly-do,.lien-he-ten,.lien-he-noi-dung{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--ui-edge);border-radius:var(--ui-radius);background:#fff;color:var(--ui-ink);font:inherit;font-size:15px;box-sizing:border-box}
+.lien-he-noi-dung{min-height:96px;resize:vertical;line-height:1.6}
+.lien-he-ly-do:focus-visible,.lien-he-ten:focus-visible,.lien-he-noi-dung:focus-visible{outline:2px solid var(--ui-ink);outline-offset:1px}
+.lien-he-gui{margin-top:14px;min-height:44px;padding:11px 18px;border:0;border-radius:var(--ui-radius);background:var(--ui-ink);color:#fff;font-family:var(--font-ui);font-size:15px;font-weight:600;cursor:pointer}
+.lien-he-gui:hover{opacity:.92}
+.lien-he-gui[disabled]{opacity:.6;cursor:default}
+.lien-he-loi,.lien-he-xong{margin:10px 0 0;font-size:13px;line-height:1.6}
+.lien-he-loi{color:#9a2f2f}
+.lien-he-xong{color:#1f6b45}
+@media (max-width:600px){
+  .lien-he{padding:16px}
+  .lien-he-tieu-de{font-size:17px}
+  }
+
+/* Popup liên hệ bật lúc vào trang. Khung trong suốt, phần giấy là chính .lien-he bên trong. */
+.lien-he-popup{width:min(560px,calc(100% - 28px));max-height:min(88dvh,88vh);padding:0;border:0;border-radius:var(--ui-radius);background:transparent;overflow:visible}
+.lien-he-popup::backdrop{background:rgba(16,26,22,.55)}
+.lien-he-popup .lien-he{margin:0;max-height:min(88dvh,88vh);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.lien-he-dong{position:absolute;top:-14px;right:-6px;z-index:1;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--ui-edge);border-radius:999px;background:var(--ui-paper);color:var(--ui-ink);font-size:21px;line-height:1;cursor:pointer}
+.lien-he-dong:hover{background:var(--ui-accent-soft)}
+@media (max-width:600px){
+  .lien-he-popup{width:calc(100% - 20px)}
+  .lien-he-dong{top:-10px;right:-2px}
+}

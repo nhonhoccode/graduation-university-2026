@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <link rel="preload" href="/fonts/BeVietnamPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#202f2d">
+  <meta name="description" content="Một bản đồ 3D hình dung khuôn viên IUH và những con phố xung quanh.">
+  <title>Từ Sài Gòn đến IUH · Phác thảo bản đồ 3D</title>
+  <link rel="icon" href="/nv/chao.webp" type="image/webp">
+  <link rel="stylesheet" href="/src/san-truong/style.css">
+  <link rel="stylesheet" href="/src/san-truong/story.css">
+  <link rel="stylesheet" href="/src/styles/experience.css">
+  <link rel="stylesheet" href="/src/san-truong/memory-journey.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Về cuốn sổ">Nhơn's World <span> / </span> Bản đồ</a>
+    <div class="top-right"><button class="open-invite" id="open-invite" type="button" hidden>Thiệp mời</button><a class="back-link" href="/">Về cuốn sổ <span aria-hidden="true">↗</span></a></div>
+  </header>
+
+  <main class="layout">
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">Sài Gòn,<br>góc sân IUH.</h1>
+      <p class="intro-copy">Đi một vòng quanh những con phố, qua cổng trường và về lại khoảng sân quen.</p>
+      <div class="places-heading"><span>Chọn một nơi để đến</span></div>
+      <div class="places" role="group" aria-label="Chọn góc nhìn">
+        <button class="place" data-view="city" aria-pressed="false"><span class="place-copy"><strong>Sài Gòn</strong><small>Thành phố từ trên cao</small></span><span class="place-arrow" aria-hidden="true">↗</span></button>
+        <button class="place active" data-view="campus" aria-pressed="true"><span class="place-copy"><strong>Khuôn viên IUH</strong><small>Những dãy nhà quanh sân</small></span><span class="place-arrow" aria-hidden="true">↗</span></button>
+        <button class="place" data-view="gate" aria-pressed="false"><span class="place-copy"><strong>Cổng trường</strong><small>Điểm bắt đầu hành trình</small></span><span class="place-arrow" aria-hidden="true">↗</span></button>
+        <button class="place" data-view="elevator" aria-pressed="false"><span class="place-copy"><strong>Nhà V · Thang máy</strong><small>Gặp bạn trước giờ học</small></span><span class="place-arrow" aria-hidden="true">↗</span></button>
+        <button class="place" data-view="hall" aria-pressed="false"><span class="place-copy"><strong>Nhà E · E4</strong><small>Hội trường tốt nghiệp</small></span><span class="place-arrow" aria-hidden="true">↗</span></button>
+        <button class="place" data-view="garden" aria-pressed="false"><span class="place-copy"><strong>Vườn mây</strong><small>Một khoảng sân của riêng mình</small></span><span class="place-arrow" aria-hidden="true">↗</span></button>
+        <button class="place" data-view="graduation" aria-pressed="false"><span class="place-copy"><strong>Lễ tốt nghiệp</strong><small>Bên trong hội trường E4</small></span><span class="place-arrow" aria-hidden="true">↗</span></button>
+      </div>
+      <p class="note">Một mô hình tưởng tượng từ sơ đồ IUH; các con phố xung quanh được vẽ lại theo cảm hứng.</p>
+      <details class="asset-credit"><summary>Nguồn mô hình 3D và nhạc</summary><p>Chim: <a href="https://polyfork.dev/asset/pigeon-base" target="_blank" rel="noopener noreferrer">Pigeon</a> by Polyfork (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>) · Nhân vật: <a href="https://kenney.nl/assets/mini-characters" target="_blank" rel="noopener noreferrer">Mini Characters</a> by Kenney (CC0) · <a href="https://github.com/kayquer/kit-cidade-lowpoly" target="_blank" rel="noopener noreferrer">Kit Cidade</a> (CC0) · Nhạc nền: <a href="https://incompetech.com/music/royalty-free/index.html?genre=Holiday" target="_blank" rel="noopener noreferrer">Jingle Bells</a> by Kevin MacLeod (incompetech.com), <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>.</p></details>
+    </section>
+
+    <section class="stage" aria-label="Mô hình thành phố và khuôn viên IUH 3D">
+      <canvas id="map" aria-label="Mô hình 3D Sài Gòn và khuôn viên IUH"></canvas>
+      <div class="stage-top"><span>Sài Gòn / Gò Vấp</span><span>IUH</span></div>
+      <div class="scene-label"><span class="scene-index">02 / 07</span><div><small>Đang xem</small><strong>Khuôn viên IUH</strong></div></div>
+      <div class="controls" aria-label="Điều khiển bản đồ"><button id="zoom-in" aria-label="Phóng to">+</button><button id="zoom-out" aria-label="Thu nhỏ">−</button><button id="reset" aria-label="Trở về góc nhìn ban đầu">↗</button><button id="map-nhac" aria-pressed="true" aria-label="Tắt nhạc nền" title="Nhạc nền">♪</button></div>
+      <p class="gesture"><span class="gesture-desktop">Kéo để xoay · Lăn chuột để phóng to</span><span class="gesture-touch">Kéo để xoay · Chụm hai ngón để zoom</span></p>
+      <button class="corner-note" id="river-view" type="button" aria-pressed="false"><span>Ven sông</span><span aria-hidden="true">↗</span></button>
+      <button class="walk-toggle" id="walk-toggle" type="button" disabled>Đang chuẩn bị nhân vật…</button>
+      <button class="story-launch" id="story-launch" type="button" disabled>Hành trình 4 năm ↗</button>
+      <button class="graduation-action" id="graduation-action" type="button" disabled hidden>Đến nhận bằng ↗</button>
+      <p class="hall-status" id="hall-status" role="status" aria-live="polite" hidden></p>
+      <button class="ceremony-sound" id="ceremony-sound" type="button" aria-pressed="true" hidden>Âm thanh: Bật</button>
+      <button class="ceremony-skip" id="ceremony-skip" type="button" hidden>Bỏ qua phần lễ</button>
+      <button class="hall-continue" id="hall-continue" type="button" hidden>Mở thiệp mời ↗</button>
+      <button class="hall-invite" id="hall-invite" type="button" hidden>Xem lại thiệp</button>
+      <section class="walk-panel" id="walk-panel" aria-labelledby="walk-title" hidden>
+        <div class="walk-panel-head"><h2 id="walk-title">Một chiều ở IUH</h2><button id="walk-exit" type="button" aria-label="Kết thúc đi dạo">×</button></div>
+        <button class="story-start" id="story-start" type="button">Bắt đầu hành trình 14 trang</button>
+        <div class="journey-panel" id="journey-panel" hidden>
+          <div class="journey-count"><p class="journey-progress" id="journey-progress" aria-live="polite"></p><span id="journey-distance"></span></div>
+          <div class="journey-track" aria-hidden="true"><span id="journey-meter"></span></div>
+          <div class="journey-years" id="journey-years" role="group" aria-label="Tiến độ bốn năm"></div>
+          <div class="journey-keepsake" id="journey-keepsake">
+            <img id="journey-item" src="/art/vat/item-anh.png" alt="" width="72" height="72">
+            <div><span id="journey-page-number">TRANG 01 / 14</span><p id="journey-page-lead">Một kỷ vật đang chờ bạn ở sân trường.</p></div>
+          </div>
+          <p id="journey-chapter"></p>
+          <strong id="journey-title"></strong>
+          <button type="button" id="journey-go">Dẫn tới kỷ vật <span aria-hidden="true">↗</span></button>
+          <button type="button" id="journey-invite" hidden>Mở thiệp và 3 trò chơi</button>
+          <div class="journey-review" id="journey-review" hidden>
+            <p class="journey-review-label" id="journey-review-label">Trang đã kẹp · chạm để đọc lại</p>
+            <div class="journey-review-grid" id="journey-back" role="group" aria-labelledby="journey-review-label"></div>
+          </div>
+        </div>
+        <details class="walk-help"><summary>Cách chơi & tùy chọn</summary>
+          <p>Chạm vào lối đi để đến đó. Kéo để xoay, chụm hai ngón hoặc lăn chuột để zoom. Có thể dùng WASD / phím mũi tên; nhấn E để tương tác.</p>
+          <p class="journey-note">Trang đã nhặt được giữ trong tab này; chạm vào con tem đánh số ở trên để đọc lại bất cứ trang nào.</p>
+          <button type="button" id="journey-reset" hidden>Xoá tiến độ, đi lại từ trang đầu</button>
+          <button type="button" id="journey-leave">Dừng tìm trang</button>
+        </details>
+        <form id="ceremony-form"><button type="submit" id="ceremony-call">Lên sân khấu nhận bằng</button></form>
+      </section>
+      <div class="explore-tools" id="explore-tools" hidden>
+        <button type="button" id="map-overview" aria-expanded="false" aria-controls="campus-map">Bản đồ <span aria-hidden="true">⌁</span></button>
+        <button type="button" id="camera-home" aria-label="Đưa góc nhìn về nhân vật">Về nhân vật <span aria-hidden="true">◎</span></button>
+        <button type="button" id="map-quality" aria-haspopup="dialog">Đồ hoạ</button>
+      </div>
+      <section class="campus-map" id="campus-map" aria-label="Bản đồ lối đi trong trường" hidden>
+        <div class="campus-map-head"><strong>Một vòng sân trường</strong><button type="button" id="map-close" aria-label="Đóng bản đồ">×</button></div>
+        <canvas id="campus-minimap" width="460" height="380" aria-label="Sơ đồ sân trường. Chọn một địa điểm bên dưới để đi tới."></canvas>
+        <p class="map-legend"><span>● Bạn</span><span>▰ Trang giấy</span><span>● Góc khám phá</span></p>
+        <div id="discovery-places" class="discovery-places"></div>
+        <p id="discovery-count">Góc đã ghé 0 / 5</p>
+      </section>
+      <div class="explore-feedback" id="explore-feedback" hidden><p class="walk-status" id="walk-status" role="status" aria-live="polite"></p></div>
+      <aside class="memory-reward" id="memory-reward" aria-live="polite" hidden>
+        <span class="memory-reward-seal" aria-hidden="true">✓</span>
+        <div><strong id="memory-reward-title"></strong><p id="memory-reward-next"></p></div>
+        <button type="button" id="memory-reward-go">Đi tới trang kế →</button>
+      </aside>
+      <div class="context-actions" id="context-actions" hidden>
+        <div class="page-action" id="page-action" hidden><span id="journey-hint">Một trang giấy ở ngay đây</span><button type="button" id="journey-pick" disabled>Nhặt trang <kbd>E</kbd></button></div>
+        <button type="button" id="explore-interact" hidden></button>
+      </div>
+      <aside class="discovery-note" id="discovery-note" aria-labelledby="discovery-title" hidden>
+        <button type="button" id="discovery-close" aria-label="Đóng lời nhắn">×</button>
+        <span id="discovery-speaker"></span><h3 id="discovery-title"></h3><p id="discovery-line"></p><small id="discovery-stamp"></small>
+      </aside>
+      <p class="walking-tip" id="walking-tip" hidden>Chạm vào lối đi để dạo một vòng <span>· Kéo để xoay góc nhìn</span></p>
+      <div class="move-pad" id="move-pad" aria-label="Điều khiển nhân vật" hidden>
+        <button type="button" data-move="up" aria-label="Đi về phía trước">↑</button><button type="button" data-move="left" aria-label="Đi sang trái">←</button><button type="button" data-move="down" aria-label="Đi lùi">↓</button><button type="button" data-move="right" aria-label="Đi sang phải">→</button>
+      </div>
+      <div class="flyover" id="flyover" hidden aria-live="polite"><span class="flyover-kicker">Trên đường về trường</span><strong id="flyover-title">TP. Hồ Chí Minh</strong><small id="flyover-sub">Từ trên cao, mình tìm về một nơi quen thuộc.</small><div class="flyover-track"><span id="flyover-progress"></span></div><button id="skip-flight">Bỏ qua ↗</button></div>
+      <button class="replay-flight" id="replay-flight">Bay lại từ trên cao ↗</button>
+      <p id="fallback" class="fallback" hidden>Trình duyệt chưa mở được bản đồ 3D. Anh thử dùng Chrome hoặc bật tăng tốc phần cứng nhé.</p>
+    </section>
+  </main>
+  <script type="module" src="/src/san-truong/main.js"></script>
+</body>
+</html>

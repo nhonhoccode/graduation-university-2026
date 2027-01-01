@@ -1,0 +1,43 @@
+.guestbook,.guestbook *{box-sizing:border-box}
+/* Ô bẫy bot của guestbook.js. Luật này vốn chỉ nằm trong styles/base.css, mà trang bản đồ không nạp
+   file đó, nên ô "Website" hiện ra giữa form lưu bút. Để chung với component thì đi đâu cũng ẩn.
+   Không dùng display:none vì bot hay bỏ qua ô bị ẩn kiểu đó. */
+.guestbook .o-bay{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.guestbook{width:100%;padding:64px max(20px,calc((100% - 1080px)/2));background:#f2eee5;color:#2d4037;font-family:"Be Vietnam Pro", system-ui, sans-serif;scroll-margin-top:90px}
+.guestbook-compose{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:start;gap:clamp(30px,6vw,76px)}
+.guestbook-eyebrow{margin:0 0 14px;font-size:10px;font-weight:600;letter-spacing:.11em;color:#8c7650}
+.guestbook-intro h2{font:500 clamp(30px,4vw,43px)/1.1 "Be Vietnam Pro", system-ui, sans-serif;letter-spacing:-.035em;margin:0 0 20px;color:#2e493b}
+.guestbook-intro>p:not(.guestbook-eyebrow){max-width:38ch;margin:0;font-size:14px;line-height:1.9;color:#68715f}
+.guestbook-photo{display:block;width:100%;height:190px;object-fit:cover;object-position:center 60%;margin-top:26px;border-radius:3px;filter:grayscale(.3)}
+.guestbook-paper{padding:27px;background:#fffdf6;border:1px solid #d9ddcc;border-radius:4px;min-width:0}
+.guestbook-fields{display:grid;gap:10px;min-width:0;margin:0 0 20px;padding:0;border:0}
+.guestbook-fields>label:not(.guestbook-consent){font-size:12px;font-weight:600;color:#425949}
+.guestbook-message,.guestbook-name{display:block;min-width:0;width:100%;padding:12px 13px;border:1px solid #cdd4c3;border-radius:3px;background:#fffef9;color:#2f4034;font:400 16px/1.7 "Be Vietnam Pro", system-ui, sans-serif;transition:border-color .16s,background-color .16s}
+.guestbook-message{min-height:175px;resize:vertical;max-height:480px}.guestbook-name{height:46px;margin-bottom:5px}
+.guestbook-message:focus,.guestbook-name:focus{outline:2px solid #9fbaa1;outline-offset:1px;border-color:#63866a;background:#fff}
+.guestbook-fields:disabled{opacity:.65}
+.guestbook .guestbook-consent{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding-top:4px;font-size:12px;line-height:1.7;color:#445d49;cursor:pointer}
+.guestbook-consent input{flex:0 0 auto;width:18px;height:18px;margin:2px 0 0;accent-color:#315d47}
+.guestbook-privacy{margin:0;font-size:11px;line-height:1.7;color:#81866f}
+.guestbook button{min-height:44px;font-family:inherit;cursor:pointer;border-radius:3px}
+.guestbook button:disabled{opacity:.6;cursor:wait}
+.guestbook-send{display:block;width:100%;padding:12px 18px;border:0;background:#315d47;color:#fffbed;font-size:13px;font-weight:600;transition:background-color .15s}
+.guestbook-send:hover:not(:disabled){background:#244b37}.guestbook-send:active:not(:disabled){background:#1e402e}
+.guestbook-error{margin:0;font-size:12px;line-height:1.6;color:#a24e4f}.guestbook form>.guestbook-error{margin-top:12px}
+.guestbook-counter{margin:0;text-align:right;font-size:11px;color:#7e816b}
+.guestbook-success{padding:13px 15px;margin-top:16px;border-left:3px solid #70936f;background:#eff3e6}.guestbook-success p{margin:0;color:#4b6247;font-size:12px;line-height:1.7}
+.guestbook-write-more,.guestbook-expand{border:0;background:transparent;color:#4e6e4e;text-decoration:underline;text-underline-offset:4px;font-size:11px;padding:6px 0;text-align:left}
+.guestbook-history{margin-top:64px;padding-top:30px;border-top:1px solid #d5dac7;scroll-margin-top:90px}
+.guestbook-history-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:24px}.guestbook-history-head h2{margin:0;color:#2e493b;font:500 clamp(27px,4vw,35px)/1.1 "Be Vietnam Pro", system-ui, sans-serif;letter-spacing:-.025em}
+.guestbook-history-head .guestbook-eyebrow{margin-bottom:10px}.guestbook-history-count{display:block;margin-top:12px;color:#8a8c73;font-size:11px}
+.guestbook-reload,.guestbook-more{border:1px solid #c7d0bc;padding:10px 15px;color:#476249;background:transparent;font-size:12px;white-space:nowrap}
+.guestbook-entries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px}
+.guestbook-entry{min-width:0;padding:23px;background:#fffdf6;border:1px solid #d9ddcc;border-radius:3px}
+.guestbook-entry-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 15px;align-items:baseline;margin-bottom:14px}.guestbook-entry-head h3{margin:0;font:600 13px "Be Vietnam Pro", system-ui, sans-serif;color:#375c41;overflow-wrap:anywhere}.guestbook-entry-head time{color:#929580;font-size:10px}
+.guestbook-entry-message{margin:0;font-size:14px;line-height:1.85;color:#5c6755;white-space:pre-wrap;overflow-wrap:anywhere}.guestbook-entry-message.is-clamped{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}
+.guestbook-history-status{margin:18px 0;font-size:12px;color:#7e846c;line-height:1.7}.guestbook-history-status:empty{display:none}.guestbook-more{display:block;margin:24px auto 0}
+@media(max-width:760px){
+ .guestbook{padding:38px 18px;scroll-margin-top:125px}.guestbook-compose{grid-template-columns:1fr;gap:24px}.guestbook-photo{height:145px;margin-top:20px}.guestbook-intro>p:not(.guestbook-eyebrow){max-width:none;font-size:13px;line-height:1.8}.guestbook-intro h2{font-size:32px;margin-bottom:16px}
+ .guestbook-paper{padding:20px}.guestbook-message{min-height:156px}.guestbook-history{margin-top:40px;scroll-margin-top:125px}.guestbook-history-head{align-items:center;gap:12px}.guestbook-history-head h2{font-size:27px}.guestbook-entries{grid-template-columns:1fr}.guestbook-entry{padding:21px}.guestbook-entry-message{font-size:13px}.guestbook-reload{font-size:11px;padding:8px 10px}
+}
+@media(prefers-reduced-motion:reduce){.guestbook-message,.guestbook-name,.guestbook-send{transition:none}}

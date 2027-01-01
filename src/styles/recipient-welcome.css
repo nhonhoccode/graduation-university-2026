@@ -1,0 +1,25 @@
+.recipient-welcome{
+ width:min(480px,calc(100% - 32px));max-width:none;max-height:calc(100dvh - 40px);
+ margin:auto;padding:0;overflow:auto;overscroll-behavior:contain;
+ border:0;border-radius:var(--ui-radius-lg);background:var(--ui-paper);color:var(--ui-text);
+ box-shadow:var(--ui-shadow);font-family:var(--font-ui);
+}
+.recipient-welcome::backdrop{background:rgb(13 28 47 / .68)}
+.recipient-welcome[open]{animation:recipient-arrive 200ms var(--ui-ease) both}
+.recipient-welcome-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px 12px 28px;background:var(--ui-ink);color:var(--ui-paper)}
+.recipient-welcome-header p{margin:0;font-size:14px;line-height:1.6}
+.recipient-welcome-close{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:var(--ui-radius);background:transparent;color:var(--ui-paper);cursor:pointer;font:400 28px/1 var(--font-ui)}
+.recipient-welcome-close:focus-visible{outline-color:var(--ui-accent)}
+.recipient-welcome-body{padding:30px 32px 32px}
+.recipient-welcome-salutation{margin:0 0 8px;font:400 15px/1.8 var(--font-ui);color:var(--ui-accent-ink)}
+.recipient-welcome h2{margin:0 0 20px;font:700 clamp(28px,5vw,38px)/1.35 var(--font-ui);letter-spacing:-.025em;text-wrap:balance;overflow-wrap:anywhere;color:var(--ui-ink)}
+.recipient-welcome-note{margin:0;font-size:16px;line-height:1.85}
+.recipient-welcome-event{display:grid;gap:6px;margin:24px 0;padding:16px 18px;border-radius:var(--ui-radius);background:var(--ui-accent-soft)}
+.recipient-welcome-event time{font-size:14px;line-height:1.7;font-weight:600;color:var(--ui-ink)}
+.recipient-welcome-event p{margin:0;font-size:14px;line-height:1.8}
+.recipient-welcome-open{display:block;width:100%;min-height:50px;padding:13px 20px;border:0;border-radius:var(--ui-radius);background:var(--ui-ink);color:var(--ui-paper);font:600 15px/1.5 var(--font-ui);cursor:pointer;transition:transform 160ms var(--ui-ease),background-color 160ms}
+.recipient-welcome-open:active{transform:scale(.98)}
+@media(hover:hover){.recipient-welcome-close:hover{background:var(--ui-hover)}.recipient-welcome-open:hover{background:var(--ui-hover)}}
+@media(max-width:480px){.recipient-welcome-body{padding:24px}.recipient-welcome-header{padding-left:24px}.recipient-welcome-note{font-size:15px}}
+@keyframes recipient-arrive{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.recipient-welcome[open]{animation:none}.recipient-welcome-open{transition:none}.recipient-welcome-open:active{transform:none}}

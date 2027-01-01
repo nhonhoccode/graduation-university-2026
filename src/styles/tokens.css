@@ -1,0 +1,34 @@
+:root {
+  color-scheme: only light;
+  --giay: #F1F2EC;
+  --giay-2: #E2E5DC;
+  --nhan: #FBFBF7;
+  --kep: #F3DC8E;
+  --muc: #1B2F6B;
+  --muc-2: #44506E;
+  --dau: #B4231C;
+  --dau-dam: #8C1A15;
+  --bia: #1F4F46;
+  --bia-dam: #163A33;
+  --keo: #E9D98F;
+  --man: #141C2E;
+
+  --chu: "Be Vietnam Pro", system-ui, sans-serif;
+  --viet: "Be Vietnam Pro", "Be Vietnam Pro", system-ui, sans-serif;
+
+  /* rem để chữ to theo cỡ chữ trình duyệt, mốc 16px */
+  --c-nho: 400 1rem/1.5 var(--chu);
+  --c-than: 400 1.0625rem/1.55 var(--chu);
+  --c-doc: 400 1.125rem/1.65 var(--chu);
+  --c-nhan: 600 1.0625rem/1.3 var(--chu);
+  --c-ngay: 600 1.25rem/1.35 var(--chu);
+  --t-24: 700 1.5rem/1.25 var(--viet);
+  --t-30: 700 1.875rem/1.25 var(--viet);
+  --t-38: 700 2.375rem/1.25 var(--viet);
+
+  --le: 16px;
+  --le-trai: max(var(--le), env(safe-area-inset-left));
+  --le-phai: max(var(--le), env(safe-area-inset-right));
+  --cot: 480px;
+  --noi-dung: 358px;
+}

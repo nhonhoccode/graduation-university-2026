@@ -1,0 +1,25 @@
+/* The masthead scrolls with the invitation; only the 56px navigation stays.
+   No scroll-driven height animation, observers or changing content offsets. */
+.tam-masthead{background:var(--ui-ink);color:var(--ui-paper);padding:env(safe-area-inset-top) 28px 0}
+.tam-masthead .tam-header{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'brand date';gap:24px;padding:24px 0}
+.tam-masthead .tam-brand{color:var(--ui-paper)}
+.tam-masthead .tam-brand-note,.tam-masthead .tam-brand-date,.tam-masthead .tam-date>span:last-child{color:#d5e0ed}
+.tam-masthead .tam-date{color:var(--ui-paper)}
+.tam .tam-dau{position:sticky;top:0;padding:0 28px;background:var(--ui-paper);color:var(--ui-ink);border-bottom:1px solid #dce1e7;z-index:3}
+.tam-toolbar{display:flex;justify-content:space-between;align-items:center;gap:24px;max-width:1080px;margin-inline:auto;min-height:56px}
+.tam-dau .tam-links{align-self:stretch;display:flex;align-items:stretch;gap:20px;margin:0}
+.tam-dau .tam-nav{padding:10px 0;min-width:44px;min-height:56px;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--ui-muted);font:400 14px/1.5 var(--font-ui);white-space:nowrap}
+.tam-dau .tam-nav[aria-current]{background:transparent;border-bottom-color:var(--ui-accent-ink);color:var(--ui-ink);font-weight:600}
+.tam-dau .tam-attend{flex:none;gap:20px;min-height:44px;padding:10px 16px;background:var(--ui-accent);color:var(--ui-ink);font-size:13px}
+.tam-dau .tam-attend:disabled{background:var(--ui-soft);color:var(--ui-muted)}
+.tam-attend-mobile{display:none}
+.tam-dau button:focus-visible{outline-color:var(--ui-accent-ink);outline-offset:2px}
+.tam-dau .tam-attend:focus-visible{outline-color:var(--ui-ink)}
+@media(hover:hover){.tam-dau .tam-nav:hover:not([aria-current]){background:transparent;color:var(--ui-ink);border-bottom-color:#c9d2de}}
+@media(max-width:680px){
+ .tam-masthead{padding-inline:18px}.tam-masthead .tam-header{display:block;padding:18px 0 16px}.tam-masthead .tam-brand{gap:4px}.tam-masthead .tam-brand strong{font-size:28px}
+ .tam .tam-dau{padding-inline:18px}.tam-toolbar{gap:12px;min-height:52px}.tam-dau .tam-links{gap:18px}.tam-dau .tam-nav{font-size:13px;min-height:52px}.tam-dau .tam-attend{min-height:44px;gap:7px;padding:9px 11px;font-size:12px}.tam-dau .tam-attend svg{width:14px;height:14px}
+ .tam-attend-mobile{display:inline}
+ #du-le-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+@media(max-width:360px){.tam .tam-dau{padding-inline:14px}.tam-toolbar{gap:8px}.tam-dau .tam-links{gap:13px}.tam-dau .tam-nav{font-size:12px}.tam-dau .tam-attend{padding-inline:9px;gap:5px}}

@@ -1,0 +1,87 @@
+/* Mọi chuyển động dùng steps() cho chất stop-motion */
+@keyframes vao { from { opacity: 0; transform: translateY(16px); } }
+.hoi-thoai, .trang-so { animation: vao 120ms steps(3); }
+
+@keyframes ten-khu {
+  from { opacity: 0; }
+  20%, 80% { opacity: 1; }
+  to { opacity: 0; }
+}
+.ten-khu.hien { animation: ten-khu 1.5s steps(2) both; }
+
+.flash { position: fixed; inset: 0; z-index: 100; background: var(--nhan); }
+
+/* Mở thiệp: lớp phủ chỉ tồn tại khi JS thêm class, nên thiệp luôn đọc được */
+.nep { display: none; position: absolute; inset: 0; z-index: 2; perspective: 900px; }
+.thiep.gap .nep { display: block; }
+.nep-tren, .nep-duoi {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  background: var(--nhan);
+  backface-visibility: hidden;
+}
+.nep-tren { top: 0; transform-origin: top; }
+.nep-duoi { bottom: 0; transform-origin: bottom; background: var(--giay-2); }
+.nep-keo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 96px;
+  height: 32px;
+  margin: -16px 0 0 -48px;
+  background: url('/art/keo.png') center / 100% 100%;
+  image-rendering: pixelated;
+  transform: rotate(-1deg);
+}
+
+.mo-thiep {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 64px 16px 0;
+  border: 0;
+  background: none;
+  color: var(--muc);
+  cursor: pointer;
+}
+.mo-gui { font: var(--t-30); }
+.mo-goi { font: var(--c-nhan); }
+
+@keyframes boc { to { transform: translateX(48px) scaleX(0) rotate(-1deg); } }
+@keyframes mo-tren { to { transform: rotateX(-180deg); } }
+@keyframes mo-duoi { to { transform: rotateX(180deg); } }
+@keyframes hoa-ra {
+  0% { opacity: 0; transform: translate(72px, -96px) rotate(-40deg); }
+  1% { opacity: 1; transform: translate(72px, -96px) rotate(-40deg); }
+}
+@keyframes viet {
+  from { clip-path: inset(-0.4em 100% -0.4em 0); }
+  to { clip-path: inset(-0.4em 0 -0.4em 0); }
+}
+@keyframes dong {
+  0% { opacity: 0; transform: rotate(-8deg) scale(1.6); }
+  1% { opacity: 1; transform: rotate(-8deg) scale(1.6); }
+  100% { opacity: 1; transform: rotate(-8deg) scale(1); }
+}
+@keyframes nay { 92% { transform: none; } 93%, 99% { transform: translateY(2px); } 100% { transform: none; } }
+
+.dang-mo .nep-keo { animation: boc 180ms steps(3) both; will-change: transform; }
+.dang-mo .nep-tren { animation: mo-tren 400ms steps(5) 180ms both; will-change: transform; }
+.dang-mo .nep-duoi { animation: mo-duoi 400ms steps(5) 300ms both; will-change: transform; }
+.dang-mo .hoa-ep { animation: hoa-ra 200ms steps(4) 700ms backwards; will-change: transform; }
+.dang-mo .ten-chu { animation: viet 400ms steps(var(--so-chu)) 900ms backwards; will-change: clip-path; }
+.dang-mo .dau { animation: dong 100ms steps(3) 1300ms backwards; will-change: transform; }
+.thiep.dang-mo { animation: nay 1400ms steps(1); }
+
+@keyframes dong-rsvp { from { transform: rotate(-8deg) scale(1.6); } }
+.rsvp-dau .dau { animation: dong-rsvp 150ms steps(3); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+}

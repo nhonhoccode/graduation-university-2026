@@ -1,0 +1,13 @@
+# Đường cũ /map-mock đổi thành /san-truong ("mock" là tên bản nháp của lập trình viên, khách nhìn
+# URL thấy kỳ). Giữ mấy dòng này để link cũ — nếu lỡ ai đã lưu — vẫn vào đúng chỗ thay vì 404.
+# 301 chứ không 302: đường cũ không quay lại nữa.
+#
+# Phải có ĐỦ BA dạng. Thiếu dạng nào thì Pages không 404 mà lặng lẽ trả index.html, tức khách bấm
+# link cũ sẽ thấy bìa cuốn sổ và tưởng mình bấm sai — khó hiểu hơn cả một trang 404 thật:
+#   /map-mock       không dấu gạch cuối
+#   /map-mock.html  dạng cũ nhất, hồi còn mở trực tiếp bằng tên file
+#   /map-mock/*     có dấu gạch cuối (`/map-mock/`) và mọi đường con
+# Chuỗi truy vấn tự được giữ lại (`?a=1` → `/san-truong?a=1`), không cần khai thêm.
+/map-mock      /san-truong    301
+/map-mock.html /san-truong    301
+/map-mock/*    /san-truong    301

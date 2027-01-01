@@ -1,0 +1,16 @@
+.git
+.github
+node_modules
+dist
+.wrangler
+attic
+docs
+tests
+*.log
+
+# Bí mật không bao giờ nằm trong ảnh Docker: compose nạp .dev.vars bằng mount read-only.
+.dev.vars
+.env*
+
+# private/ CÓ nằm trong ngữ cảnh build vì tools/build-guests.mjs cần nó để sinh /m/<mã>/.
+# Chỉ tầng "build" thấy nó; tầng "run" không chép, xem Dockerfile.

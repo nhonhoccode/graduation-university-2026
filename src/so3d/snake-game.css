@@ -1,0 +1,58 @@
+.snake-game,
+.snake-game * { box-sizing: border-box; }
+
+.snake-game {
+  width: 100%;
+  color: #2b2622;
+  font-family: "Be Vietnam Pro", sans-serif;
+}
+.snake-game-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; }
+.snake-game-heading > div { min-width: 0; }
+.snake-game-eyebrow { margin: 0 0 4px; color: #0f7d45; font-size: .7rem; font-weight: 800; letter-spacing: .16em; }
+.snake-game-heading h2 { margin: 0; color: #173b76; font: 400 clamp(2rem, 8vw, 3.3rem)/.95 "Be Vietnam Pro", "Be Vietnam Pro", sans-serif; letter-spacing: .025em; }
+.snake-game-badge { flex: 0 0 auto; padding: 7px 9px; border: 1px solid #cab894; background: #f3dc8e; color: #173b76; font-size: .67rem; font-weight: 800; letter-spacing: .06em; text-align: center; }
+.snake-game-instructions { margin: 14px 0 16px; color: #4d4641; font-size: .9rem; font-weight: 500; line-height: 1.5; }
+.snake-game-console { padding: clamp(10px, 3vw, 18px); border: 3px solid #0e2a54; background: #173b76; box-shadow: 5px 5px 0 #a8a08f; }
+.snake-game-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+.snake-game-stat { display: grid; align-content: center; min-height: 61px; min-width: 0; padding: 6px 10px; border: 1px solid #7593ba; background: #0c284f; color: #f5e9c7; }
+.snake-game-stat > span { font-size: .63rem; font-weight: 800; letter-spacing: .13em; }
+.snake-game-value { color: #fffaf0; font: 400 clamp(1.65rem, 6vw, 2.2rem)/1 "Be Vietnam Pro", "Be Vietnam Pro", sans-serif; font-variant-numeric: tabular-nums; }
+.snake-game-stat:first-child .snake-game-value { color: #f3dc8e; }
+.snake-game-board { position: relative; width: min(100%, 450px); margin: 0 auto; border: 3px solid #8ca4c2; background: #10315d; box-shadow: inset 0 0 0 3px #0b264a; }
+.snake-game-canvas { display: block; width: 100%; height: auto; aspect-ratio: 1; touch-action: none; image-rendering: pixelated; cursor: crosshair; }
+.snake-game-overlay { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 10px; width: 100%; padding: 18px; border: 0; background: rgb(8 28 54 / .82); color: #fffaf0; font-family: "Be Vietnam Pro", sans-serif; text-align: center; cursor: pointer; }
+.snake-game-overlay[hidden] { display: none; }
+.snake-game-overlay-title { color: #f3dc8e; font: 400 clamp(1.6rem, 8vw, 2.8rem)/1 "Be Vietnam Pro", "Be Vietnam Pro", sans-serif; letter-spacing: .04em; }
+.snake-game-overlay-text { max-width: 25ch; font-size: .88rem; font-weight: 600; line-height: 1.4; }
+.snake-game-footer { display: grid; grid-template-columns: minmax(145px, 1fr) minmax(0, 1.3fr); align-items: center; gap: 14px; padding-top: 15px; }
+.snake-game-pad { display: grid; grid-template-columns: repeat(3, 48px); grid-template-rows: repeat(2, 48px); justify-content: center; gap: 5px; }
+.snake-game-direction { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 2px solid #f9e9ac; border-bottom-width: 5px; border-radius: 5px; background: #f3dc8e; color: #173b76; font: 800 1.6rem/1 "Be Vietnam Pro", sans-serif; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-tap-highlight-color: transparent; }
+.snake-game-direction.is-up { grid-column: 2; grid-row: 1; }
+.snake-game-direction.is-left { grid-column: 1; grid-row: 2; }
+.snake-game-direction.is-down { grid-column: 2; grid-row: 2; }
+.snake-game-direction.is-right { grid-column: 3; grid-row: 2; }
+.snake-game-actions { display: grid; justify-items: stretch; gap: 9px; min-width: 0; }
+.snake-game-message { min-height: 2.5em; margin: 0; color: #fff3cf; font-size: .86rem; font-weight: 600; line-height: 1.35; text-align: center; }
+.snake-game-control { min-height: 48px; width: 100%; padding: 10px 14px; border: 2px solid #f9e9ac; border-bottom-width: 5px; border-radius: 4px; background: #f3dc8e; color: #173b76; font: 800 .96rem/1.2 "Be Vietnam Pro", sans-serif; cursor: pointer; touch-action: manipulation; }
+.snake-game-footnote { margin: 14px 0 0; color: #75695f; font-size: .8rem; font-weight: 500; line-height: 1.4; text-align: center; }
+.snake-game :is(button, canvas):focus-visible { outline: 3px solid #62cda5; outline-offset: 3px; }
+.snake-game-direction:active,
+.snake-game-control:active { transform: translateY(2px); border-bottom-width: 3px; }
+@media (hover: hover) {
+  .snake-game-direction:hover,
+  .snake-game-control:hover { background: #ffe9a9; }
+}
+@media (max-width: 400px) {
+  .snake-game-heading { align-items: start; }
+  .snake-game-badge { max-width: 74px; font-size: .6rem; }
+  .snake-game-console { padding: 9px; }
+  .snake-game-stat { min-height: 55px; padding: 5px 7px; }
+  .snake-game-footer { grid-template-columns: 1fr; gap: 9px; }
+  .snake-game-pad { order: 2; }
+  .snake-game-actions { order: 1; }
+  .snake-game-message { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snake-game-direction:active,
+  .snake-game-control:active { transform: none; }
+}

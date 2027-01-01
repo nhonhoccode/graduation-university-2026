@@ -1,0 +1,91 @@
+.topbar{background:var(--ui-paper);color:var(--ui-ink);border:0;font-family:var(--font-ui)}
+/* display:flex + min-height: chữ cao 18px thì vùng bấm cũng chỉ 18px, bấm trượt là chuyện thường.
+   Quan trọng hơn bình thường vì ở ≤600px .back-link bị ẩn (xem khối @media dưới), nên .brand là
+   LỐI VỀ DUY NHẤT từ sân trường về cuốn sổ. */
+.brand,.back-link{display:flex;align-items:center;min-height:44px;color:var(--ui-ink);font-family:var(--font-ui);font-weight:600;font-size:14px}
+/* Nút mở thiệp trên thanh đầu trang, chỉ hiện khi mở /san-truong.html trực tiếp. */
+.top-right{display:flex;align-items:center;gap:14px}
+.open-invite{min-height:38px;padding:8px 14px;border:1px solid var(--ui-edge);border-radius:var(--ui-radius);background:var(--ui-paper);color:var(--ui-ink);font:600 13px/1.4 var(--font-ui);cursor:pointer}
+.open-invite:hover{background:var(--ui-soft)}
+@media(max-width:600px){
+ .open-invite{padding:7px 11px;font-size:12px}
+ .top-right{gap:10px}
+ /* 390px không đủ chỗ cho brand + nút thiệp + link quay lại. Ẩn .back-link vì nó trùng đích với
+    .brand (cả hai về "/", và .brand đã có aria-label "Về cuốn sổ"), giữ lại lối mở thiệp. */
+ .back-link{display:none}
+ .brand{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+.layout,.intro{background:var(--ui-ground);color:var(--ui-text)}
+.intro h1{color:var(--ui-ink);font:700 34px/1.3 var(--font-ui);letter-spacing:-.03em}
+.intro-copy{font-size:15px;line-height:1.8;color:var(--ui-text)}
+.place{border:0;border-radius:var(--ui-radius);background:var(--ui-paper);color:var(--ui-ink);padding:15px 16px;margin-bottom:6px}
+.place.active{background:var(--ui-ink);color:var(--ui-paper)}.place strong{font-size:15px}.place small{font-size:12px;line-height:1.7}
+.place.active small,.place.active .place-arrow{color:#d5e0ed}
+.stage{border-radius:var(--ui-radius-lg);background:var(--ui-ground)}.in-book .stage{border-radius:0}
+.walk-panel,.campus-map,.discovery-note,.page-action,.explore-feedback{background:var(--ui-paper);color:var(--ui-ink);border:0;border-radius:var(--ui-radius);box-shadow:var(--ui-shadow)}
+.walk-panel{width:260px;padding:18px;max-height:calc(100% - 44px)}
+.walk-panel h2{font:700 18px/1.5 var(--font-ui);letter-spacing:-.02em}
+.walk-panel p{font-size:13px;line-height:1.8;color:var(--ui-text)}
+.walk-panel .walk-help{margin:12px 0 0;padding:0;border:0;color:var(--ui-muted);font-size:12px}.walk-help summary{min-height:44px;font-size:12px}
+.walk-help p{font-size:12px}.walk-help button{min-height:44px;font-size:12px;color:var(--ui-ink)}
+.journey-panel .journey-progress{font:600 12px/1.6 var(--font-ui);color:var(--ui-accent-ink)}
+#journey-distance{font-size:12px;color:var(--ui-muted)}.journey-track{background:var(--ui-soft)}.journey-track span{background:var(--ui-accent-ink)}
+.walk-panel #journey-chapter{font-size:12px;color:var(--ui-muted)}.journey-panel #journey-title{font:600 16px/1.5 var(--font-ui);color:var(--ui-ink)}
+.journey-panel #journey-go{min-height:44px;font-size:13px;color:var(--ui-ink);background:var(--ui-soft);padding:10px 12px}
+.story-start,.walk-panel form button,.journey-panel button{border-radius:var(--ui-radius);background:var(--ui-ink);font-family:var(--font-ui);font-size:13px;min-height:44px}
+.walk-panel input{font-size:16px;border-color:var(--ui-edge);border-radius:var(--ui-radius)}.walk-panel label{font-size:13px}
+.explore-tools button{background:var(--ui-paper);color:var(--ui-ink);border-radius:var(--ui-radius);box-shadow:none;font-size:12px;min-height:44px}
+.explore-tools #map-quality{background:var(--ui-soft);font-size:12px;color:var(--ui-ink)}
+.explore-tools button[aria-expanded=true]{background:var(--ui-ink);color:var(--ui-paper)}
+.discovery-places button{background:var(--ui-soft);color:var(--ui-ink);border:0;border-radius:4px;font:400 12px/1.6 var(--font-ui);min-height:44px}
+.discovery-places button[data-visited=true]{background:var(--ui-accent-soft);color:var(--ui-accent-ink)}
+.campus-map-head strong{font:600 18px/1.5 var(--font-ui)}.map-legend,#discovery-count{font-size:12px;color:var(--ui-muted)}
+.page-action{gap:16px}#journey-hint{font-size:13px;color:var(--ui-text)}
+#journey-pick,#explore-interact{background:var(--ui-ink);color:var(--ui-paper);font:600 13px/1.5 var(--font-ui);border-radius:var(--ui-radius);min-height:46px}
+#explore-interact{background:var(--ui-accent);color:var(--ui-ink)}
+.walking-tip,.explore-feedback{background:var(--ui-paper);color:var(--ui-text);font-size:13px;border-radius:var(--ui-radius)}.explore-feedback p{font-size:13px;color:var(--ui-text);line-height:1.8}
+.discovery-note h3{font:700 23px/1.4 var(--font-ui);color:var(--ui-ink)}.discovery-note p{font-size:15px;line-height:1.8;color:var(--ui-text)}.discovery-note>span,.discovery-note small{font-size:12px;color:var(--ui-muted)}
+.move-pad button{border:0;border-radius:var(--ui-radius);background:var(--ui-paper);color:var(--ui-ink);box-shadow:0 3px 12px rgb(23 46 75 / .12);font-family:var(--font-ui)}
+.move-pad button:active{background:var(--ui-accent);transform:scale(.96)}
+.flyover{background:var(--ui-ink);color:var(--ui-paper);border-radius:var(--ui-radius)}.flyover strong{font:700 24px/1.4 var(--font-ui)}.flyover small{font-size:14px;line-height:1.8}.flyover-kicker{display:none}
+.flyover button{font-family:var(--font-ui);border-radius:var(--ui-radius);min-height:44px}.replay-flight,.walk-toggle,.story-launch,.graduation-action,.corner-note{font-family:var(--font-ui);border-radius:var(--ui-radius);min-height:44px}
+.flyover-track span{width:100%;transform:scaleX(0);transform-origin:left center}
+.story-invite{width:min(100% - 24px,900px);border-radius:var(--ui-radius-lg);background:var(--ui-ground);color:var(--ui-text)}
+.story-invite-head{background:var(--ui-paper);padding:14px;display:flex;gap:10px;align-items:center}.story-invite-head button{background:var(--ui-ink);color:var(--ui-paper);border-radius:var(--ui-radius);font:600 14px/1.5 var(--font-ui);min-height:44px;padding:10px 14px}
+.story-invite-body>h2{font:700 30px/1.35 var(--font-ui);color:var(--ui-ink)}.story-invite-body>p{font-size:16px;line-height:1.8}.story-invite .guestbook{padding-inline:28px}
+.hall-continue,#hall-invite{background:var(--ui-ink);color:var(--ui-paper);border-radius:var(--ui-radius);font:600 13px/1.6 var(--font-ui);min-height:44px}
+.hall-status{background:var(--ui-paper);color:var(--ui-ink);border-radius:var(--ui-radius);font:600 13px/1.7 var(--font-ui)}
+.atlas-flight{position:absolute;inset:0;z-index:8;overflow:hidden;background:#d6e6ed;color:var(--ui-ink)}
+.atlas-world{position:absolute;left:50%;top:50%;width:min(84%,720px,78vh);aspect-ratio:960/1080;transform:translate(-50%,-50%)}
+.atlas-world img{display:block;width:100%;height:100%}
+.atlas-caption{position:absolute;left:32px;bottom:34px;width:min(380px,calc(100% - 64px));padding:22px 24px;border-radius:var(--ui-radius);background:var(--ui-paper)}
+.atlas-caption h2{margin:0 0 10px;font:700 25px/1.4 var(--font-ui)}.atlas-caption p{margin:0;font:400 15px/1.8 var(--font-ui);color:var(--ui-text)}
+.atlas-skip{position:absolute;right:24px;top:24px;min-height:44px;padding:11px 16px;border:0;border-radius:var(--ui-radius);background:var(--ui-paper);color:var(--ui-ink);font:600 13px/1.5 var(--font-ui);cursor:pointer}
+@media(max-width:760px){.atlas-world{width:min(110%,72vh)}.atlas-caption{left:18px;bottom:22px;width:calc(100% - 36px);padding:18px}.atlas-caption h2{font-size:21px}.atlas-caption p{font-size:14px}.atlas-skip{top:16px;right:18px}}
+@media(max-width:760px){
+ .walking-mode .intro{display:none}
+ .walking-mode .move-pad{bottom:18px}
+ .walk-panel{width:210px;padding:14px}.walk-panel h2{font-size:16px}.walk-panel p{font-size:12px}.journey-panel #journey-title{font-size:14px}.journey-panel .journey-progress{font-size:11px}#journey-distance{font-size:11px}
+ .explore-tools{max-width:130px}.explore-tools button,.explore-tools #map-quality{font-size:11px;min-height:42px}
+ .walking-tip,.explore-feedback p{font-size:11px}.page-action #journey-hint{font-size:12px}.story-invite-head button{font-size:12px;padding:10px}.story-invite .guestbook{padding-inline:18px}
+ .move-pad,.in-book .move-pad{opacity:1}
+}
+@media(max-width:360px){.walk-panel{width:calc(100% - 150px)}.explore-tools{max-width:124px}.walk-panel h2{font-size:14px}.journey-panel #journey-title{font-size:13px}}
+.open-invite{white-space:nowrap}
+
+/* .hall-status ở src/san-truong/style.css đã thu còn 11px trên màn hẹp, nhưng file này nạp sau và đặt
+   lại font 13px nên nhãn phình ra, đè vào nút "Âm thanh" bên phải. Trả lại cỡ chữ và chừa đúng chỗ
+   cho nút đó, giống cách .ceremony-active đang làm. */
+@media(max-width:600px){
+ /* 12px, khớp với src/san-truong/style.css. File này nạp SAU nên con số ở đây mới là con số
+    thật — sửa bên kia mà quên đây thì không thấy gì đổi. 170px chừa cho nút "Đi dạo trong
+    trường" ở lề phải (141px + 15px lề + khe), không thì góc nhãn nằm dưới nút. */
+ .hall-status{max-width:calc(100% - 180px);font-size:12px;line-height:1.6}
+}
+
+/* Trong lúc chiếu lại cảnh ba chở đi nhập học: dẹp bảng điều khiển và các nút nổi để khách nhìn cảnh,
+   chừa lại đúng tấm chú thích và nút "Bỏ qua". Hết cảnh thì lớp này được gỡ, mọi thứ trở lại như cũ. */
+.ride-cinematic :is(.walk-panel,#explore-tools,#context-actions,#walking-tip,#discovery-note,
+ #explore-feedback,.corner-note,.walk-toggle,.story-launch,.graduation-action,.controls,.gesture,
+ .scene-label,.stage-top,#map-quality,#camera-home,.move-pad){visibility:hidden}
+.ride-cinematic .flyover{z-index:9}

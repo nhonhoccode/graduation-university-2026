@@ -1,0 +1,1543 @@
+{
+ "tileSize": 16,
+ "columns": 16,
+ "count": 294,
+ "tiles": {
+  "san-xi-mang": {
+   "index": 0,
+   "solid": false
+  },
+  "san-xi-mang-2": {
+   "index": 1,
+   "solid": false
+  },
+  "san-xi-mang-3": {
+   "index": 2,
+   "solid": false
+  },
+  "san-xi-mang-4": {
+   "index": 3,
+   "solid": false
+  },
+  "san-xi-mang-5": {
+   "index": 4,
+   "solid": false
+  },
+  "san-xi-mang-6": {
+   "index": 5,
+   "solid": false
+  },
+  "san-xi-mang-7": {
+   "index": 6,
+   "solid": false
+  },
+  "san-xi-mang-nut": {
+   "index": 7,
+   "solid": false
+  },
+  "san-xi-mang-nut-2": {
+   "index": 8,
+   "solid": false
+  },
+  "san-xi-mang-nut-3": {
+   "index": 9,
+   "solid": false
+  },
+  "san-xi-mang-nut-4": {
+   "index": 10,
+   "solid": false
+  },
+  "san-xi-mang-vet": {
+   "index": 11,
+   "solid": false
+  },
+  "san-be-tong": {
+   "index": 12,
+   "solid": false
+  },
+  "gach-la-nem": {
+   "index": 13,
+   "solid": false
+  },
+  "gach-la-nem-2": {
+   "index": 14,
+   "solid": false
+  },
+  "gach-hoa": {
+   "index": 15,
+   "solid": false
+  },
+  "co-bon": {
+   "index": 16,
+   "solid": false
+  },
+  "co-bon-2": {
+   "index": 17,
+   "solid": false
+  },
+  "co-bon-3": {
+   "index": 18,
+   "solid": false
+  },
+  "co-bon-4": {
+   "index": 19,
+   "solid": false
+  },
+  "dat-kho": {
+   "index": 20,
+   "solid": false
+  },
+  "co-vien-n": {
+   "index": 21,
+   "solid": false
+  },
+  "co-vien-s": {
+   "index": 22,
+   "solid": false
+  },
+  "co-vien-w": {
+   "index": 23,
+   "solid": false
+  },
+  "co-vien-e": {
+   "index": 24,
+   "solid": false
+  },
+  "co-goc-nw": {
+   "index": 25,
+   "solid": false
+  },
+  "co-goc-ne": {
+   "index": 26,
+   "solid": false
+  },
+  "co-goc-sw": {
+   "index": 27,
+   "solid": false
+  },
+  "co-goc-se": {
+   "index": 28,
+   "solid": false
+  },
+  "co-lom-nw": {
+   "index": 29,
+   "solid": false
+  },
+  "co-lom-ne": {
+   "index": 30,
+   "solid": false
+  },
+  "co-lom-sw": {
+   "index": 31,
+   "solid": false
+  },
+  "co-lom-se": {
+   "index": 32,
+   "solid": false
+  },
+  "nuoc-ho": {
+   "index": 33,
+   "solid": true
+  },
+  "nuoc-ho-2": {
+   "index": 34,
+   "solid": true
+  },
+  "nuoc-ho-3": {
+   "index": 35,
+   "solid": true
+  },
+  "ho-vien-n": {
+   "index": 36,
+   "solid": true
+  },
+  "ho-vien-s": {
+   "index": 37,
+   "solid": true
+  },
+  "ho-vien-w": {
+   "index": 38,
+   "solid": true
+  },
+  "ho-vien-e": {
+   "index": 39,
+   "solid": true
+  },
+  "ho-goc-nw": {
+   "index": 40,
+   "solid": true
+  },
+  "ho-goc-ne": {
+   "index": 41,
+   "solid": true
+  },
+  "ho-goc-sw": {
+   "index": 42,
+   "solid": true
+  },
+  "ho-goc-se": {
+   "index": 43,
+   "solid": true
+  },
+  "ho-lom-nw": {
+   "index": 44,
+   "solid": true
+  },
+  "ho-lom-ne": {
+   "index": 45,
+   "solid": true
+  },
+  "ho-lom-sw": {
+   "index": 46,
+   "solid": true
+  },
+  "ho-lom-se": {
+   "index": 47,
+   "solid": true
+  },
+  "tuong-voi": {
+   "index": 48,
+   "solid": true
+  },
+  "tuong-voi-2": {
+   "index": 49,
+   "solid": true
+  },
+  "tuong-voi-3": {
+   "index": 50,
+   "solid": true
+  },
+  "tuong-voi-4": {
+   "index": 51,
+   "solid": true
+  },
+  "tuong-voi-5": {
+   "index": 52,
+   "solid": true
+  },
+  "tuong-voi-6": {
+   "index": 53,
+   "solid": true
+  },
+  "tuong-voi-giay": {
+   "index": 54,
+   "solid": true
+  },
+  "tuong-voi-bong": {
+   "index": 55,
+   "solid": true
+  },
+  "tuong-voi-am": {
+   "index": 56,
+   "solid": true
+  },
+  "tuong-voi-am-2": {
+   "index": 57,
+   "solid": true
+  },
+  "tuong-voi-am-3": {
+   "index": 58,
+   "solid": true
+  },
+  "go-trang": {
+   "index": 59,
+   "solid": true
+  },
+  "cua-chop-tren": {
+   "index": 60,
+   "solid": true
+  },
+  "cua-chop-duoi": {
+   "index": 61,
+   "solid": true
+  },
+  "cua-so-tren": {
+   "index": 62,
+   "solid": true
+  },
+  "cua-so-duoi": {
+   "index": 63,
+   "solid": true
+  },
+  "cua-go-tren": {
+   "index": 64,
+   "solid": true
+  },
+  "cua-go": {
+   "index": 65,
+   "solid": true
+  },
+  "hoa-gio": {
+   "index": 66,
+   "solid": true
+  },
+  "lan-can": {
+   "index": 67,
+   "solid": true
+  },
+  "hanh-lang": {
+   "index": 68,
+   "solid": true
+  },
+  "hanh-lang-tren": {
+   "index": 69,
+   "solid": true
+  },
+  "cot-hanh-lang-tren": {
+   "index": 70,
+   "solid": true
+  },
+  "cot-hanh-lang": {
+   "index": 71,
+   "solid": true
+  },
+  "cau-thang": {
+   "index": 72,
+   "solid": false
+  },
+  "mai-ngoi": {
+   "index": 73,
+   "solid": true
+  },
+  "mai-ngoi-2": {
+   "index": 74,
+   "solid": true
+  },
+  "mai-ngoi-reu": {
+   "index": 75,
+   "solid": true
+  },
+  "mai-ngoi-reu-2": {
+   "index": 76,
+   "solid": true
+  },
+  "mai-ngoi-reu-3": {
+   "index": 77,
+   "solid": true
+  },
+  "mai-ngoi-reu-4": {
+   "index": 78,
+   "solid": true
+  },
+  "mai-ngoi-mep": {
+   "index": 79,
+   "solid": true
+  },
+  "mai-ngoi-mep-reu": {
+   "index": 80,
+   "solid": true
+  },
+  "mai-ngoi-mep-reu-2": {
+   "index": 81,
+   "solid": true
+  },
+  "mai-ngoi-noc": {
+   "index": 82,
+   "solid": true
+  },
+  "mai-ngoi-noc-reu": {
+   "index": 83,
+   "solid": true
+  },
+  "mai-ngoi-trai": {
+   "index": 84,
+   "solid": true
+  },
+  "mai-ngoi-noc-trai": {
+   "index": 85,
+   "solid": true
+  },
+  "mai-ngoi-mep-trai": {
+   "index": 86,
+   "solid": true
+  },
+  "mai-ngoi-phai": {
+   "index": 87,
+   "solid": true
+  },
+  "mai-ngoi-noc-phai": {
+   "index": 88,
+   "solid": true
+  },
+  "mai-ngoi-mep-phai": {
+   "index": 89,
+   "solid": true
+  },
+  "mai-ton": {
+   "index": 90,
+   "solid": true
+  },
+  "mai-ton-mep": {
+   "index": 91,
+   "solid": true
+  },
+  "rao-sat": {
+   "index": 92,
+   "solid": true,
+   "alpha": true
+  },
+  "cong-sat-phai": {
+   "index": 93,
+   "solid": true,
+   "alpha": true
+  },
+  "cong-sat-trai": {
+   "index": 94,
+   "solid": true,
+   "alpha": true
+  },
+  "san-go": {
+   "index": 95,
+   "solid": false
+  },
+  "san-go-2": {
+   "index": 96,
+   "solid": false
+  },
+  "san-khau": {
+   "index": 97,
+   "solid": false
+  },
+  "san-khau-mep": {
+   "index": 98,
+   "solid": true
+  },
+  "san-khau-bac": {
+   "index": 99,
+   "solid": false
+  },
+  "tuong-do": {
+   "index": 100,
+   "solid": true
+  },
+  "nen-phong-hoc": {
+   "index": 101,
+   "solid": false
+  },
+  "nen-ky-tuc": {
+   "index": 102,
+   "solid": false
+  },
+  "tuong-lop": {
+   "index": 103,
+   "solid": true
+  },
+  "tuong-lop-chan": {
+   "index": 104,
+   "solid": true
+  },
+  "ke-sach": {
+   "index": 105,
+   "solid": true
+  },
+  "cua-hoi-truong-dong_0_0": {
+   "index": 106,
+   "solid": true
+  },
+  "cua-hoi-truong-dong_1_0": {
+   "index": 107,
+   "solid": true
+  },
+  "cua-hoi-truong-dong_0_1": {
+   "index": 108,
+   "solid": true
+  },
+  "cua-hoi-truong-dong_1_1": {
+   "index": 109,
+   "solid": true
+  },
+  "cua-hoi-truong-mo_0_0": {
+   "index": 110,
+   "solid": false
+  },
+  "cua-hoi-truong-mo_1_0": {
+   "index": 111,
+   "solid": false
+  },
+  "cua-hoi-truong-mo_0_1": {
+   "index": 112,
+   "solid": false
+  },
+  "cua-hoi-truong-mo_1_1": {
+   "index": 113,
+   "solid": false
+  },
+  "cong-truong_0_0": {
+   "index": 114,
+   "solid": false,
+   "alpha": true
+  },
+  "cong-truong_1_0": {
+   "index": 115,
+   "solid": false,
+   "alpha": true
+  },
+  "cong-truong_2_0": {
+   "index": 116,
+   "solid": false,
+   "alpha": true
+  },
+  "cong-truong_3_0": {
+   "index": 117,
+   "solid": false,
+   "alpha": true
+  },
+  "cong-truong_4_0": {
+   "index": 118,
+   "solid": false,
+   "alpha": true
+  },
+  "cong-truong_5_0": {
+   "index": 119,
+   "solid": false,
+   "alpha": true
+  },
+  "cong-truong_6_0": {
+   "index": 120,
+   "solid": false,
+   "alpha": true
+  },
+  "cong-truong_7_0": {
+   "index": 121,
+   "solid": false,
+   "alpha": true
+  },
+  "cong-truong_0_1": {
+   "index": 122,
+   "solid": false,
+   "alpha": true
+  },
+  "cong-truong_1_1": {
+   "index": 123,
+   "solid": false,
+   "alpha": true
+  },
+  "cong-truong_2_1": {
+   "index": 124,
+   "solid": false,
+   "alpha": true
+  },
+  "cong-truong_3_1": {
+   "index": 125,
+   "solid": false,
+   "alpha": true
+  },
+  "cong-truong_4_1": {
+   "index": 126,
+   "solid": false,
+   "alpha": true
+  },
+  "cong-truong_5_1": {
+   "index": 127,
+   "solid": false,
+   "alpha": true
+  },
+  "cong-truong_6_1": {
+   "index": 128,
+   "solid": false,
+   "alpha": true
+  },
+  "cong-truong_7_1": {
+   "index": 129,
+   "solid": false,
+   "alpha": true
+  },
+  "cong-truong_0_2": {
+   "index": 130,
+   "solid": true,
+   "alpha": true
+  },
+  "cong-truong_1_2": {
+   "index": 131,
+   "solid": true,
+   "alpha": true
+  },
+  "cong-truong_2_2": {
+   "index": 132,
+   "solid": false,
+   "alpha": true
+  },
+  "cong-truong_3_2": {
+   "index": 133,
+   "solid": false,
+   "alpha": true
+  },
+  "cong-truong_4_2": {
+   "index": 134,
+   "solid": false,
+   "alpha": true
+  },
+  "cong-truong_5_2": {
+   "index": 135,
+   "solid": false,
+   "alpha": true
+  },
+  "cong-truong_6_2": {
+   "index": 136,
+   "solid": true,
+   "alpha": true
+  },
+  "cong-truong_7_2": {
+   "index": 137,
+   "solid": true,
+   "alpha": true
+  },
+  "cong-truong_0_3": {
+   "index": 138,
+   "solid": true
+  },
+  "cong-truong_1_3": {
+   "index": 139,
+   "solid": true
+  },
+  "cong-truong_2_3": {
+   "index": 140,
+   "solid": false,
+   "alpha": true
+  },
+  "cong-truong_3_3": {
+   "index": 141,
+   "solid": false,
+   "alpha": true
+  },
+  "cong-truong_4_3": {
+   "index": 142,
+   "solid": false,
+   "alpha": true
+  },
+  "cong-truong_5_3": {
+   "index": 143,
+   "solid": false,
+   "alpha": true
+  },
+  "cong-truong_6_3": {
+   "index": 144,
+   "solid": true
+  },
+  "cong-truong_7_3": {
+   "index": 145,
+   "solid": true
+  },
+  "bang_0_0": {
+   "index": 146,
+   "solid": false,
+   "alpha": true
+  },
+  "bang_1_0": {
+   "index": 147,
+   "solid": false,
+   "alpha": true
+  },
+  "bang_2_0": {
+   "index": 148,
+   "solid": false,
+   "alpha": true
+  },
+  "bang_0_1": {
+   "index": 149,
+   "solid": false,
+   "alpha": true
+  },
+  "bang_1_1": {
+   "index": 150,
+   "solid": false,
+   "alpha": true
+  },
+  "bang_2_1": {
+   "index": 151,
+   "solid": false,
+   "alpha": true
+  },
+  "bang_0_2": {
+   "index": 152,
+   "solid": false,
+   "alpha": true
+  },
+  "bang_1_2": {
+   "index": 153,
+   "solid": false,
+   "alpha": true
+  },
+  "bang_2_2": {
+   "index": 154,
+   "solid": false,
+   "alpha": true
+  },
+  "bang_0_3": {
+   "index": 155,
+   "solid": false,
+   "alpha": true
+  },
+  "bang_1_3": {
+   "index": 156,
+   "solid": true,
+   "alpha": true
+  },
+  "bang_2_3": {
+   "index": 157,
+   "solid": false,
+   "alpha": true
+  },
+  "bang-2_0_0": {
+   "index": 158,
+   "solid": false,
+   "alpha": true
+  },
+  "bang-2_1_0": {
+   "index": 159,
+   "solid": false,
+   "alpha": true
+  },
+  "bang-2_2_0": {
+   "index": 160,
+   "solid": false,
+   "alpha": true
+  },
+  "bang-2_0_1": {
+   "index": 161,
+   "solid": false,
+   "alpha": true
+  },
+  "bang-2_1_1": {
+   "index": 162,
+   "solid": false,
+   "alpha": true
+  },
+  "bang-2_2_1": {
+   "index": 163,
+   "solid": false,
+   "alpha": true
+  },
+  "bang-2_0_2": {
+   "index": 164,
+   "solid": false,
+   "alpha": true
+  },
+  "bang-2_1_2": {
+   "index": 165,
+   "solid": false,
+   "alpha": true
+  },
+  "bang-2_2_2": {
+   "index": 166,
+   "solid": false,
+   "alpha": true
+  },
+  "bang-2_0_3": {
+   "index": 167,
+   "solid": false,
+   "alpha": true
+  },
+  "bang-2_1_3": {
+   "index": 168,
+   "solid": true,
+   "alpha": true
+  },
+  "bang-2_2_3": {
+   "index": 169,
+   "solid": false,
+   "alpha": true
+  },
+  "xa-cu_0_0": {
+   "index": 170,
+   "solid": false,
+   "alpha": true
+  },
+  "xa-cu_1_0": {
+   "index": 171,
+   "solid": false,
+   "alpha": true
+  },
+  "xa-cu_2_0": {
+   "index": 172,
+   "solid": false,
+   "alpha": true
+  },
+  "xa-cu_0_1": {
+   "index": 173,
+   "solid": false,
+   "alpha": true
+  },
+  "xa-cu_1_1": {
+   "index": 174,
+   "solid": false,
+   "alpha": true
+  },
+  "xa-cu_2_1": {
+   "index": 175,
+   "solid": false,
+   "alpha": true
+  },
+  "xa-cu_0_2": {
+   "index": 176,
+   "solid": false,
+   "alpha": true
+  },
+  "xa-cu_1_2": {
+   "index": 177,
+   "solid": false,
+   "alpha": true
+  },
+  "xa-cu_2_2": {
+   "index": 178,
+   "solid": false,
+   "alpha": true
+  },
+  "xa-cu_0_3": {
+   "index": 179,
+   "solid": false,
+   "alpha": true
+  },
+  "xa-cu_1_3": {
+   "index": 180,
+   "solid": true,
+   "alpha": true
+  },
+  "xa-cu_2_3": {
+   "index": 181,
+   "solid": false,
+   "alpha": true
+  },
+  "phuong_0_0": {
+   "index": 182,
+   "solid": false,
+   "alpha": true
+  },
+  "phuong_1_0": {
+   "index": 183,
+   "solid": false,
+   "alpha": true
+  },
+  "phuong_2_0": {
+   "index": 184,
+   "solid": false,
+   "alpha": true
+  },
+  "phuong_0_1": {
+   "index": 185,
+   "solid": false,
+   "alpha": true
+  },
+  "phuong_1_1": {
+   "index": 186,
+   "solid": false,
+   "alpha": true
+  },
+  "phuong_2_1": {
+   "index": 187,
+   "solid": false,
+   "alpha": true
+  },
+  "phuong_0_2": {
+   "index": 188,
+   "solid": false,
+   "alpha": true
+  },
+  "phuong_1_2": {
+   "index": 189,
+   "solid": false,
+   "alpha": true
+  },
+  "phuong_2_2": {
+   "index": 190,
+   "solid": false,
+   "alpha": true
+  },
+  "phuong_0_3": {
+   "index": 191,
+   "solid": false,
+   "alpha": true
+  },
+  "phuong_1_3": {
+   "index": 192,
+   "solid": true,
+   "alpha": true
+  },
+  "phuong_2_3": {
+   "index": 193,
+   "solid": false,
+   "alpha": true
+  },
+  "bang-lang_0_0": {
+   "index": 194,
+   "solid": false,
+   "alpha": true
+  },
+  "bang-lang_1_0": {
+   "index": 195,
+   "solid": false,
+   "alpha": true
+  },
+  "bang-lang_2_0": {
+   "index": 196,
+   "solid": false,
+   "alpha": true
+  },
+  "bang-lang_0_1": {
+   "index": 197,
+   "solid": false,
+   "alpha": true
+  },
+  "bang-lang_1_1": {
+   "index": 198,
+   "solid": false
+  },
+  "bang-lang_2_1": {
+   "index": 199,
+   "solid": false,
+   "alpha": true
+  },
+  "bang-lang_0_2": {
+   "index": 200,
+   "solid": false,
+   "alpha": true
+  },
+  "bang-lang_1_2": {
+   "index": 201,
+   "solid": false,
+   "alpha": true
+  },
+  "bang-lang_2_2": {
+   "index": 202,
+   "solid": false,
+   "alpha": true
+  },
+  "bang-lang_0_3": {
+   "index": 203,
+   "solid": false,
+   "alpha": true
+  },
+  "bang-lang_1_3": {
+   "index": 204,
+   "solid": true,
+   "alpha": true
+  },
+  "bang-lang_2_3": {
+   "index": 205,
+   "solid": false,
+   "alpha": true
+  },
+  "cau_0_0": {
+   "index": 206,
+   "solid": false,
+   "alpha": true
+  },
+  "cau_1_0": {
+   "index": 207,
+   "solid": false,
+   "alpha": true
+  },
+  "cau_2_0": {
+   "index": 208,
+   "solid": false,
+   "alpha": true
+  },
+  "cau_0_1": {
+   "index": 209,
+   "solid": false,
+   "alpha": true
+  },
+  "cau_1_1": {
+   "index": 210,
+   "solid": false,
+   "alpha": true
+  },
+  "cau_2_1": {
+   "index": 211,
+   "solid": false,
+   "alpha": true
+  },
+  "cau_0_2": {
+   "index": 212,
+   "solid": false,
+   "alpha": true
+  },
+  "cau_1_2": {
+   "index": 213,
+   "solid": false,
+   "alpha": true
+  },
+  "cau_2_2": {
+   "index": 214,
+   "solid": false,
+   "alpha": true
+  },
+  "cau_0_3": {
+   "index": 215,
+   "solid": false,
+   "alpha": true
+  },
+  "cau_1_3": {
+   "index": 216,
+   "solid": true,
+   "alpha": true
+  },
+  "cau_2_3": {
+   "index": 217,
+   "solid": false,
+   "alpha": true
+  },
+  "cot-co_0_0": {
+   "index": 218,
+   "solid": false,
+   "alpha": true
+  },
+  "cot-co_1_0": {
+   "index": 219,
+   "solid": false,
+   "alpha": true
+  },
+  "cot-co_2_0": {
+   "index": 220,
+   "solid": false,
+   "alpha": true
+  },
+  "cot-co_0_1": {
+   "index": 221,
+   "solid": false,
+   "alpha": true
+  },
+  "cot-co_1_1": {
+   "index": 222,
+   "solid": false,
+   "alpha": true
+  },
+  "cot-co_2_1": {
+   "index": 223,
+   "solid": false,
+   "alpha": true
+  },
+  "cot-co_0_2": {
+   "index": 224,
+   "solid": false,
+   "alpha": true
+  },
+  "cot-co_1_2": {
+   "index": 225,
+   "solid": false,
+   "alpha": true
+  },
+  "cot-co_2_2": {
+   "index": 226,
+   "solid": false,
+   "alpha": true
+  },
+  "cot-co_0_3": {
+   "index": 227,
+   "solid": true,
+   "alpha": true
+  },
+  "cot-co_1_3": {
+   "index": 228,
+   "solid": true,
+   "alpha": true
+  },
+  "cot-co_2_3": {
+   "index": 229,
+   "solid": true,
+   "alpha": true
+  },
+  "ghe-da_0_0": {
+   "index": 230,
+   "solid": true,
+   "alpha": true
+  },
+  "ghe-da_1_0": {
+   "index": 231,
+   "solid": true,
+   "alpha": true
+  },
+  "xe-may_0_0": {
+   "index": 232,
+   "solid": false,
+   "alpha": true
+  },
+  "xe-may_1_0": {
+   "index": 233,
+   "solid": false,
+   "alpha": true
+  },
+  "xe-may_2_0": {
+   "index": 234,
+   "solid": false,
+   "alpha": true
+  },
+  "xe-may_0_1": {
+   "index": 235,
+   "solid": true,
+   "alpha": true
+  },
+  "xe-may_1_1": {
+   "index": 236,
+   "solid": true,
+   "alpha": true
+  },
+  "xe-may_2_1": {
+   "index": 237,
+   "solid": true,
+   "alpha": true
+  },
+  "xe-dap_0_0": {
+   "index": 238,
+   "solid": false,
+   "alpha": true
+  },
+  "xe-dap_1_0": {
+   "index": 239,
+   "solid": false,
+   "alpha": true
+  },
+  "xe-dap_2_0": {
+   "index": 240,
+   "solid": false,
+   "alpha": true
+  },
+  "xe-dap_0_1": {
+   "index": 241,
+   "solid": true,
+   "alpha": true
+  },
+  "xe-dap_1_1": {
+   "index": 242,
+   "solid": true,
+   "alpha": true
+  },
+  "xe-dap_2_1": {
+   "index": 243,
+   "solid": true,
+   "alpha": true
+  },
+  "quan-tra-da_0_0": {
+   "index": 244,
+   "solid": false,
+   "alpha": true
+  },
+  "quan-tra-da_1_0": {
+   "index": 245,
+   "solid": false,
+   "alpha": true
+  },
+  "quan-tra-da_2_0": {
+   "index": 246,
+   "solid": false,
+   "alpha": true
+  },
+  "quan-tra-da_3_0": {
+   "index": 247,
+   "solid": false,
+   "alpha": true
+  },
+  "quan-tra-da_0_1": {
+   "index": 248,
+   "solid": false,
+   "alpha": true
+  },
+  "quan-tra-da_1_1": {
+   "index": 249,
+   "solid": false,
+   "alpha": true
+  },
+  "quan-tra-da_2_1": {
+   "index": 250,
+   "solid": false,
+   "alpha": true
+  },
+  "quan-tra-da_3_1": {
+   "index": 251,
+   "solid": false,
+   "alpha": true
+  },
+  "quan-tra-da_0_2": {
+   "index": 252,
+   "solid": true,
+   "alpha": true
+  },
+  "quan-tra-da_1_2": {
+   "index": 253,
+   "solid": true,
+   "alpha": true
+  },
+  "quan-tra-da_2_2": {
+   "index": 254,
+   "solid": true,
+   "alpha": true
+  },
+  "quan-tra-da_3_2": {
+   "index": 255,
+   "solid": true,
+   "alpha": true
+  },
+  "ban-giang-duong_0_0": {
+   "index": 256,
+   "solid": true,
+   "alpha": true
+  },
+  "ban-giang-duong_1_0": {
+   "index": 257,
+   "solid": true,
+   "alpha": true
+  },
+  "ban-giang-duong_0_1": {
+   "index": 258,
+   "solid": true,
+   "alpha": true
+  },
+  "ban-giang-duong_1_1": {
+   "index": 259,
+   "solid": true,
+   "alpha": true
+  },
+  "may-tinh_0_0": {
+   "index": 260,
+   "solid": true,
+   "alpha": true
+  },
+  "may-tinh_1_0": {
+   "index": 261,
+   "solid": true,
+   "alpha": true
+  },
+  "may-tinh_0_1": {
+   "index": 262,
+   "solid": true,
+   "alpha": true
+  },
+  "may-tinh_1_1": {
+   "index": 263,
+   "solid": true,
+   "alpha": true
+  },
+  "giuong-tang_0_0": {
+   "index": 264,
+   "solid": true,
+   "alpha": true
+  },
+  "giuong-tang_1_0": {
+   "index": 265,
+   "solid": true,
+   "alpha": true
+  },
+  "giuong-tang_0_1": {
+   "index": 266,
+   "solid": true
+  },
+  "giuong-tang_1_1": {
+   "index": 267,
+   "solid": true
+  },
+  "giuong-tang_0_2": {
+   "index": 268,
+   "solid": true,
+   "alpha": true
+  },
+  "giuong-tang_1_2": {
+   "index": 269,
+   "solid": true,
+   "alpha": true
+  },
+  "bang-xanh_0_0": {
+   "index": 270,
+   "solid": true,
+   "alpha": true
+  },
+  "bang-xanh_1_0": {
+   "index": 271,
+   "solid": true,
+   "alpha": true
+  },
+  "bang-xanh_2_0": {
+   "index": 272,
+   "solid": true,
+   "alpha": true
+  },
+  "bang-xanh_0_1": {
+   "index": 273,
+   "solid": true,
+   "alpha": true
+  },
+  "bang-xanh_1_1": {
+   "index": 274,
+   "solid": true,
+   "alpha": true
+  },
+  "bang-xanh_2_1": {
+   "index": 275,
+   "solid": true,
+   "alpha": true
+  },
+  "phong-le_0_0": {
+   "index": 276,
+   "solid": true,
+   "alpha": true
+  },
+  "phong-le_1_0": {
+   "index": 277,
+   "solid": true,
+   "alpha": true
+  },
+  "phong-le_2_0": {
+   "index": 278,
+   "solid": true,
+   "alpha": true
+  },
+  "phong-le_3_0": {
+   "index": 279,
+   "solid": true,
+   "alpha": true
+  },
+  "phong-le_4_0": {
+   "index": 280,
+   "solid": true,
+   "alpha": true
+  },
+  "phong-le_5_0": {
+   "index": 281,
+   "solid": true,
+   "alpha": true
+  },
+  "phong-le_0_1": {
+   "index": 282,
+   "solid": true,
+   "alpha": true
+  },
+  "phong-le_1_1": {
+   "index": 283,
+   "solid": true
+  },
+  "phong-le_2_1": {
+   "index": 284,
+   "solid": true
+  },
+  "phong-le_3_1": {
+   "index": 285,
+   "solid": true
+  },
+  "phong-le_4_1": {
+   "index": 286,
+   "solid": true
+  },
+  "phong-le_5_1": {
+   "index": 287,
+   "solid": true,
+   "alpha": true
+  },
+  "phong-le_0_2": {
+   "index": 288,
+   "solid": true,
+   "alpha": true
+  },
+  "phong-le_1_2": {
+   "index": 289,
+   "solid": true,
+   "alpha": true
+  },
+  "phong-le_2_2": {
+   "index": 290,
+   "solid": true,
+   "alpha": true
+  },
+  "phong-le_3_2": {
+   "index": 291,
+   "solid": true,
+   "alpha": true
+  },
+  "phong-le_4_2": {
+   "index": 292,
+   "solid": true,
+   "alpha": true
+  },
+  "phong-le_5_2": {
+   "index": 293,
+   "solid": true,
+   "alpha": true
+  }
+ },
+ "groups": {
+  "cua-hoi-truong-dong": {
+   "cols": 2,
+   "rows": 2
+  },
+  "cua-hoi-truong-mo": {
+   "cols": 2,
+   "rows": 2
+  },
+  "cong-truong": {
+   "cols": 8,
+   "rows": 4
+  },
+  "bang": {
+   "cols": 3,
+   "rows": 4
+  },
+  "bang-2": {
+   "cols": 3,
+   "rows": 4
+  },
+  "xa-cu": {
+   "cols": 3,
+   "rows": 4
+  },
+  "phuong": {
+   "cols": 3,
+   "rows": 4
+  },
+  "bang-lang": {
+   "cols": 3,
+   "rows": 4
+  },
+  "cau": {
+   "cols": 3,
+   "rows": 4
+  },
+  "cot-co": {
+   "cols": 3,
+   "rows": 4
+  },
+  "ghe-da": {
+   "cols": 2,
+   "rows": 1
+  },
+  "xe-may": {
+   "cols": 3,
+   "rows": 2
+  },
+  "xe-dap": {
+   "cols": 3,
+   "rows": 2
+  },
+  "quan-tra-da": {
+   "cols": 4,
+   "rows": 3
+  },
+  "ban-giang-duong": {
+   "cols": 2,
+   "rows": 2
+  },
+  "may-tinh": {
+   "cols": 2,
+   "rows": 2
+  },
+  "giuong-tang": {
+   "cols": 2,
+   "rows": 3
+  },
+  "bang-xanh": {
+   "cols": 3,
+   "rows": 2
+  },
+  "phong-le": {
+   "cols": 6,
+   "rows": 3
+  }
+ },
+ "mix": {
+  "san": [
+   "san-xi-mang",
+   "san-xi-mang",
+   "san-xi-mang",
+   "san-xi-mang",
+   "san-xi-mang",
+   "san-xi-mang",
+   "san-xi-mang",
+   "san-xi-mang",
+   "san-xi-mang",
+   "san-xi-mang",
+   "san-xi-mang",
+   "san-xi-mang",
+   "san-xi-mang",
+   "san-xi-mang",
+   "san-xi-mang-2",
+   "san-xi-mang-3",
+   "san-xi-mang-4",
+   "san-xi-mang-5",
+   "san-xi-mang-6",
+   "san-xi-mang-7",
+   "san-xi-mang-vet"
+  ],
+  "co": [
+   "co-bon",
+   "co-bon-2",
+   "co-bon-3",
+   "co-bon",
+   "co-bon-2",
+   "co-bon-3",
+   "co-bon-4"
+  ],
+  "tuong": [
+   "tuong-voi",
+   "tuong-voi",
+   "tuong-voi",
+   "tuong-voi",
+   "tuong-voi",
+   "tuong-voi",
+   "tuong-voi",
+   "tuong-voi-2",
+   "tuong-voi-3",
+   "tuong-voi-4",
+   "tuong-voi-5",
+   "tuong-voi-6"
+  ],
+  "chan": [
+   "tuong-voi-am-2",
+   "tuong-voi-am-3",
+   "tuong-voi-am-2",
+   "tuong-voi-am-3",
+   "tuong-voi-am"
+  ],
+  "mai": [
+   "mai-ngoi",
+   "mai-ngoi",
+   "mai-ngoi",
+   "mai-ngoi",
+   "mai-ngoi",
+   "mai-ngoi",
+   "mai-ngoi",
+   "mai-ngoi-2",
+   "mai-ngoi-2",
+   "mai-ngoi-2",
+   "mai-ngoi-2",
+   "mai-ngoi-2",
+   "mai-ngoi-2",
+   "mai-ngoi-2",
+   "mai-ngoi-reu-2",
+   "mai-ngoi-reu-3"
+  ],
+  "maiNoc": [
+   "mai-ngoi-noc",
+   "mai-ngoi-noc",
+   "mai-ngoi-noc",
+   "mai-ngoi-noc-reu"
+  ],
+  "maiMep": [
+   "mai-ngoi-mep",
+   "mai-ngoi-mep",
+   "mai-ngoi-mep",
+   "mai-ngoi-mep",
+   "mai-ngoi-mep",
+   "mai-ngoi-mep",
+   "mai-ngoi-mep",
+   "mai-ngoi-mep",
+   "mai-ngoi-mep-reu",
+   "mai-ngoi-mep-reu-2"
+  ],
+  "nuoc": [
+   "nuoc-ho",
+   "nuoc-ho-2",
+   "nuoc-ho-3"
+  ],
+  "go": [
+   "san-go",
+   "san-go-2"
+  ]
+ },
+ "pairs": {
+  "ngang": [
+   "san-xi-mang-nut",
+   "san-xi-mang-nut-2"
+  ],
+  "doc": [
+   "san-xi-mang-nut-3",
+   "san-xi-mang-nut-4"
+  ]
+ }
+}

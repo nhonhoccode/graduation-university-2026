@@ -1,0 +1,92 @@
+/* The 14-page walk is a small collection of keepsakes, not a task list. */
+.walking-mode .walk-panel{width:310px;padding:18px 18px 14px}
+.walking-mode .walk-panel h2{margin-bottom:10px}
+.journey-panel{gap:0;margin:0}
+.journey-panel .journey-count{margin-bottom:8px}
+.journey-panel .journey-track{height:5px;margin:0 0 10px;border-radius:5px}
+.journey-years{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-bottom:12px}
+.journey-year{display:grid;place-items:center;min-height:25px;border-bottom:2px solid var(--ui-line);color:var(--ui-muted);font:600 11px/1.4 var(--font-ui)}
+.journey-year.is-active{border-color:var(--ui-accent-ink);color:var(--ui-accent-ink)}
+.journey-year.is-complete{border-color:var(--ui-good);color:var(--ui-good)}
+.journey-keepsake{display:flex;align-items:center;gap:12px;min-width:0;margin-bottom:10px}
+.journey-keepsake img{display:block;flex:none;width:62px;height:74px;object-fit:cover;border:4px solid var(--ui-paper);box-shadow:0 2px 12px rgb(23 46 75 / .14);transform:rotate(-4deg);background:var(--ui-soft)}
+.journey-keepsake>div{min-width:0}
+#journey-page-number{display:block;margin-bottom:5px;color:var(--ui-accent-ink);font:700 10px/1.4 var(--font-ui);letter-spacing:.08em}
+.walking-mode .journey-keepsake p{margin:0;color:var(--ui-ink);font:600 15px/1.45 var(--font-ui)}
+.walking-mode .journey-panel #journey-chapter{font:400 11px/1.5 var(--font-ui);margin:2px 0 8px}
+.walking-mode .journey-panel #journey-title{display:none}
+.walking-mode .journey-panel #journey-go{width:100%;min-height:44px;margin:0;padding:9px 12px;border:1px solid var(--ui-edge);background:var(--ui-soft);font:600 12px/1.5 var(--font-ui)}
+.walking-mode .journey-panel #journey-go:hover{background:var(--ui-accent-soft)}
+/* Mở lại một trang đã kẹp mà không đụng tới tiến độ đang lưu. Mỗi trang là một con tem số,
+   kẹp dần vào sổ — nhìn ra ngay đã đi được bao xa, khỏi phải bung một danh sách xổ xuống. */
+.journey-review{margin-top:12px;padding-top:11px;border-top:1px solid var(--ui-line)}
+.journey-review[hidden]{display:none}
+.journey-review-label{margin:0 0 7px;color:var(--ui-muted);font:600 10px/1.4 var(--font-ui);letter-spacing:.06em;text-transform:uppercase}
+/* 7 cột trên bảng rộng 310px cho ô ~36px. Trên điện thoại bảng chỉ 224px (202px ở màn 360px),
+   7 cột rơi xuống ~23px — dưới mức sàn 24x24 của WCAG 2.5.8, bấm là lệch sang trang bên cạnh.
+   Nên mobile hạ còn 5 cột. */
+.journey-review-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.walking-mode .journey-panel .journey-stamp{display:grid;place-items:center;min-width:0;min-height:34px;padding:0;border:1px solid var(--ui-line);border-radius:5px;background:var(--ui-paper);color:var(--ui-accent-ink);cursor:pointer;transition:background-color .15s,border-color .15s,transform .15s var(--ui-ease)}
+.journey-stamp-no{font:700 11px/1 var(--font-ui);letter-spacing:.02em}
+.walking-mode .journey-panel .journey-stamp:hover:not(:disabled){border-color:var(--ui-accent-ink);background:var(--ui-accent-soft);transform:translateY(-1px)}
+.walking-mode .journey-panel .journey-stamp:disabled{opacity:.45;cursor:default}
+
+.memory-reward{position:absolute;left:24px;bottom:24px;z-index:6;display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 12px;align-items:start;width:min(380px,calc(100% - 48px));padding:16px 18px;background:var(--ui-paper);border-left:4px solid var(--ui-good);border-radius:var(--ui-radius);box-shadow:var(--ui-shadow);color:var(--ui-ink);animation:memory-reward-in .25s var(--ui-ease) both}
+.memory-reward[hidden]{display:none}
+.memory-reward-seal{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ui-good);color:#fff;font:700 18px/1 var(--font-ui)}
+.memory-reward strong{display:block;font:700 15px/1.45 var(--font-ui)}
+.memory-reward p{margin:4px 0 0;color:var(--ui-text);font:400 13px/1.6 var(--font-ui)}
+.memory-reward button{grid-column:2;justify-self:start;min-height:40px;margin-top:4px;padding:4px 0;border:0;background:none;color:var(--ui-accent-ink);font:600 13px/1.5 var(--font-ui);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.reading .memory-reward{visibility:hidden}
+@keyframes memory-reward-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* Opening a page reveals a photograph as a physical keepsake. A puzzle's
+   photograph stays veiled until the short game has told its punchline. */
+.memory-page[open]{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1fr);width:min(870px,calc(100% - 32px));max-width:none;max-height:calc(100dvh - 32px);margin:auto;padding:0;border:0;border-radius:12px;overflow:auto;background:var(--ui-paper);color:var(--ui-text);box-shadow:0 22px 70px rgb(10 23 37 / .28);text-align:left}
+.memory-page::backdrop{background:rgb(17 30 46 / .68)}
+.memory-page-visual{position:relative;min-width:0;min-height:420px;margin:0;overflow:hidden;background:#1c3049}
+.memory-page-visual img{display:block;width:100%;height:100%;object-fit:cover}
+.memory-page-visual.is-preview img{filter:blur(9px) saturate(.8) brightness(.68);transform:scale(1.1)}
+.memory-page-visual.is-object img{object-fit:contain;width:55%;height:55%;margin:22% auto;image-rendering:pixelated}
+.memory-page-cover{position:absolute;inset:0;display:grid;place-items:center;padding:24px;color:#fffaf0;text-align:center;font:700 clamp(28px,4vw,42px)/1.2 var(--font-ui);text-shadow:0 2px 16px rgb(0 0 0 / .5)}
+.memory-page-visual figcaption{position:absolute;left:16px;bottom:16px;padding:7px 10px;background:rgb(23 46 75 / .86);color:#fff;font:500 11px/1.5 var(--font-ui)}
+.memory-page-copy{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:36px 40px}
+.memory-page .memory-page-folio{margin:0 0 14px;color:var(--ui-accent-ink);font:700 12px/1.5 var(--font-ui);letter-spacing:.025em}
+.memory-page .choi-ten{margin:0 0 18px;color:var(--ui-ink);font:700 clamp(28px,3vw,36px)/1.25 var(--font-ui);letter-spacing:-.035em}
+.memory-page .doc-than{margin:0 0 22px;color:var(--ui-text);font:400 16px/1.85 var(--font-ui);white-space:pre-line}
+.memory-page .chuong-cau{margin:0 0 22px;color:var(--ui-accent-ink);font:600 18px/1.6 var(--font-ui)}
+.memory-page .nut{align-self:flex-start;min-height:48px;margin-top:4px;padding:11px 18px;border:0;border-radius:var(--ui-radius);background:var(--ui-ink);color:var(--ui-paper);font:600 14px/1.5 var(--font-ui);cursor:pointer}
+.memory-page .nut:hover{background:var(--ui-hover)}
+.memory-page :focus-visible,.memory-reward :focus-visible{outline:3px solid var(--ui-accent-ink);outline-offset:3px}
+
+@media(max-width:760px){
+ .walking-mode .walk-panel{width:224px;padding:12px 13px 9px}
+ .walking-mode .walk-panel h2{font-size:15px;margin-bottom:6px}
+ .journey-panel .journey-track{margin-bottom:6px}
+ .journey-years{gap:3px;margin-bottom:8px}.journey-year{min-height:20px;font-size:10px}
+ .journey-keepsake{gap:8px;margin-bottom:4px}.journey-keepsake img{width:45px;height:55px;border-width:3px}
+ #journey-page-number{font-size:9px;margin-bottom:2px}
+ .walking-mode .journey-keepsake p{font-size:12px;line-height:1.4}
+ .walking-mode .journey-panel #journey-chapter{font-size:10px;margin:4px 0 6px}
+ .walking-mode .journey-panel #journey-go{font-size:11px;min-height:42px}
+ .journey-review{margin-top:8px;padding-top:8px}
+ .journey-review-label{margin-bottom:5px;font-size:9px}
+ .journey-review-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+ .walking-mode .journey-panel .journey-stamp{min-height:34px}.journey-stamp-no{font-size:11px}
+ .stage:has(#page-action:not([hidden])) .journey-years,.stage:has(#page-action:not([hidden])) .journey-keepsake,.stage:has(#page-action:not([hidden])) #journey-chapter,.stage:has(#page-action:not([hidden])) #journey-go,.stage:has(#page-action:not([hidden])) .journey-review{display:none}
+ .stage:has(.memory-reward:not([hidden])) .journey-years,.stage:has(.memory-reward:not([hidden])) .journey-keepsake,.stage:has(.memory-reward:not([hidden])) #journey-chapter,.stage:has(.memory-reward:not([hidden])) #journey-go,.stage:has(.memory-reward:not([hidden])) .journey-review{display:none}
+ .memory-reward{left:14px;bottom:112px;width:calc(100% - 28px);padding:12px 14px}
+ .memory-page[open]{display:block;width:100%;max-height:90dvh;margin:auto 0 0;border-radius:14px 14px 0 0}
+ .memory-page-visual{height:175px;min-height:175px}.memory-page-visual img{object-position:center 38%}
+ .memory-page-visual figcaption{bottom:10px;left:14px;font-size:10px}
+ .memory-page-cover{font-size:27px}
+ .memory-page-copy{padding:20px 22px 26px}
+ .memory-page .memory-page-folio{font-size:11px;margin-bottom:8px}
+ .memory-page .choi-ten{font-size:25px;margin-bottom:13px}
+ .memory-page .doc-than{font-size:14px;line-height:1.75;margin-bottom:14px}
+ .memory-page .chuong-cau{font-size:15px;margin-bottom:14px}
+ .memory-page .nut{align-self:stretch;width:100%;margin-top:4px}
+}
+@media(max-width:360px){.walking-mode .walk-panel{width:202px}.memory-page-visual{height:135px;min-height:135px}.memory-page-copy{padding:17px 18px 21px}}
+@media(max-height:700px) and (max-width:760px){.memory-page-visual{height:120px;min-height:120px}.memory-page .doc-than{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.memory-reward{animation:none}}

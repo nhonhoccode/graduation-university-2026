@@ -1,0 +1,11 @@
+name = "duanbimat"
+compatibility_date = "2026-10-01"
+pages_build_output_dir = "dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "duanbimat"
+# Điền id thật từ `npx wrangler d1 create duanbimat` trước khi deploy.
+# `npm run deploy` sẽ dừng ngay ở tools/check-content.mjs nếu đây chưa phải một UUID.
+database_id = "6a0f6ef8-df24-461d-b1b4-f153b754f5ef"
+migrations_dir = "migrations"

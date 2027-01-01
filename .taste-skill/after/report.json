@@ -1,0 +1,1655 @@
+{
+ "url": "http://127.0.0.1:8788/#thiep",
+ "at": "2026-11-04T17:23:18.694Z",
+ "allow": [],
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 900,
+   "load": "load",
+   "screens": 6,
+   "filled": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "motion": {
+    "elements": 23,
+    "css": 7,
+    "transitions": 16,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "page": {
+     "height": 4507,
+     "screens": 5,
+     "words": 438,
+     "img": 28,
+     "video": 0,
+     "canvas": 0,
+     "svg": 0,
+     "sections": 3,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 14,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "cong-truong-2011.jpg",
+      "toan-canh-2011.jpg",
+      "item-anh.png",
+      "item-ve-xe.png",
+      "item-the-sv.png",
+      "item-sach.png",
+      "item-tra-da.png",
+      "item-ve-xe.png"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Mời bạn",
+     "words": 2,
+     "chars": 7,
+     "lines": 1,
+     "size": 144,
+     "vw": 10,
+     "font": "Anton",
+     "weight": 400,
+     "tracking": -0.01,
+     "leading": 1.12,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "center",
+     "position": "center",
+     "widthRatio": 0.31,
+     "top": 96,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Mời bạn",
+     "words": 2,
+     "lines": 1,
+     "size": 144,
+     "font": "Anton"
+    },
+    "headings": [
+     {
+      "text": "Mời bạn",
+      "words": 2,
+      "chars": 7,
+      "lines": 1,
+      "size": 144,
+      "vw": 10,
+      "font": "Anton",
+      "weight": 400,
+      "tracking": -0.01,
+      "leading": 1.12,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.31,
+      "top": 96,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "25.11 · 8h30 sáng",
+      "words": 4,
+      "chars": 17,
+      "lines": 1,
+      "size": 72,
+      "vw": 5,
+      "font": "Anton",
+      "weight": 400,
+      "tracking": -0.01,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.33,
+      "top": 530,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "Viết vào lưu bút",
+      "words": 4,
+      "chars": 16,
+      "lines": 1,
+      "size": 72,
+      "vw": 5,
+      "font": "Anton",
+      "weight": 400,
+      "tracking": -0.01,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "right",
+      "widthRatio": 0.43,
+      "top": 1383,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Bốn năm, mười hai trang",
+      "words": 5,
+      "chars": 23,
+      "lines": 2,
+      "size": 72,
+      "vw": 5,
+      "font": "Anton",
+      "weight": 400,
+      "tracking": -0.01,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.35,
+      "top": 2075,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Hẹn gặp ở E4",
+      "words": 4,
+      "chars": 12,
+      "lines": 1,
+      "size": 72,
+      "vw": 5,
+      "font": "Anton",
+      "weight": 400,
+      "tracking": -0.01,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.32,
+      "top": 3948,
+      "tag": "h2",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 5,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 1,
+     "centered": 2,
+     "medianWords": 4,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Work Sans",
+       "share": 0.96,
+       "mono": false
+      },
+      {
+       "family": "Anton",
+       "share": 0.04,
+       "mono": false
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      16,
+      18,
+      19,
+      24,
+      26,
+      72,
+      144
+     ],
+     "sizeCount": 7,
+     "notLoaded": [],
+     "body": {
+      "font": "Work Sans",
+      "size": 19,
+      "leading": 1.5,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 12
+     },
+     "measureChars": 49,
+     "max": {
+      "size": 144,
+      "vw": 10,
+      "font": "Anton",
+      "text": "Mời"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0,
+     "centerShare": 0.15,
+     "smallText": 0
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#f1f2ec",
+     "bodyBgHsl": {
+      "h": 70,
+      "s": 0.19,
+      "l": 0.94
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#1f4f46",
+       "top": 0,
+       "hsl": {
+        "h": 169,
+        "s": 0.44,
+        "l": 0.22
+       }
+      },
+      {
+       "color": "#ebe5e3",
+       "top": 0,
+       "hsl": {
+        "h": 15,
+        "s": 0.17,
+        "l": 0.91
+       }
+      },
+      {
+       "color": "#2b2622",
+       "top": 0,
+       "hsl": {
+        "h": 27,
+        "s": 0.12,
+        "l": 0.15
+       }
+      },
+      {
+       "color": "#e1dad7",
+       "top": 1935,
+       "hsl": {
+        "h": 18,
+        "s": 0.14,
+        "l": 0.86
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#2b2622",
+       "share": 0.69
+      },
+      {
+       "color": "#5f5652",
+       "share": 0.17
+      },
+      {
+       "color": "#ebe5e3",
+       "share": 0.13
+      },
+      {
+       "color": "#0b6136",
+       "share": 0
+      },
+      {
+       "color": "#ffffff",
+       "share": 0
+      }
+     ],
+     "button": {
+      "bg": "#0f7d45",
+      "hsl": {
+       "h": 149,
+       "s": 0.79,
+       "l": 0.27
+      },
+      "fg": "#ffffff"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 2,
+     "inHero": 1,
+     "radius": 0,
+     "height": 52,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Chỉ đường"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 14,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [
+     {
+      "type": "img",
+      "ratio": 0.11
+     }
+    ],
+    "nav": {
+     "links": 1,
+     "fixed": false,
+     "height": 48,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "source serif 4",
+     "anton",
+     "work sans"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "pageH": 4507,
+    "margins": {
+     "left": 101,
+     "right": 101
+    },
+    "sections": [
+     {
+      "sel": "article.thiep",
+      "tag": "article",
+      "top": 0,
+      "height": 1195,
+      "words": 93,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "Mời",
+       "size": 144,
+       "tag": "h1"
+      },
+      "left": 101,
+      "right": 32,
+      "textLeft": 149,
+      "textRight": 32,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#so-luu-but.luu-but",
+      "tag": "section",
+      "top": 1195,
+      "height": 739,
+      "words": 50,
+      "media": 0,
+      "middle": 180,
+      "heading": {
+       "text": "Viết vào lưu bút",
+       "size": 72,
+       "tag": "h2"
+      },
+      "left": 100,
+      "right": 148,
+      "textLeft": 100,
+      "textRight": 236,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#bon-nam.bon-nam",
+      "tag": "section",
+      "top": 1935,
+      "height": 1790,
+      "words": 208,
+      "media": 1,
+      "middle": 154,
+      "heading": {
+       "text": "Bốn năm, mười hai trang",
+       "size": 72,
+       "tag": "h2"
+      },
+      "left": 125,
+      "right": 205,
+      "textLeft": 732,
+      "textRight": 205,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": true
+     },
+     {
+      "sel": "footer.mat-sau",
+      "tag": "footer",
+      "top": 3724,
+      "height": 783,
+      "words": 81,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Hẹn gặp ở E4",
+       "size": 72,
+       "tag": "h2"
+      },
+      "left": 234,
+      "right": 237,
+      "textLeft": 234,
+      "textRight": 260,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Mời bạn",
+      "size": 144,
+      "top": 96,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 149,
+      "n": 1
+     },
+     {
+      "x": 732,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 2,
+    "bodySize": 19,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0.06,
+    "voidBox": {
+     "x": 0,
+     "y": 120,
+     "w": 300,
+     "h": 240
+    }
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "height": 1024,
+   "load": "load",
+   "screens": 5,
+   "filled": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "motion": {
+    "elements": 11,
+    "css": 0,
+    "transitions": 11,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "page": {
+     "height": 4950,
+     "screens": 4.8,
+     "words": 438,
+     "img": 28,
+     "video": 0,
+     "canvas": 0,
+     "svg": 0,
+     "sections": 3,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 2,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "cong-truong-2011.jpg",
+      "toan-canh-2011.jpg"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Mời bạn",
+     "words": 2,
+     "chars": 7,
+     "lines": 1,
+     "size": 130.6,
+     "vw": 17,
+     "font": "Anton",
+     "weight": 400,
+     "tracking": -0.01,
+     "leading": 1.12,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "center",
+     "position": "center",
+     "widthRatio": 0.54,
+     "top": 158,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Mời bạn",
+     "words": 2,
+     "lines": 1,
+     "size": 130.6,
+     "font": "Anton"
+    },
+    "headings": [
+     {
+      "text": "Mời bạn",
+      "words": 2,
+      "chars": 7,
+      "lines": 1,
+      "size": 130.6,
+      "vw": 17,
+      "font": "Anton",
+      "weight": 400,
+      "tracking": -0.01,
+      "leading": 1.12,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.54,
+      "top": 158,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "25.11 · 8h30 sáng",
+      "words": 4,
+      "chars": 17,
+      "lines": 1,
+      "size": 51.7,
+      "vw": 6.7,
+      "font": "Anton",
+      "weight": 400,
+      "tracking": -0.01,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.45,
+      "top": 676,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "Viết vào lưu bút",
+      "words": 4,
+      "chars": 16,
+      "lines": 1,
+      "size": 51.7,
+      "vw": 6.7,
+      "font": "Anton",
+      "weight": 400,
+      "tracking": -0.01,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.67,
+      "top": 2258,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Bốn năm, mười hai trang",
+      "words": 5,
+      "chars": 23,
+      "lines": 1,
+      "size": 51.7,
+      "vw": 6.7,
+      "font": "Anton",
+      "weight": 400,
+      "tracking": -0.01,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.96,
+      "top": 2845,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Hẹn gặp ở E4",
+      "words": 4,
+      "chars": 12,
+      "lines": 1,
+      "size": 51.7,
+      "vw": 6.7,
+      "font": "Anton",
+      "weight": 400,
+      "tracking": -0.01,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.78,
+      "top": 4372,
+      "tag": "h2",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 5,
+     "maxLines": 1,
+     "over2Lines": 0,
+     "statements": 1,
+     "centered": 2,
+     "medianWords": 4,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Work Sans",
+       "share": 0.96,
+       "mono": false
+      },
+      {
+       "family": "Anton",
+       "share": 0.04,
+       "mono": false
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      16,
+      18,
+      23,
+      24,
+      52,
+      131
+     ],
+     "sizeCount": 6,
+     "notLoaded": [],
+     "body": {
+      "font": "Work Sans",
+      "size": 23,
+      "leading": 1.4,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 12
+     },
+     "measureChars": 37,
+     "max": {
+      "size": 130.6,
+      "vw": 17,
+      "font": "Anton",
+      "text": "Mời"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0,
+     "centerShare": 0.15,
+     "smallText": 0
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#f1f2ec",
+     "bodyBgHsl": {
+      "h": 70,
+      "s": 0.19,
+      "l": 0.94
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#1f4f46",
+       "top": 0,
+       "hsl": {
+        "h": 169,
+        "s": 0.44,
+        "l": 0.22
+       }
+      },
+      {
+       "color": "#ebe5e3",
+       "top": 0,
+       "hsl": {
+        "h": 15,
+        "s": 0.17,
+        "l": 0.91
+       }
+      },
+      {
+       "color": "#2b2622",
+       "top": 0,
+       "hsl": {
+        "h": 27,
+        "s": 0.12,
+        "l": 0.15
+       }
+      },
+      {
+       "color": "#e1dad7",
+       "top": 2769,
+       "hsl": {
+        "h": 18,
+        "s": 0.14,
+        "l": 0.86
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#2b2622",
+       "share": 0.69
+      },
+      {
+       "color": "#5f5652",
+       "share": 0.17
+      },
+      {
+       "color": "#ebe5e3",
+       "share": 0.13
+      },
+      {
+       "color": "#0b6136",
+       "share": 0
+      },
+      {
+       "color": "#ffffff",
+       "share": 0
+      }
+     ],
+     "button": {
+      "bg": "#d3cac6",
+      "hsl": {
+       "h": 18,
+       "s": 0.13,
+       "l": 0.8
+      },
+      "fg": "#ebe5e3"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 4,
+     "inHero": 3,
+     "radius": 0,
+     "height": 48,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Câu chuyện",
+      "Lưu bút",
+      "Chỉ đường"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 2,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 1,
+     "fixed": false,
+     "height": 48,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "source serif 4",
+     "anton",
+     "work sans"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "pageH": 4950,
+    "margins": {
+     "left": 17,
+     "right": 17
+    },
+    "sections": [
+     {
+      "sel": "nav.ho-so",
+      "tag": "nav",
+      "top": 481,
+      "height": 128,
+      "words": 4,
+      "media": 0,
+      "middle": 0,
+      "heading": null,
+      "left": 17,
+      "right": 17,
+      "textLeft": 68,
+      "textRight": 411,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.ve",
+      "tag": "div",
+      "top": 609,
+      "height": 1334,
+      "words": 71,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "25.11 ·",
+       "size": 52,
+       "tag": "p"
+      },
+      "left": 37,
+      "right": 37,
+      "textLeft": 37,
+      "textRight": 44,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#so-luu-but.luu-but",
+      "tag": "section",
+      "top": 1943,
+      "height": 825,
+      "words": 50,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Viết vào lưu bút",
+       "size": 52,
+       "tag": "h2"
+      },
+      "left": 17,
+      "right": 128,
+      "textLeft": 17,
+      "textRight": 225,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#bon-nam.bon-nam",
+      "tag": "section",
+      "top": 2769,
+      "height": 1468,
+      "words": 208,
+      "media": 0,
+      "middle": 159,
+      "heading": {
+       "text": "Bốn năm, mười hai trang",
+       "size": 52,
+       "tag": "h2"
+      },
+      "left": 17,
+      "right": 17,
+      "textLeft": 17,
+      "textRight": 17,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer.mat-sau",
+      "tag": "footer",
+      "top": 4236,
+      "height": 714,
+      "words": 81,
+      "media": 0,
+      "middle": 34,
+      "heading": {
+       "text": "Hẹn gặp ở E4",
+       "size": 52,
+       "tag": "h2"
+      },
+      "left": 41,
+      "right": 45,
+      "textLeft": 41,
+      "textRight": 135,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Mời bạn",
+      "size": 131,
+      "top": 158,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 17,
+      "n": 1
+     },
+     {
+      "x": 37,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 2,
+    "bodySize": 18,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "load": "load",
+   "screens": 6,
+   "filled": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "motion": {
+    "elements": 11,
+    "css": 0,
+    "transitions": 11,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "page": {
+     "height": 4974,
+     "screens": 5.9,
+     "words": 438,
+     "img": 28,
+     "video": 0,
+     "canvas": 0,
+     "svg": 0,
+     "sections": 3,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 2,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "cong-truong-2011.jpg",
+      "toan-canh-2011.jpg"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Mời bạn",
+     "words": 2,
+     "chars": 7,
+     "lines": 1,
+     "size": 66.3,
+     "vw": 17,
+     "font": "Anton",
+     "weight": 400,
+     "tracking": -0.01,
+     "leading": 1.12,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "center",
+     "position": "center",
+     "widthRatio": 0.53,
+     "top": 140,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Mời bạn",
+     "words": 2,
+     "lines": 1,
+     "size": 66.3,
+     "font": "Anton"
+    },
+    "headings": [
+     {
+      "text": "Nhơn",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Anton",
+      "weight": 400,
+      "tracking": 0.01,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.13,
+      "top": 20,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "Mời bạn",
+      "words": 2,
+      "chars": 7,
+      "lines": 1,
+      "size": 66.3,
+      "vw": 17,
+      "font": "Anton",
+      "weight": 400,
+      "tracking": -0.01,
+      "leading": 1.12,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.53,
+      "top": 140,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "25.11 · 8h30 sáng",
+      "words": 4,
+      "chars": 17,
+      "lines": 2,
+      "size": 40,
+      "vw": 10.3,
+      "font": "Anton",
+      "weight": 400,
+      "tracking": -0.01,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.54,
+      "top": 547,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "Viết vào lưu bút",
+      "words": 4,
+      "chars": 16,
+      "lines": 1,
+      "size": 40,
+      "vw": 10.3,
+      "font": "Anton",
+      "weight": 400,
+      "tracking": -0.01,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.79,
+      "top": 1970,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Bốn năm, mười hai trang",
+      "words": 5,
+      "chars": 23,
+      "lines": 2,
+      "size": 40,
+      "vw": 10.3,
+      "font": "Anton",
+      "weight": 400,
+      "tracking": -0.01,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 2530,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Hẹn gặp ở E4",
+      "words": 4,
+      "chars": 12,
+      "lines": 1,
+      "size": 40,
+      "vw": 10.3,
+      "font": "Anton",
+      "weight": 400,
+      "tracking": -0.01,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.58,
+      "top": 4303,
+      "tag": "h2",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 6,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 2,
+     "centered": 3,
+     "medianWords": 4,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Work Sans",
+       "share": 0.96,
+       "mono": false
+      },
+      {
+       "family": "Anton",
+       "share": 0.04,
+       "mono": false
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      16,
+      17,
+      18,
+      20,
+      24,
+      40,
+      66
+     ],
+     "sizeCount": 7,
+     "notLoaded": [],
+     "body": {
+      "font": "Work Sans",
+      "size": 20.3,
+      "leading": 1.4,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 12
+     },
+     "measureChars": 35,
+     "max": {
+      "size": 66.3,
+      "vw": 17,
+      "font": "Anton",
+      "text": "Mời"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0,
+     "centerShare": 0.15,
+     "smallText": 0
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#f1f2ec",
+     "bodyBgHsl": {
+      "h": 70,
+      "s": 0.19,
+      "l": 0.94
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#1f4f46",
+       "top": 0,
+       "hsl": {
+        "h": 169,
+        "s": 0.44,
+        "l": 0.22
+       }
+      },
+      {
+       "color": "#ebe5e3",
+       "top": 0,
+       "hsl": {
+        "h": 15,
+        "s": 0.17,
+        "l": 0.91
+       }
+      },
+      {
+       "color": "#2b2622",
+       "top": 0,
+       "hsl": {
+        "h": 27,
+        "s": 0.12,
+        "l": 0.15
+       }
+      },
+      {
+       "color": "#e1dad7",
+       "top": 2458,
+       "hsl": {
+        "h": 18,
+        "s": 0.14,
+        "l": 0.86
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#2b2622",
+       "share": 0.69
+      },
+      {
+       "color": "#5f5652",
+       "share": 0.17
+      },
+      {
+       "color": "#ebe5e3",
+       "share": 0.13
+      },
+      {
+       "color": "#0b6136",
+       "share": 0
+      },
+      {
+       "color": "#ffffff",
+       "share": 0
+      }
+     ],
+     "button": {
+      "bg": "#d3cac6",
+      "hsl": {
+       "h": 18,
+       "s": 0.13,
+       "l": 0.8
+      },
+      "fg": "#ebe5e3"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 4,
+     "inHero": 3,
+     "radius": 0,
+     "height": 48,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Câu chuyện",
+      "Lưu bút",
+      "Chỉ đường"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 2,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 1,
+     "fixed": false,
+     "height": 48,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "anton",
+     "work sans"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "pageH": 4974,
+    "margins": {
+     "left": 16,
+     "right": 16
+    },
+    "sections": [
+     {
+      "sel": "nav.ho-so",
+      "tag": "nav",
+      "top": 368,
+      "height": 128,
+      "words": 4,
+      "media": 0,
+      "middle": 0,
+      "heading": null,
+      "left": 16,
+      "right": 16,
+      "textLeft": 52,
+      "textRight": 164,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.ve",
+      "tag": "div",
+      "top": 496,
+      "height": 1184,
+      "words": 71,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "25.11 ·",
+       "size": 40,
+       "tag": "p"
+      },
+      "left": 36,
+      "right": 36,
+      "textLeft": 36,
+      "textRight": 40,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#so-luu-but.luu-but",
+      "tag": "section",
+      "top": 1679,
+      "height": 779,
+      "words": 50,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Viết vào lưu bút",
+       "size": 40,
+       "tag": "h2"
+      },
+      "left": 16,
+      "right": 40,
+      "textLeft": 16,
+      "textRight": 41,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#bon-nam.bon-nam",
+      "tag": "section",
+      "top": 2458,
+      "height": 1708,
+      "words": 208,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Bốn năm, mười hai trang",
+       "size": 40,
+       "tag": "h2"
+      },
+      "left": 16,
+      "right": 16,
+      "textLeft": 16,
+      "textRight": 16,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer.mat-sau",
+      "tag": "footer",
+      "top": 4167,
+      "height": 807,
+      "words": 81,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Hẹn gặp ở E4",
+       "size": 40,
+       "tag": "h2"
+      },
+      "left": 40,
+      "right": 44,
+      "textLeft": 40,
+      "textRight": 48,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Mời bạn",
+      "size": 66,
+      "top": 140,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 16,
+      "n": 1
+     },
+     {
+      "x": 36,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 2,
+    "bodySize": 17,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  }
+ ],
+ "findings": [
+  {
+   "level": "WARN",
+   "id": "no-footage",
+   "width": 1440,
+   "message": "No video anywhere on the page.",
+   "fix": "Look for one honest clip with scripts/assets.mjs --video (the place, the material, the process) and use it as a muted loop with a poster frame. Defend its absence only if no clip fits the subject."
+  }
+ ],
+ "images": [
+  {
+   "viewport": "desktop",
+   "width": 1440,
+   "fold": "/home/bbsw/filgt/duan/.taste-skill/after/desktop-fold.jpg",
+   "pages": [
+    "/home/bbsw/filgt/duan/.taste-skill/after/desktop-page-01.jpg",
+    "/home/bbsw/filgt/duan/.taste-skill/after/desktop-page-02.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "tablet",
+   "width": 768,
+   "fold": "/home/bbsw/filgt/duan/.taste-skill/after/tablet-fold.jpg",
+   "pages": [
+    "/home/bbsw/filgt/duan/.taste-skill/after/tablet-page-01.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "mobile",
+   "width": 390,
+   "fold": "/home/bbsw/filgt/duan/.taste-skill/after/mobile-fold.jpg",
+   "pages": [
+    "/home/bbsw/filgt/duan/.taste-skill/after/mobile-page-01.jpg"
+   ],
+   "film": []
+  }
+ ]
+}

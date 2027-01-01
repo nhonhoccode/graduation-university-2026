@@ -1,0 +1,153 @@
+@layer legacy;
+@import '../styles/fonts.css' layer(legacy);
+
+@layer legacy {
+:root{font-family:"Be Vietnam Pro", system-ui, sans-serif;color:#243431;background:#f0f0e9;font-synthesis:none}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden}
+button,a{-webkit-tap-highlight-color:transparent}button{font:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid #bd6b72;outline-offset:3px}
+.topbar{height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 30px;background:#f0f0e9;position:relative;z-index:3}
+.brand,.back-link{color:#263b37;text-decoration:none;font-size:13px;font-weight:600}
+.brand span{color:#a4a8a0;margin:0 6px}.back-link span{margin-left:8px}.back-link:hover{text-decoration:underline;text-underline-offset:4px}
+.layout{height:calc(100% - 62px);display:grid;grid-template-columns:318px minmax(0,1fr)}
+.intro{position:relative;z-index:2;padding:42px 30px 24px;background:#f0f0e9;overflow:auto}
+.intro h1{margin:0;font:400 38px/1.12 "Be Vietnam Pro", system-ui, sans-serif;letter-spacing:-.035em;color:#263b37}
+.intro-copy{margin:18px 0 38px;max-width:245px;color:#596d65;font-size:13px;line-height:1.7}
+.places-heading{margin-bottom:10px;color:#607168;font-size:12px;font-weight:600}
+.places{display:grid}
+.place{display:flex;align-items:center;gap:12px;min-height:57px;width:100%;padding:10px 10px 10px 12px;border:0;border-left:3px solid transparent;background:transparent;color:#334a43;text-align:left;cursor:pointer;transition:background .18s ease,color .18s ease}
+.place:hover{background:#e2e8df}.place.active{border-left-color:#b8666d;background:#dce5db;color:#233d35}
+.place-copy{display:grid;flex:1;gap:4px}.place-copy strong{font-size:13px;font-weight:600}.place-copy small{color:#738379;font-size:11px}.place-arrow{font-size:17px;color:#768b7d}.place.active .place-arrow{color:#a65c65}
+.note{max-width:242px;margin:34px 0 0;color:#7a897f;font-size:11px;line-height:1.6}
+/* Khối ghi nguồn mô hình. Hai mẫu dùng giấy phép CC BY nên PHẢI ghi tên tác giả — mà ghi ở cỡ chữ
+   không đọc được thì coi như không ghi. Trước đây 10px, trên điện thoại còn tụt xuống 9px.
+   12px là sàn: tiếng Việt có dấu, dưới mức này là mất dấu trên màn hình bẩn hoặc mắt kém.
+   Mấy link bên trong nằm giữa câu nên được WCAG 2.5.8 miễn ngưỡng 24px ("inline target"), chỉ
+   riêng <summary> là nút đứng độc lập nên phải đủ 44px. */
+.asset-credit{max-width:250px;margin:16px 0 0;color:#6b7b72;font-size:12px;line-height:1.6}.asset-credit a{color:#36594e;text-underline-offset:2px}
+/* Giữ `display` mặc định (list-item): đổi sang flex là Chrome/Safari bỏ luôn mũi tam giác, khách
+   không còn dấu hiệu nào cho biết dòng này bấm mở được. Dùng padding để lên 44px thay vì flex. */
+.asset-credit summary{min-height:44px;padding-block:12px;cursor:pointer}
+.asset-credit p{margin:5px 0}
+.stage{position:relative;overflow:hidden;background:#e6c9ba}
+.in-book .layout{grid-template-columns:minmax(0,1fr)}
+.in-book .intro,.in-book .corner-note,.in-book .replay-flight,.in-book .story-launch,.in-book .walk-toggle,.in-book .controls,.in-book .gesture,.in-book #walk-exit,.in-book #journey-leave{display:none!important}
+.in-book.flyover-active #map{pointer-events:none}
+.in-book.flyover-active .controls,.in-book.flyover-active .gesture{display:none}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}#map:active{cursor:grabbing}
+.stage-top{position:absolute;top:23px;left:25px;right:25px;display:flex;justify-content:space-between;color:#283f37;font-size:12px;font-weight:600;pointer-events:none}
+.scene-label{position:absolute;left:25px;bottom:25px;padding:10px 14px;color:#f6f7f2;background:#253e38;pointer-events:none}
+.scene-index{display:none}.scene-label div{display:grid;gap:3px}.scene-label small{font-size:12px;color:#ccd7cd}.scene-label strong{font-size:13px;font-weight:600}
+.controls{position:absolute;right:22px;bottom:25px;display:flex;gap:3px}
+/* 44px, KHÔNG phải 42. Đây là ngưỡng Apple khuyên và cũng là cỡ đầu ngón tay thật; dưới 44 là
+   bấm trượt, mà đây lại đúng là nhóm nút dùng nhiều nhất trên điện thoại (phóng to, thu nhỏ, về
+   góc cũ, tắt nhạc). Đừng thu lại để nhường chỗ — thu .scene-label hoặc giảm `right` thì được. */
+.controls button{width:44px;height:44px;border:0;background:#f2f3eb;color:#29433a;font-size:21px;cursor:pointer}.controls button:hover{background:#dce8dd}
+.gesture{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);padding:8px 11px;margin:0;color:#fff;background:#253e38;font-size:11px;white-space:nowrap;pointer-events:none}.gesture-touch{display:none}
+.corner-note,.replay-flight{position:absolute;border:0;background:#f2f3eb;color:#29433a;font-size:12px;font-weight:600;cursor:pointer}
+.corner-note{right:22px;top:58px;display:flex;gap:22px;align-items:center;padding:12px 14px}.corner-note:hover,.corner-note[aria-pressed="true"],.replay-flight:hover{background:#dce8dd}
+.replay-flight{right:22px;bottom:76px;padding:12px 14px}
+.walk-toggle{position:absolute;top:108px;right:22px;padding:12px 14px;border:0;background:#253e38;color:white;font-size:12px;font-weight:600;cursor:pointer}.walk-toggle:disabled{opacity:.7;cursor:wait}.walk-toggle:not(:disabled):hover{background:#385c4f}
+.graduation-action{position:absolute;top:208px;right:22px;padding:12px 14px;border:0;background:#e8cda3;color:#263b37;font-size:12px;font-weight:600;cursor:pointer}.graduation-action:hover{background:#f3dfbb}.graduation-action[hidden],.stage.walking .graduation-action{display:none}
+.hall-status{position:absolute;top:58px;left:25px;max-width:min(300px,calc(100% - 50px));margin:0;padding:10px 14px;background:#f5f2e8;color:#263b37;font-size:12px;font-weight:600;line-height:1.4}.hall-status[hidden]{display:none}
+.hall-continue{position:absolute;top:108px;left:25px;padding:12px 16px;border:0;background:#315e4d;color:white;font-size:12px;font-weight:600;cursor:pointer}.hall-continue[hidden]{display:none}
+.walk-panel{position:absolute;z-index:3;top:58px;left:25px;width:265px;padding:17px;background:#f5f4ec;color:#263d35;box-shadow:0 8px 30px #1f302a26}
+.walk-panel[hidden],.move-pad[hidden],.walk-toggle[hidden]{display:none}.walk-panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.walk-panel h2{margin:0;font:600 19px/1.2 "Be Vietnam Pro", system-ui, sans-serif}.walk-panel-head button{border:0;background:transparent;color:#315247;font-size:24px;line-height:1;cursor:pointer}
+.walk-panel p{font-size:11px;line-height:1.5;margin:10px 0;color:#526a5e}.walk-panel form{display:grid;gap:7px}.walk-panel label{font-size:11px;font-weight:600}.walk-panel input{width:100%;min-height:40px;padding:8px 10px;border:1px solid #b2c0b3;background:white;color:#1c3029;font:inherit;font-size:13px}.walk-panel form button{min-height:40px;border:0;background:#335b4d;color:#fff;font-size:12px;font-weight:600;cursor:pointer}.walk-panel form button:hover{background:#244538}.walk-panel .walk-status{margin:10px 0 0;color:#41594f}
+.move-pad{position:absolute;z-index:2;right:22px;bottom:25px;display:grid;grid-template-columns:repeat(3,44px);gap:3px;touch-action:none}.move-pad button{width:44px;height:44px;border:0;background:#f2f3eb;color:#29433a;font-size:21px;cursor:pointer;touch-action:none}.move-pad button:active{background:#b7d2bc}.move-pad button:first-child{grid-column:2}.move-pad button:nth-child(2){grid-column:1}.stage.walking .scene-label,.stage.walking .controls,.stage.walking .gesture,.stage.walking .replay-flight,.stage.walking .corner-note{display:none}
+.flyover{position:absolute;z-index:2;left:25px;top:58px;display:grid;gap:9px;width:min(270px,calc(100% - 50px));padding:19px;color:#f7f8f1;background:#253e38}
+.flyover[hidden]{display:none}.flyover-kicker{font-size:11px;color:#c5d6c6}.flyover strong{font:400 24px/1.2 "Be Vietnam Pro", system-ui, sans-serif}.flyover small{font-size:12px;line-height:1.5;color:#d8e1d5}
+.flyover-track{height:3px;background:#ffffff40;overflow:hidden;margin-top:4px}.flyover-track span{display:block;width:0;height:100%;background:#e5b3b2}
+.flyover button{justify-self:start;border:0;padding:5px 0 0;color:white;background:none;font-size:12px;font-weight:600;cursor:pointer}
+.fallback{position:absolute;top:45%;left:10%;right:10%;text-align:center;padding:20px;background:#253e38;color:white;line-height:1.6}
+@media(max-height:750px) and (min-width:761px){.intro{padding-top:24px}.intro h1{font-size:32px}.intro-copy{margin:12px 0 20px}.place{min-height:50px}.note{margin-top:18px}}
+@media(max-width:760px){
+  .topbar{height:55px;padding:0 16px}.brand,.back-link{font-size:12px}.layout{height:calc(100% - 55px);display:block;position:relative}.stage{position:absolute;inset:0}
+  .intro{position:absolute;inset:auto 0 0;z-index:2;padding:14px 12px max(12px,env(safe-area-inset-bottom));background:#f0f0e9;overflow:visible}
+  /* .asset-credit giữ 12px của khối gốc — KHÔNG hạ xuống 9px như trước. Thanh dưới cao thêm chút
+     nhưng phần ghi nguồn giấy phép mới đọc được, mà đó là chỗ duy nhất ghi tên tác giả. */
+  .intro h1,.intro-copy,.note{display:none}.asset-credit{margin:5px 4px 0}.places-heading{margin:0 4px 8px;font-size:12px}.places{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+  .place{width:100%;min-width:0;min-height:44px;padding:8px 9px;border-left:0;border-bottom:3px solid transparent}.place.active{border-left:0;border-bottom-color:#b8666d}.place-copy strong{font-size:11px}.place-copy small,.place-arrow{display:none}
+  /* CỐ Ý không đặt lại cỡ nút .controls ở đây. Trước đây khối này thu chúng về 42px, tức máy càng
+     nhỏ — càng chắc chắn là cảm ứng — thì nút càng bé. Ngược hẳn với thực tế dùng. */
+  .stage-top{top:17px;left:16px;right:16px}.corner-note{top:46px;right:15px;padding:11px 12px}.scene-label{left:15px;bottom:180px;padding:8px 10px;max-width:calc(100% - 225px);box-sizing:border-box}.scene-label strong{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.controls{right:15px;bottom:180px}
+  .replay-flight{right:15px;bottom:230px;padding:10px 12px;font-size:12px}.gesture{bottom:238px;left:15px;transform:none;font-size:12px;padding:7px 9px}.gesture-desktop{display:none}.gesture-touch{display:inline}
+  .flyover{top:92px;left:15px;width:min(230px,calc(100% - 30px));padding:14px}.flyover strong{font-size:21px}
+  /* Cụm nút lề phải xếp dọc, khe giữa hai nút chỉ 1px: 108→152, 153→197 (.story-launch ở
+     src/san-truong/story.css), 198→242. DỜI MỘT NÚT LÀ PHẢI DỜI CẢ BA, không thì chúng chồm
+     lên nhau mà không có dấu hiệu gì. Mốc 108 chừa chỗ cho .hall-status bên trái (cao tối đa
+     58px vì đã chốt 2 dòng, tính từ top:46px nên đáy ở 104). */
+  .walk-toggle{top:108px;right:15px;padding:11px 12px;font-size:12px}.graduation-action{top:198px;right:15px;padding:11px 12px;font-size:12px}.walk-panel{top:15px;left:15px;width:min(255px,calc(100% - 30px));padding:12px}.walk-panel h2{font-size:17px}.walk-panel p{font-size:11px;margin:6px 0}.walk-panel form{gap:5px}.walk-panel input,.walk-panel form button{min-height:38px}.move-pad{right:15px;bottom:163px}
+  .hall-status{top:46px;left:15px;max-width:48%;font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .hall-continue{top:108px;left:15px;font-size:12px}
+  .in-book .scene-label,.in-book .controls{bottom:20px}.in-book .gesture{bottom:74px}.in-book .move-pad{bottom:20px}
+  .in-book .walk-panel{max-height:calc(100% - 40px)}
+}
+@media(max-width:390px){.gesture{display:none}.back-link span{margin-left:2px}}
+@media(prefers-reduced-motion:reduce){.place{transition:none}}
+
+/* Walking is a view of the campus; controls leave its centre open. */
+[hidden]{display:none!important}
+.stage.walking .stage-top{display:none}
+.walking #map{cursor:crosshair}.walking #map:active{cursor:grabbing}
+.walk-panel{top:22px;left:24px;width:252px;padding:17px 18px 10px;max-height:calc(100% - 44px);background:#fbf8ef;box-shadow:0 3px 16px #263a321a;border-radius:3px}
+.walk-panel h2{font:500 19px/1.2 "Be Vietnam Pro", system-ui, sans-serif;letter-spacing:-.025em}
+.walk-panel .walk-help{margin:10px -18px -10px;padding:0 18px;border-top:1px solid #d9ddcf;font-size:10px;color:#657265}
+.walk-help summary{padding:11px 0;cursor:pointer;min-height:38px}
+.walk-help p{font-size:11px;line-height:1.6;margin:0 0 10px}
+.walk-help button{display:block;padding:7px 0;border:0;background:none;color:#50675a;font:inherit;text-decoration:underline;cursor:pointer}
+.walk-panel form{margin:14px 0 7px}
+.explore-tools{position:absolute;z-index:3;right:24px;top:22px;display:flex;align-items:center;gap:6px}
+.explore-tools button{min-height:40px;padding:10px 13px;border:0;border-radius:3px;background:#fbf8ef;color:#2c473d;font-size:11px;font-weight:600;cursor:pointer;box-shadow:0 2px 10px #263a3212}
+.explore-tools button:hover,.explore-tools button[aria-expanded=true]{background:#294f41;color:#fff9e9}
+.explore-tools button span{margin-left:12px;font-size:15px}
+.explore-tools #map-quality{font-size:10px;background:#f9f5e5e8;color:#526052}
+.explore-tools #map-quality[aria-pressed=true]{background:#dfe7d3}
+.campus-map{position:absolute;z-index:5;right:24px;top:72px;width:264px;padding:15px;background:#fbf8ef;border-radius:3px;box-shadow:0 8px 30px #263a3233;max-height:calc(100% - 95px);overflow:auto}
+.campus-map-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.campus-map-head strong{font:500 17px "Be Vietnam Pro", system-ui, sans-serif}.campus-map-head button,.discovery-note>button{width:32px;height:32px;border:0;background:transparent;font-size:23px;color:#526052;cursor:pointer}
+#campus-minimap{display:block;width:100%;height:auto;margin:9px 0 5px;touch-action:manipulation;cursor:crosshair}
+.map-legend{display:flex;justify-content:space-between;gap:8px;margin:0 0 10px;font-size:9px;color:#637266}.map-legend span:first-child{color:#a64b5b}.map-legend span:last-child{color:#977638}
+.discovery-places{display:grid;grid-template-columns:1fr 1fr;gap:5px}.discovery-places button{min-height:38px;padding:7px 8px;border:1px solid #d9dece;border-radius:2px;background:none;color:#3b5346;font:500 10px/1.4 "Be Vietnam Pro",sans-serif;text-align:left;cursor:pointer}.discovery-places button:hover{background:#e7eadc}.discovery-places button[data-visited=true]{color:#687c64;background:#edf0e4}
+#discovery-count{margin:12px 0 0;color:#737b66;font-size:10px}
+.context-actions{position:absolute;z-index:4;left:50%;bottom:30px;transform:translateX(-50%);display:grid;justify-items:center;gap:8px;max-width:calc(100% - 32px)}
+.page-action{display:flex;align-items:center;gap:20px;padding:11px 12px 11px 18px;border:1px solid #d7d4b9;border-radius:4px;background:#fbf8ef;box-shadow:0 5px 20px #263a3226}
+#journey-hint{max-width:230px;color:#536757;font-size:11px;line-height:1.5}
+#journey-pick,#explore-interact{min-height:44px;padding:11px 18px;border:0;border-radius:2px;background:#315d47;color:#fffbed;font:600 12px "Be Vietnam Pro",sans-serif;cursor:pointer;white-space:nowrap}
+#journey-pick:hover,#explore-interact:hover{background:#244a37}
+#journey-pick kbd{display:inline-block;margin-left:12px;padding:1px 4px;border:1px solid #ffffff55;border-radius:2px;font:500 10px "Be Vietnam Pro",sans-serif}
+#explore-interact{background:#f8f0d7;color:#5f5331;box-shadow:0 3px 12px #263a3220}
+.walking-tip{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);margin:0;padding:9px 12px;background:#fbf8efd9;border-radius:2px;color:#526052;font-size:11px;pointer-events:none;text-align:center;width:max-content;max-width:calc(100% - 32px)}
+.context-actions:not(:has(.page-action[hidden]))~.walking-tip{display:none}
+.explore-feedback{position:absolute;z-index:3;left:24px;bottom:24px;max-width:280px;padding:11px 14px;background:#fbf8efed;border-left:3px solid #b8a369;border-radius:2px;pointer-events:none}
+.explore-feedback p{margin:0;font-size:11px;line-height:1.6;color:#56624f}
+.discovery-note{position:absolute;z-index:5;left:24px;bottom:24px;width:min(330px,calc(100% - 48px));padding:20px 22px;background:#fff7df;border-radius:3px;box-shadow:0 4px 20px #263a3220}
+.discovery-note>button{position:absolute;right:5px;top:5px}.discovery-note>span{display:block;font-size:10px;font-weight:600;color:#927943;padding-right:16px}.discovery-note h3{margin:7px 0 10px;font:500 23px/1.2 "Be Vietnam Pro", system-ui, sans-serif;letter-spacing:-.025em}.discovery-note p{font-size:13px;line-height:1.7;margin:0 0 15px;color:#4f5a43}.discovery-note small{color:#897c53;font-size:10px}
+.stage:has(.discovery-note:not([hidden])) .explore-feedback{display:none}
+.reading .walk-panel,.reading .explore-tools,.reading .context-actions,.reading .walking-tip,.reading .explore-feedback,.reading .discovery-note,.reading .move-pad,.reading .campus-map{visibility:hidden}
+@media(pointer:fine){.move-pad{display:none}}
+@media(max-width:760px){
+ .walk-panel{top:14px;left:14px;width:215px;padding:13px 14px 8px;max-height:calc(100% - 28px)}.walk-panel h2{font-size:17px}.walk-panel .walk-help{margin:8px -14px -8px;padding:0 14px}.walk-help summary{padding:9px 0;font-size:10px}
+ .explore-tools{top:14px;right:14px;flex-direction:column;align-items:stretch;gap:5px}.explore-tools button{min-height:37px;padding:8px 10px;font-size:10px}.explore-tools button span{margin-left:7px}.explore-tools #map-quality{font-size:9px;max-width:124px}
+ .campus-map{top:60px;right:14px;width:min(264px,calc(100% - 28px));max-height:calc(100% - 80px)}
+ .move-pad,.in-book .move-pad{right:14px;bottom:18px;opacity:.86;grid-template-columns:repeat(3,40px);gap:3px}.move-pad button{width:40px;height:40px;border-radius:3px;font-size:18px}
+ .context-actions{bottom:115px;width:calc(100% - 28px)}.page-action{padding:10px 11px 10px 14px;gap:12px;width:100%;justify-content:space-between}#journey-hint{font-size:10px;max-width:200px}#journey-pick{padding:10px 14px;font-size:12px}#journey-pick kbd{display:none}
+ .walking-tip{bottom:26px;left:14px;transform:none;width:calc(100% - 165px);font-size:10px;text-align:left;padding:9px 10px;line-height:1.6}.walking-tip span{display:none}
+ .explore-feedback{bottom:24px;left:14px;max-width:calc(100% - 165px);padding:10px;font-size:10px}.explore-feedback p{font-size:10px;line-height:1.5;max-height:7.5em;overflow:hidden}
+ .discovery-note{left:14px;bottom:115px;width:calc(100% - 28px);padding:18px 20px}.discovery-note h3{font-size:21px}.discovery-note p{font-size:12px;line-height:1.6;margin-bottom:11px}
+}
+@media(max-width:360px){.walk-panel{width:194px}.explore-tools button{padding:8px;font-size:9px}.explore-tools button span{display:none}}
+.stage:has(.explore-feedback:not([hidden])) .walking-tip{display:none}
+@media(max-width:360px){.walk-panel{width:calc(100% - 135px)}}
+.map-legend span:first-child{color:#2e6656}
+.context-actions:has(#explore-interact:not([hidden]))~.walking-tip,.stage:has(.discovery-note:not([hidden])) .walking-tip{display:none}
+@media(max-width:760px){
+ .stage:has(#page-action:not([hidden])) #journey-title,.stage:has(#page-action:not([hidden])) #journey-chapter,.stage:has(#page-action:not([hidden])) #journey-go{display:none}
+ .move-pad,.in-book .move-pad{grid-template-columns:repeat(3,44px)}.move-pad button{width:44px;height:44px}
+}
+}
+
+/* Nút nhạc nền nằm cùng cụm phóng to/thu nhỏ vì cụm đó LUÔN hiện. Nhạc mà không tắt được ở mọi
+   màn hình là tra tấn, nên không để chung với thanh công cụ chỉ hiện lúc đi dạo. */
+.controls #map-nhac{font-size:15px;line-height:1}
+.controls #map-nhac[aria-pressed=false]{opacity:.55}

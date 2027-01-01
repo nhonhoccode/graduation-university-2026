@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="only light">
+  <meta name="theme-color" content="#172e4b">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Sổ hẹn ngày tốt nghiệp · Quản lý</title>
+  <link rel="preload" href="/fonts/BeVietnamPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/src/admin/style.css">
+  <link rel="stylesheet" href="/src/styles/experience.css">
+</head>
+<body>
+<main>
+  <header>
+    <a href="/">← Xem thiệp mời</a>
+    <h1>Sổ hẹn ngày tốt nghiệp</h1>
+  </header>
+  <section id="login">
+    <h2>Mở sổ quản lý</h2>
+    <form id="login-form">
+      <label>Mã quản lý <input id="admin-key" type="password" autocomplete="current-password" required></label>
+      <button type="submit">Vào trang quản lý</button>
+    </form>
+  </section>
+  <section id="manager" hidden>
+    <div class="manager-head">
+      <div><p id="summary"></p></div>
+      <button id="logout" class="secondary" type="button">Khóa trang</button>
+    </div>
+    <nav class="manager-tabs" role="tablist" aria-label="Các phần quản lý">
+      <button id="tab-dashboard" type="button" role="tab" aria-selected="true" aria-controls="visit-manager" data-admin-panel="visit-manager">Tổng quan</button>
+      <button id="tab-invitations" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="invitation-manager" data-admin-panel="invitation-manager">Thiệp mời</button>
+      <button id="tab-feedback" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="feedback-manager" data-admin-panel="feedback-manager">Lưu bút</button>
+    </nav>
+    <section id="visit-manager" class="visit-manager" role="tabpanel" aria-labelledby="tab-dashboard">
+      <div class="list-title">
+        <div><h2 id="visit-heading">Khách ghé thăm</h2><p id="visit-updated" class="visit-updated"></p></div>
+        <button id="visit-refresh" class="secondary" type="button" aria-label="Cập nhật thống kê truy cập">Làm mới</button>
+      </div>
+      <div class="visit-filters">
+        <label>Tìm tên hoặc IP<input id="visit-search" type="search" maxlength="80" placeholder="Tên hoặc IP…" autocomplete="off"></label>
+        <label>Khoảng thời gian<select id="visit-days"><option value="7">7 ngày qua</option><option value="30">30 ngày qua</option><option value="all">Tất cả</option></select></label>
+      </div>
+      <dl class="visit-overview">
+        <div class="overview-live"><dt><span class="overview-label-full">Đang xem ngay lúc này</span><span class="overview-label-mobile" aria-hidden="true">Đang xem</span></dt><dd id="visit-online">—</dd><dd class="overview-caption">Trên thiệp, trong E4 hoặc ở map</dd></div>
+        <div><dt><span class="overview-label-full">Lượt ghé thăm</span><span class="overview-label-mobile" aria-hidden="true">Lượt ghé</span></dt><dd id="visit-total">—</dd><dd class="overview-caption" id="visit-period-label">Trong 7 ngày qua</dd></div>
+        <div><dt><span class="overview-label-full">Link thiệp đã mở</span><span class="overview-label-mobile" aria-hidden="true">Thiệp mở</span></dt><dd id="visit-invited">—</dd><dd class="overview-caption">Thiệp riêng của từng người nhận</dd></div>
+      </dl>
+      <p id="visit-status" role="status" aria-live="polite"></p>
+      <section class="visit-live-section" aria-labelledby="visit-live-heading">
+        <div class="dashboard-section-head"><h3 id="visit-live-heading">Ai đang xem?</h3><span id="visit-live-count"></span></div>
+        <div id="visit-live-list" class="visit-live-list"></div>
+      </section>
+      <div class="dashboard-section-head"><h3 id="visit-history-heading">Lịch sử ghé thăm</h3><span>Lượt mới nhất ở trên</span></div>
+      <div id="visit-list" class="cards" aria-labelledby="visit-history-heading"></div>
+      <button id="visit-more" class="secondary" type="button" hidden>Xem lượt trước</button>
+      <details id="visit-report" class="dashboard-report">
+      <summary>Biểu đồ và thống kê IP</summary>
+      <div class="dashboard-report-body">
+      <dl class="visit-stats">
+        <div><dt>IP khác nhau lúc vào</dt><dd id="visit-ips">—</dd></div>
+        <div><dt>Trình duyệt khác nhau</dt><dd id="visit-visitors">—</dd></div>
+        <div><dt>Lượt rời đã ghi nhận</dt><dd id="visit-exits">—</dd></div>
+        <div><dt>Thời gian xem trung bình</dt><dd id="visit-duration">—</dd></div>
+      </dl>
+      <section class="traffic-panel" aria-labelledby="traffic-heading">
+        <div class="traffic-heading"><h3 id="traffic-heading">Lượt vào và rời trang</h3><span id="visit-chart-period"></span></div>
+        <div class="traffic-legend" aria-label="Chú giải"><span><i class="traffic-key-entries" aria-hidden="true"></i>Lượt vào</span><span><i class="traffic-key-exits" aria-hidden="true"></i>Lượt rời đã báo</span></div>
+        <div id="visit-chart" class="traffic-chart"></div>
+        <div class="traffic-caption"><output id="visit-chart-detail" aria-live="polite"></output><p id="visit-chart-total"></p></div>
+      </section>
+      <section class="ip-panel" aria-labelledby="ip-heading">
+        <h3 id="ip-heading">IP truy cập nhiều nhất</h3>
+        <div class="ip-table-wrap"><table class="ip-table"><thead><tr><th scope="col">Địa chỉ IP</th><th scope="col" class="numeric">Lượt vào</th><th scope="col" class="numeric">Lượt rời</th><th scope="col">Ghi nhận cuối</th></tr></thead><tbody id="visit-ip-list"></tbody></table></div>
+      </section>
+      <section class="visit-purge" aria-labelledby="visit-purge-heading">
+        <h3 id="visit-purge-heading">Dọn lịch sử ghé thăm</h3>
+        <p class="visit-purge-note" id="visit-purge-note">Lịch sử có lưu địa chỉ IP của khách. Hệ thống tự xoá phần cũ hơn hạn lưu; anh cũng xoá tay được bất cứ lúc nào.</p>
+        <div class="visit-purge-actions">
+          <label>Xoá lượt cũ hơn
+            <select id="visit-purge-days">
+              <option value="90">90 ngày</option>
+              <option value="30">30 ngày</option>
+              <option value="7">7 ngày</option>
+              <option value="0">Xoá sạch lịch sử</option>
+            </select>
+          </label>
+          <button id="visit-purge" class="secondary delete" type="button">Xoá lịch sử</button>
+        </div>
+      </section>
+      </div>
+      </details>
+    </section>
+    <section id="invitation-manager" role="tabpanel" aria-labelledby="tab-invitations" hidden>
+    <form id="guest-form" class="editor">
+      <h3 id="form-title">Tạo thiệp mới</h3>
+      <div class="fields">
+        <label>Tên khách<input name="name" required maxlength="80" autocomplete="off" placeholder="Nhập tên khách"></label>
+        <label>Nhóm<select name="group"><option value="friend">Bạn bè</option><option value="teacher">Thầy cô</option><option value="family">Gia đình</option></select></label>
+        <label>Anh gọi là<input name="call" required maxlength="30" autocomplete="off" value="bạn"></label>
+        <label>Anh xưng<input name="self" required maxlength="30" autocomplete="off" value="mình"></label>
+      </div>
+      <label>Lời nhắn trên thiệp<textarea name="note" maxlength="1000" rows="2" autocomplete="off" placeholder="Một lời nhắn dành riêng cho người này"></textarea></label>
+      <label>Thư riêng (không bắt buộc)<textarea name="letter" maxlength="4000" rows="3" autocomplete="off"></textarea></label>
+      <label class="check"><input type="checkbox" name="fastInvite"> Mở thiệp trước khi đọc câu chuyện</label>
+      <div class="actions"><button type="submit">Lưu thiệp</button><button id="cancel" class="secondary" type="button" hidden>Hủy sửa</button></div>
+    </form>
+    <div class="list-title"><h3>Thiệp đã tạo</h3><button id="refresh" class="secondary" type="button">Cập nhật phản hồi</button></div>
+    <div id="cards" class="cards"></div>
+    </section>
+    <section id="feedback-manager" class="feedback-manager" role="tabpanel" aria-labelledby="tab-feedback" hidden>
+      <div class="list-title">
+        <div><h2>Lưu bút và lịch sử gửi</h2><p id="feedback-summary"></p></div>
+        <div class="actions"><button id="feedback-refresh" class="secondary" type="button">Cập nhật lưu bút</button><button id="telegram-retry" class="secondary" type="button">Gửi tin đang chờ</button></div>
+      </div>
+      <p id="telegram-status" class="telegram-status"></p>
+      <p id="feedback-status" role="status"></p>
+      <div id="feedback-cards" class="cards"></div>
+      <button id="feedback-more" class="secondary" type="button" hidden>Xem lời chúc trước</button>
+    </section>
+  </section>
+  <p id="status" role="status" aria-live="polite"></p>
+</main>
+<script type="module" src="/src/admin/main.js"></script>
+</body>
+</html>

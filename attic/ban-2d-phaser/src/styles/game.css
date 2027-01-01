@@ -1,0 +1,143 @@
+/* clip chứ không chỉ hidden: hidden vẫn cuộn được bằng focus, Tab lúc hộp thoại trượt vào đẩy lớp này lên */
+.lop-game { position: fixed; inset: 0; overflow: hidden; overflow: clip; background: var(--man); }
+/* pinch-zoom: trình duyệt không giành cử chỉ kéo, chạm trượt tay vẫn ra pointerup cho game */
+.man { position: absolute; inset: 0; touch-action: pinch-zoom; }
+.man canvas { display: block; }
+
+/* HUD */
+.hud-giay, .hud-thiep {
+  position: absolute;
+  top: calc(var(--hud-le) + env(safe-area-inset-top));
+}
+.lop-game { --hud-le: 8px; }
+
+.hud-giay {
+  z-index: 40;
+  left: max(var(--hud-le), env(safe-area-inset-left));
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding-inline: 16px;
+  background: var(--nhan);
+  color: var(--muc);
+  font: var(--c-nhan);
+  transform: rotate(-1deg);
+}
+.hud-giay.du { background: var(--keo); }
+
+.hud-thiep {
+  z-index: 50;
+  right: max(var(--hud-le), env(safe-area-inset-right));
+  margin: 0;
+}
+
+/* Trên canvas nền là ảnh bất kỳ nên viền focus phải tự mang nền */
+.hud-thiep:focus-visible, .hoi-thoai-nut .nut:focus-visible {
+  outline: 3px solid var(--keo);
+  outline-offset: 0;
+  box-shadow: 0 0 0 6px var(--man);
+}
+
+.ten-khu {
+  position: absolute;
+  z-index: 10;
+  top: calc(64px + env(safe-area-inset-top));
+  left: 50%;
+  max-width: calc(100vw - 32px);
+  padding: 4px 8px;
+  border-style: solid;
+  border-width: 0 16px;
+  border-image: url('/art/keo.png') 0 8 fill / 0 16px stretch;
+  color: var(--muc);
+  font: var(--t-30);
+  white-space: nowrap;
+  pointer-events: none;
+  visibility: hidden;
+  transform: translateX(-50%) rotate(-1deg);
+  image-rendering: pixelated;
+}
+.ten-khu.hien { visibility: visible; }
+
+/* Hộp hội thoại */
+.hoi-thoai {
+  position: absolute;
+  z-index: 20;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  max-width: 720px;
+  margin-inline: auto;
+  background: var(--nhan);
+  cursor: pointer; /* Mobile Safari không sinh click trên phần tử thường nếu thiếu dòng này */
+}
+.hoi-thoai::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: url('/art/rach.png') left bottom repeat-x;
+  image-rendering: pixelated;
+}
+.hoi-thoai-cuon {
+  max-height: 45vh;
+  max-height: 45dvh;
+  overflow-y: auto;
+  padding: 8px var(--le-phai) calc(8px + env(safe-area-inset-bottom)) var(--le-trai);
+}
+.nguoi-noi { font: var(--t-24); }
+.cau-noi { max-width: 34em; font: var(--c-than); }
+.hoi-thoai-nut { display: flex; justify-content: flex-end; margin-top: 8px; }
+
+.trang-so, .hoi-thoai-cuon { overscroll-behavior: contain; }
+
+/* Trang sổ */
+.trang-so {
+  position: absolute;
+  z-index: 30;
+  top: calc(60px + env(safe-area-inset-top));
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  max-width: var(--cot);
+  margin-inline: auto;
+  overflow-y: auto;
+  background-attachment: local;
+}
+.trang-so-chu {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px var(--le-phai) 16px var(--le-trai);
+}
+.trang-so-chu > * { width: 100%; max-width: var(--noi-dung); margin-inline: auto; }
+.trang-so-chu .anh-dan { margin-bottom: 8px; }
+.trang-so-nut {
+  position: sticky;
+  bottom: 0;
+  padding: 8px var(--le-phai) calc(8px + env(safe-area-inset-bottom)) var(--le-trai);
+  background: var(--giay);
+}
+.trang-kep .trang-so-nut { background: var(--kep); }
+.trang-so-nut .nut { display: flex; width: 100%; max-width: var(--noi-dung); margin-inline: auto; }
+
+/* Cỡ chữ trình duyệt rất to: nút Xem thiệp chiếm hết hàng trên, mảnh giấy xuống hàng dưới */
+@media (max-width: 19.9em) {
+  .hud-giay { top: calc(var(--hud-le) + 2.75rem + 8px + env(safe-area-inset-top)); }
+  .ten-khu { top: calc(2.75rem + 64px + env(safe-area-inset-top)); }
+}
+
+@media (min-width: 800px) {
+  .lop-game { --hud-le: 16px; }
+  .trang-so { top: 0; }
+  .ten-khu { top: calc(72px + env(safe-area-inset-top)); }
+}
+
+/* Xoay ngang: ảnh thu lại để tiêu đề vẫn nằm trong khung ngay khi mở */
+@media (max-height: 500px) {
+  .trang-so-chu .anh-dan { max-width: 200px; }
+}

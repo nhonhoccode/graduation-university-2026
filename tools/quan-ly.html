@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quản lý khách mời</title>
+<style>
+  :root { --nen: #ebe5e3; --muc: #2b2622; --mo: #5f5652; --xanh: #0f7d45; --do: #b4231c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--nen); color: var(--muc); font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 120px; }
+  h1 { margin: 0 0 4px; font-size: 28px; }
+  p { margin: 0 0 16px; color: var(--mo); }
+  .khach { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1.1fr 2fr auto; gap: 8px; align-items: end; padding: 12px; margin-bottom: 8px; background: #fff; }
+  label { display: grid; gap: 2px; font-size: 13px; font-weight: 600; color: var(--mo); }
+  input, select, textarea { width: 100%; min-height: 44px; padding: 8px; border: 1px solid #c9bfba; font: inherit; color: var(--muc); background: #fff; }
+  textarea { min-height: 44px; resize: vertical; }
+  .bia { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; color: var(--mo); }
+  .bia a { color: var(--xanh); word-break: break-all; }
+  button { min-height: 44px; padding: 8px 20px; border: 0; font: 600 16px system-ui, sans-serif; cursor: pointer; background: var(--xanh); color: #fff; }
+  .phu { background: #fff; color: var(--muc); border: 1px solid var(--muc); }
+  .xoa { background: none; color: var(--do); padding: 8px; }
+  .thanh { position: fixed; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 16px; background: var(--muc); color: #fff; }
+  .thanh p { margin: 0 0 0 8px; color: #fff; }
+  pre { white-space: pre-wrap; background: #fff; padding: 12px; font-size: 13px; max-height: 300px; overflow: auto; }
+  @media (max-width: 800px) { .khach { grid-template-columns: 1fr 1fr; } .khach .ghi { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Khách mời</h1>
+  <p>Sửa xong bấm <b>Lưu và build</b>. Mỗi khách có một link riêng, gửi link đó qua Zalo/Messenger. Thư riêng, ảnh riêng vẫn giữ nguyên trong file, trang này không đụng tới.</p>
+  <div id="ds"></div>
+  <button class="phu" id="them" type="button">+ Thêm khách</button>
+  <pre id="log" hidden></pre>
+</main>
+<div class="thanh">
+  <button id="luu" type="button">Lưu</button>
+  <button id="build" type="button">Lưu và build</button>
+  <p id="tb" role="status"></p>
+</div>
+<script>
+const GROUPS = { friend: 'Bạn bè', teacher: 'Thầy cô', family: 'Gia đình' }
+const DEFAULTS = { friend: ['bạn', 'mình'], teacher: ['thầy', 'em'], family: ['ba', 'con'] }
+let list = [], site = ''
+const $ = id => document.getElementById(id)
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e }
+
+// Giống src/ui/guest.js: bạn bè gọi tên, thầy cô "thầy Hùng", người nhà chỉ "ba"
+const coverName = g => !g.name ? 'bạn' : g.group === 'family' ? g.call : g.group === 'friend' || !g.group ? g.name : `${g.call ?? ''} ${g.name}`.trim()
+const slug = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 30) || 'khach'
+
+function field(g, key, label, opts = {}) {
+  const input = opts.select
+    ? el('select', {}, ...Object.entries(GROUPS).map(([v, t]) => el('option', { value: v, selected: (g.group ?? 'friend') === v }, t)))
+    : el(opts.area ? 'textarea' : 'input', { value: g[key] ?? '', placeholder: opts.ph ?? '' })
+  input.oninput = input.onchange = () => {
+    const v = input.value.trim()
+    if (v) g[key] = v; else delete g[key]
+    if (opts.select) { const [c, s] = DEFAULTS[v]; if (!g.call || Object.values(DEFAULTS).some(d => d[0] === g.call)) g.call = c; if (!g.self || Object.values(DEFAULTS).some(d => d[1] === g.self)) g.self = s; render() }
+    else updatePreview()
+  }
+  return el('label', { className: opts.cls ?? '' }, label, input)
+}
+
+let previews = []
+function updatePreview() { previews.forEach(fn => fn()) }
+
+function render() {
+  previews = []
+  $('ds').replaceChildren(...list.map((g, i) => {
+    const bia = el('div', { className: 'bia' })
+    const draw = () => {
+      const link = g.token ? `${site}/m/${g.token}/` : null
+      bia.replaceChildren(
+        el('span', {}, 'Bìa sổ ghi: ', el('b', {}, `Gửi: ${coverName(g)}`)),
+        link ? el('span', {}, 'Link: ', el('a', { href: link, target: '_blank' }, link)) : el('span', {}, 'Link: có sau khi build'))
+    }
+    previews.push(draw); draw()
+    return el('div', { className: 'khach' },
+      field(g, 'name', 'Tên', { ph: 'Hương' }),
+      field(g, 'group', 'Nhóm', { select: true }),
+      field(g, 'call', 'Anh gọi họ là', { ph: 'bạn / thầy / ba' }),
+      field(g, 'self', 'Anh xưng', { ph: 'mình / em / con' }),
+      field(g, 'note', 'Dòng nhắn riêng trên thiệp', { area: true, cls: 'ghi' }),
+      el('button', { className: 'xoa', type: 'button', onclick: () => { if (confirm(`Xoá ${g.name || 'khách này'}? Link cũ của họ sẽ không mở được nữa.`)) { list.splice(i, 1); render() } } }, 'Xoá'),
+      bia)
+  }))
+}
+
+function withIds() {
+  const used = new Set(list.map(g => g.id).filter(Boolean))
+  for (const g of list) if (!g.id) {
+    let id = slug(g.name ?? ''), n = 2
+    while (used.has(id)) id = `${slug(g.name ?? '')}-${n++}`
+    g.id = id; used.add(id)
+  }
+}
+
+async function save() {
+  withIds()
+  const r = await fetch('/api/khach', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(list) })
+  const body = await r.json()
+  $('tb').textContent = r.ok ? 'Đã lưu.' : `Chưa lưu: ${body.error}`
+  return r.ok
+}
+
+async function load() {
+  const r = await (await fetch('/api/khach')).json()
+  list = r.list; site = r.site; render()
+}
+
+$('them').onclick = () => { list.push({ name: '', call: 'bạn', self: 'mình', group: 'friend' }); render(); $('ds').lastChild.querySelector('input').focus() }
+$('luu').onclick = save
+$('build').onclick = async () => {
+  if (!(await save())) return
+  $('tb').textContent = 'Đang build… (chừng 10 giây)'
+  const r = await (await fetch('/api/build', { method: 'POST' })).json()
+  $('log').hidden = false; $('log').textContent = r.log
+  $('tb').textContent = r.ok ? 'Build xong. Link từng khách hiện dưới tên họ.' : 'Build lỗi, xem chữ đỏ bên dưới.'
+  await load()
+}
+load()
+</script>
+</body>
+</html>

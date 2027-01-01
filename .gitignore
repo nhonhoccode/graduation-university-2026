@@ -1,0 +1,7 @@
+node_modules
+dist
+.wrangler
+.dev.vars
+# danh sách khách + thư riêng, không bao giờ public
+private/
+.env*

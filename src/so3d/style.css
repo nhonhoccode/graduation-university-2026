@@ -1,0 +1,302 @@
+@layer legacy;
+@import '../ui/guestbook.css' layer(legacy);
+@import '../ui/invitation-rsvp.css' layer(legacy);
+@import '../styles/fonts.css' layer(legacy);
+@import '../styles/tokens.css' layer(legacy);
+@import '../styles/base.css' layer(legacy);
+@import '../styles/views.css' layer(legacy);
+@import '../styles/thiep.css' layer(legacy);
+@import './arcade-game.css' layer(legacy);
+@import './snake-game.css' layer(legacy);
+@import './memory-game.css' layer(legacy);
+@import './game-hub.css' layer(legacy);
+@import './invitation-header.css' layer(legacy);
+
+@layer legacy {
+:root {
+  --nen: #2b2622;
+  --giay: #fbf8f0;
+  --muc: #2b2622;
+  --xanh: #0f7d45;
+  --xanh-dam: #0b6136;
+  --le: max(16px, env(safe-area-inset-left));
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--nen); color: var(--giay); font: 400 1rem/1.5 "Be Vietnam Pro", system-ui, sans-serif; overscroll-behavior: none; }
+#canh { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+[hidden] { display: none !important; }
+
+.tren { position: fixed; top: 0; left: 0; right: 0; z-index: 2; display: flex; justify-content: space-between; gap: 16px; padding: max(12px, env(safe-area-inset-top)) var(--le) 0; pointer-events: none; }
+.chu-so, .dem { margin: 0; font-weight: 600; text-shadow: 0 1px 2px rgb(0 0 0 / .5); }
+/* giấy bay ngang thanh trên lúc đi săn: chữ đếm trang cần nền riêng */
+.dem:not(:empty) {
+  padding: 6px 10px;
+  background: rgb(28 24 21 / .82);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  text-shadow: none;
+}
+
+.mo { position: fixed; left: 0; right: 0; bottom: 0; display: grid; justify-items: start; gap: 12px; padding: 0 var(--le) max(20px, env(safe-area-inset-bottom)); max-width: 560px; transition: opacity .24s ease, transform .24s ease; }
+.mo.roi { opacity: 0; transform: translateY(18px); pointer-events: none; }
+.mo-lua-chon { display: flex; flex-wrap: wrap; column-gap: 22px; }
+.mo-ten { margin: 0; font: 400 clamp(44px, 11vw, 88px)/1.02 "Be Vietnam Pro", sans-serif; }
+
+/* Mảnh giấy viết tay: giấy vở kẻ dòng, lề đỏ, băng keo, chữ tay và chữ ký */
+.thu-nho {
+  position: relative; width: min(100%, 400px); margin-bottom: 4px; padding: 26px 22px 18px 44px;
+  background-color: #fbf8f0;
+  background-image: linear-gradient(90deg, transparent 31px, rgb(200 60 60 / .45) 31px 33px, transparent 33px), repeating-linear-gradient(transparent 0 27px, rgb(60 100 170 / .18) 27px 28px); /* taste-skill-ignore: dòng kẻ vở */
+  background-position: 0 0, 0 18px;
+  color: #2b2622; transform: rotate(-1.5deg); transform-origin: left bottom;
+}
+.thu-nho::before { content: ''; position: absolute; top: -12px; left: 50%; width: 96px; height: 26px; margin-left: -48px; background: rgb(243 220 142 / .8); transform: rotate(3deg); }
+.thu-gui { margin: 0 0 6px; font: 700 clamp(1.75rem, 7vw, 2.25rem)/1.1 "Be Vietnam Pro", serif; color: #1b3f8b; }
+.thu-than { margin: 0; font-size: 1.0625rem; line-height: 28px; white-space: pre-line; }
+.thu-ky { margin: 6px 0 0; text-align: right; font: 700 1.75rem/1.1 "Be Vietnam Pro", serif; color: #1b3f8b; }
+.thu-ky::before { content: '— '; }
+
+.nut {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 56px; padding: 12px 28px; border: 0; border-radius: 0;
+  background: var(--xanh); color: #fff;
+  box-shadow: 0 4px 0 var(--xanh-dam);
+  font: 600 1.0625rem/1.2 "Be Vietnam Pro", sans-serif;
+  text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: transform 120ms steps(2), background-color 120ms linear, box-shadow 120ms linear;
+}
+.mo > .nut { min-width: 164px; }
+.nut-phu { background: var(--giay); color: var(--muc); box-shadow: 0 4px 0 rgb(28 24 21 / .35); }
+.lien { display: inline-flex; align-items: center; min-height: 44px; color: var(--giay); font-weight: 600; text-decoration: underline 2px; text-underline-offset: 4px; text-shadow: 0 1px 4px rgb(0 0 0 / .6); }
+/* display của .lien đè luôn display:none mặc định của [hidden], phải trả lại cho link ẩn. */
+.lien[hidden] { display: none; }
+@media (hover: hover) {
+  .nut:hover:not(:disabled) { transform: translateY(-2px); background: var(--xanh-dam); box-shadow: 0 6px 0 #084728; }
+  .nut-phu:hover:not(:disabled), .nut-lui:hover:not(:disabled) {
+    background: #f3dc8e; color: var(--muc); box-shadow: 0 6px 0 rgb(28 24 21 / .55);
+  }
+  .lien:hover { color: #f3dc8e; }
+}
+.nut:active:not(:disabled) { transform: translateY(4px); box-shadow: none; }
+.nut:disabled { opacity: .72; box-shadow: none; transform: none; cursor: progress; }
+@media (prefers-reduced-motion: reduce) {
+  .nut { transition: none; }
+  .nut:hover:not(:disabled), .nut:active:not(:disabled) { transform: none; }
+  .mo { transition: none; }
+}
+:focus-visible { outline: 3px solid #f3dc8e; outline-offset: 3px; }
+
+.duoi, .cuoi { z-index: 2; position: fixed; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px var(--le) max(16px, env(safe-area-inset-bottom)); }
+.duoi .nut:not(.nut-lui) { flex: 1 1 auto; max-width: 280px; }
+.nut-lui { width: 52px; padding: 0; font-size: 1.75rem; background: var(--giay); color: var(--muc); }
+.duoi .lien { margin-left: auto; }
+.cuoi .nut { flex: 1 1 160px; max-width: 260px; }
+
+/* Bản thường khi máy không chạy được 3D */
+.thuong { position: fixed; inset: 0; overflow-y: auto; padding: 64px var(--le) 220px; display: grid; align-content: start; gap: 12px; max-width: 640px; }
+.thuong .mo-ten { text-shadow: none; }
+.thuong-loai { margin: 0; color: #8fd3ad; font-weight: 600; }
+.thuong-ngay { margin: 0; font: 400 clamp(28px, 7vw, 44px)/1.15 "Be Vietnam Pro", sans-serif; color: #8fd3ad; }
+.thuong p { margin: 0; }
+.thuong-nhan { font: 700 1.375rem/1.4 "Be Vietnam Pro", serif; }
+.cuoi { background: linear-gradient(transparent, rgb(28 24 21 / .85) 30%); } /* taste-skill-ignore: lót chữ trên cảnh 3D */
+
+.goi-y { position: fixed; left: 0; right: 0; top: calc(48px + env(safe-area-inset-top)); width: fit-content; max-width: calc(100% - 32px); margin: 0 auto; padding: 6px 12px; background: rgb(28 24 21 / .72); text-align: center; font-weight: 600; pointer-events: none; }
+/* trong sổ: bỏ tiêu đề cho dòng đếm trang khỏi chen */
+.trong-so .chu-so { display: none; }
+.trong-so .tren { justify-content: center; }
+.dem { white-space: nowrap; }
+.nut:disabled { opacity: .7; cursor: progress; }
+
+@media (min-width: 900px) {
+  .mo { left: 48px; bottom: 48px; padding: 0; }
+  .duoi, .cuoi { justify-content: center; }
+  .duoi .lien { margin-left: 16px; }
+}
+
+/* Tấm giấy phủ: thiệp mời, trò chơi và lưu bút */
+.tam { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: #f2eee5; color: #2b2622; overflow-y: auto; overscroll-behavior: contain; }
+.tam::backdrop { background: rgb(0 0 0 / .5); }
+.tam .trang-thiep { padding-bottom: 48px; }
+.cuoi .lien { margin-inline: 4px; }
+.tam :is(#thu-rieng, #tra-loi, #so-luu-but, #lich-su-luu-but, .game-hub) { scroll-margin-top: calc(var(--tam-header-height, 88px) + 20px); }
+.tam :is(#so-luu-but, #lich-su-luu-but) { scroll-margin-top: var(--tam-header-height, 180px); }
+
+/* Thiệp thật phóng to trong tấm phủ */
+.thiep-anh { display: grid; justify-items: center; gap: 16px; scroll-margin-top: 76px; padding: 0 16px 40px; }
+.thiep-anh img { display: block; width: 100%; max-width: 640px; height: auto; box-shadow: 0 8px 28px rgb(0 0 0 / .18); }
+.thiep-anh .lien { color: #2b2622; text-shadow: none; }
+.thiep-chi-tiet {
+  display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 0;
+  width: min(100%, 640px); margin: 4px auto 0; overflow: hidden;
+  border: 1px solid #d9cdb6; background: #fffaf0; color: #2b2622;
+  box-shadow: 0 8px 24px rgb(43 38 34 / .12);
+}
+.thiep-ngay-dau {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px;
+  padding: 24px 12px; background: #173b76; color: #fffaf0; text-align: center;
+}
+.thiep-ngay-nhan { color: #f3dc8e; font-size: .75rem; font-weight: 700; letter-spacing: .16em; }
+.thiep-ngay-so { font: 400 2.4rem/.95 "Be Vietnam Pro", sans-serif; font-variant-numeric: tabular-nums; }
+.thiep-ngay-nam { font-size: .875rem; line-height: 1.35; }
+.thiep-chi-tiet-than { display: grid; gap: 12px; padding: clamp(18px, 4vw, 30px); }
+.thiep-chi-tiet .thiep-loai { margin: 0; color: #0f7d45; font-size: .8125rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+.thiep-chi-tiet h2 { margin: -6px 0 0; font: 400 clamp(1.5rem, 5vw, 2rem)/1.1 "Be Vietnam Pro", sans-serif; color: #173b76; }
+.thiep-loi-moi, .thiep-loi-rieng { margin: 0; line-height: 1.55; }
+.thiep-loi-rieng { padding: 12px 14px; border-left: 3px solid #d2a52c; background: #f7f0df; font-family: "Be Vietnam Pro", serif; font-size: 1.125rem; }
+.thiep-thong-tin { display: grid; gap: 0; margin: 2px 0 0; border-top: 1px solid #e4dac9; }
+.thiep-thong-tin > div { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 10px; padding: 10px 0; border-bottom: 1px solid #e4dac9; }
+.thiep-thong-tin dt { color: #75695f; font-size: .875rem; font-weight: 600; }
+.thiep-thong-tin dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.thiep-hanh-dong { display: flex; flex-wrap: wrap; gap: 9px; padding-top: 4px; }
+.thiep-action {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 14px;
+  border: 1px solid #c9bda9; background: #fffdf8; color: #2b2622; font: 600 .9375rem/1.2 "Be Vietnam Pro", sans-serif;
+  text-decoration: none; text-align: center; cursor: pointer;
+}
+.thiep-action-chinh { border-color: #0b6136; background: #0f7d45; color: white; }
+.thiep-action-link { border-color: transparent; background: transparent; text-decoration: underline; text-underline-offset: 3px; }
+.thiep-trang-thai { min-height: 1.4em; margin: 0; color: #0b6136; font-size: .875rem; }
+@media (hover: hover) {
+  .thiep-action:hover { border-color: #173b76; background: #f3dc8e; color: #2b2622; }
+  .thiep-action-chinh:hover { border-color: #084728; background: #0b6136; color: white; }
+}
+@media (max-width: 560px) {
+  .thiep-anh { padding-inline: 12px; }
+  .thiep-chi-tiet { grid-template-columns: 1fr; }
+  .thiep-ngay-dau { flex-direction: row; justify-content: flex-start; gap: 10px; padding: 12px 18px; text-align: left; }
+  .thiep-ngay-so { font-size: 1.8rem; }
+  .thiep-ngay-nhan { margin-right: auto; }
+  .thiep-ngay-nam { max-width: 110px; text-align: right; }
+  .thiep-hanh-dong > * { flex: 1 1 130px; }
+}
+.thuong-anh { display: block; width: 100%; max-width: 480px; height: auto; margin-bottom: 16px; }
+
+/* Thông báo xong một năm: bật lên dưới thanh trên cùng rồi tự tắt, không đè chữ trang sổ */
+.loa { position: fixed; left: 50%; top: calc(88px + env(safe-area-inset-top)); z-index: 3; margin: 0; padding: 10px 22px; transform: translateX(-50%) rotate(-2deg); background: #ffd76a; color: #2b2622; font: 400 clamp(1.25rem, 5vw, 1.75rem)/1.2 "Be Vietnam Pro", sans-serif; text-align: center; box-shadow: 0 6px 0 #2b2622; pointer-events: none; width: max-content; max-width: calc(100% - 32px); }
+.loa.tren-thiep { top: calc(42px + env(safe-area-inset-top)); font-size: clamp(1rem, 3vw, 1.25rem); }
+.loa.bat { animation: loa-bat 2.6s ease-out both; }
+@keyframes loa-bat {
+  0% { opacity: 0; transform: translateX(-50%) scale(.6) rotate(-4deg); }
+  8% { opacity: 1; transform: translateX(-50%) scale(1.08) rotate(-2deg); }
+  16%, 85% { opacity: 1; transform: translateX(-50%) scale(1) rotate(-2deg); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-12px) rotate(-2deg); }
+}
+@media (prefers-reduced-motion: reduce) { .loa.bat { animation: none; } }
+
+/* Trò chơi nhỏ chặn trước trang sổ */
+.choi { width: min(100% - 24px, 460px); max-height: calc(100% - 24px); margin: auto; padding: 20px 20px 12px; border: 0; background: #fbf8f0; color: #2b2622; box-shadow: 0 10px 0 #2b2622; overflow-y: auto; overscroll-behavior: contain; }
+.choi::backdrop { background: rgb(20 16 14 / .72); }
+.choi-ten { margin: 0 0 6px; font: 400 clamp(1.75rem, 7vw, 2.25rem)/1.1 "Be Vietnam Pro", sans-serif; }
+.choi-dan { margin: 0 0 12px; }
+.choi-than { display: grid; gap: 10px; justify-items: stretch; }
+.choi-dem { margin: 0; font-weight: 600; }
+.choi-hoi { margin: 4px 0 0; font-size: 1.25rem; font-weight: 600; }
+.choi-ds { display: grid; gap: 8px; }
+.choi-chon { min-height: 48px; padding: 10px 14px; border: 2px solid #2b2622; background: #fff; color: #2b2622; font: 600 1rem/1.3 "Be Vietnam Pro", sans-serif; text-align: left; cursor: pointer; }
+.choi-chon:hover:not(:disabled) { background: #ffefc2; }
+.choi-chon.dung { background: #cfe9d6; border-color: #0f7d45; }
+.choi-chon.sai { background: #f6d3cf; border-color: #b4231c; }
+.choi-dung, .choi-sai { margin: 0; padding: 8px 12px; font-weight: 600; }
+.choi-dung { background: #cfe9d6; }
+.choi-sai { background: #f6d3cf; }
+.choi-thang { margin: 8px 0; font: 400 1.5rem/1.2 "Be Vietnam Pro", sans-serif; color: #0f7d45; }
+.choi .nut { justify-self: start; }
+.choi-bo { display: inline-flex; margin-top: 8px; padding: 0; border: 0; background: none; color: #5f5652; text-shadow: none; font: 500 1rem "Be Vietnam Pro", sans-serif; cursor: pointer; }
+.choi-meo { margin: 0; font-size: .9375rem; color: #5f5652; }
+.vali { justify-self: center; border: 6px solid #6b4a32; border-radius: 6px; touch-action: none; }
+.choi-phims { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.choi .choi-phim { justify-self: stretch; min-width: 0; min-height: 52px; padding: 0; border: 2px solid #2b2622; background: #fff; color: #2b2622; font-size: 1.5rem; box-shadow: 0 4px 0 #2b2622; }
+.choi-phim:active { transform: translateY(3px); box-shadow: 0 1px 0 #2b2622; }
+.phong { display: grid; justify-items: center; gap: 12px; padding: 28px 12px; background: #3a3020; transition: background .25s; }
+.phong.toi { background: #0d0b0a; }
+.den { width: 120px; height: 120px; border: 0; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #fff6c8, #ffd76a 55%, #e5a12b); box-shadow: 0 0 60px 20px rgb(255 215 106 / .55); cursor: pointer; transition: box-shadow .2s, background .2s; }
+.phong.toi .den { background: radial-gradient(circle at 50% 40%, #4a4436, #2a261e); box-shadow: none; animation: den-run .4s ease-in-out infinite alternate; }
+@keyframes den-run { to { transform: scale(1.06); } }
+.den-noi { margin: 0; min-height: 3em; color: #fbf8f0; font-weight: 600; text-align: center; }
+.thanh-diem { height: 14px; background: #e3dcd2; }
+.thanh-diem span { display: block; height: 100%; background: #0f7d45; transition: width .5s; }
+@media (prefers-reduced-motion: reduce) { .phong.toi .den { animation: none; } }
+/* Thẻ chương: giấy vở, chữ tay, nối các năm */
+.chuong { background: #fbf8f0 repeating-linear-gradient(transparent 0 31px, rgb(60 100 170 / .18) 31px 32px); }
+.chuong-cau { margin: 0 0 12px; font: 700 1.375rem/1.45 "Be Vietnam Pro", cursive; color: #1b3f8b; }
+.chuong .nut { margin-top: 8px; }
+
+/* Loá màu giấy lúc nhảy vào / ra khỏi sổ */
+.loe { position: fixed; inset: 0; z-index: 4; background: #fbf8f0; opacity: 0; pointer-events: none; transition: opacity .35s ease-in-out; }
+.loe.bat { opacity: 1; }
+.book-map-layer{position:fixed;inset:0;z-index:10;background:#f0f0e9;color:#263b37}
+.book-map-layer iframe{width:100%;height:100%;border:0;display:block;visibility:hidden}
+.book-map-layer.ready iframe{visibility:visible}
+.book-map-loading{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;background:#f0f0e9;color:#263b37}
+.book-map-loading p{font:400 clamp(1.4rem,4vw,2rem)/1.25 "Be Vietnam Pro", system-ui, sans-serif}
+.book-map-loading button{min-height:44px;padding:10px 16px;border:0;background:#315e4d;color:white;font:600 1rem "Be Vietnam Pro",sans-serif;cursor:pointer}
+@media (prefers-reduced-motion: reduce) { .loe { transition: none; } }
+/* Thẻ đọc trang kỷ niệm vừa nhặt */
+.doc-nhan { margin: 0 0 4px; color: #0f7d45; font-weight: 600; font-size: .9375rem; }
+.doc-than { margin: 0 0 12px; font-size: 1.0625rem; line-height: 1.6; }
+/* Mũi tên chỉ về trang gần nhất khi trang nằm ngoài màn hình */
+.huong { position: fixed; left: 0; top: 0; z-index: 2; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: #ffd76a; color: #2b2622; font-size: 24px; box-shadow: 0 3px 0 #2b2622; pointer-events: none; }
+.trong-so .duoi .lien { color: #2b2622; text-shadow: none; }
+.trong-so .loa { top: calc(150px + env(safe-area-inset-top)); }
+@media (max-width: 600px) {
+  .loa.tren-thiep { top: auto; bottom: calc(142px + env(safe-area-inset-bottom)); padding: 8px 14px; font-size: 1rem; }
+}
+/* Phím 4 hướng trên điện thoại, nằm trên thanh nút dưới */
+.phim { position: fixed; left: var(--le); bottom: calc(150px + env(safe-area-inset-bottom)); z-index: 2; display: grid; grid-template: repeat(3, 52px) / repeat(3, 52px); gap: 2px; touch-action: none; user-select: none; -webkit-user-select: none; }
+.phim button { border: 2px solid #2b2622; background: rgb(251 248 240 / .9); color: #2b2622; font-size: 20px; box-shadow: 0 3px 0 #2b2622; touch-action: none; -webkit-touch-callout: none; }
+.phim button:active { transform: translateY(2px); box-shadow: 0 1px 0 #2b2622; }
+.phim [data-huong="up"] { grid-area: 1 / 2; }
+.phim [data-huong="left"] { grid-area: 2 / 1; }
+.phim [data-huong="right"] { grid-area: 2 / 3; }
+.phim [data-huong="down"] { grid-area: 3 / 2; }
+
+/* Hình chibi Nhơn (public/nv/): trang trí, không chặn bấm */
+.thu-nv { position: absolute; right: -18px; top: clamp(-150px, -10vw, -104px); width: clamp(140px, 14vw, 200px); height: auto; transform-origin: 50% 100%; transform: rotate(5deg); pointer-events: none; filter: drop-shadow(0 6px 6px rgb(0 0 0 / .35)); animation: nv-chao 2.4s ease-in-out infinite; }
+/* ngồi nhún nhẹ trên mép giấy như đang vẫy chào */
+@keyframes nv-chao { 0%, 100% { transform: rotate(5deg) translateY(0); } 50% { transform: rotate(2deg) translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .thu-nv { animation: none; } }
+.chuong-nv { display: block; width: 150px; height: auto; margin: -8px auto 4px; }
+.luu-but-nv { display: block; width: min(240px, 60%); height: auto; margin-top: 16px; }
+/* Hình minh hoạ trên thẻ đọc trang và thẻ chương */
+.doc-anh { display: block; width: 100%; max-height: 42vh; object-fit: contain; margin: 0 0 12px; border: 4px solid #fff; box-shadow: 0 3px 10px rgb(0 0 0 / .18); background: #fff; }
+
+/* Màn điện thoại thấp: giữ trọn lời nhắn, chibi và hai lối đi trong một khung. */
+@media (max-height: 560px) {
+  .mo { gap: 8px; padding-inline: var(--le); padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+  .thu-nho { margin-bottom: 0; padding: 18px 18px 12px 36px; }
+  .thu-gui { margin-bottom: 2px; font-size: 1.5rem; }
+  .thu-than { font-size: 1rem; line-height: 24px; }
+  .thu-ky { margin-top: 2px; font-size: 1.5rem; }
+  .mo > .nut { min-height: 52px; }
+}
+@media (orientation: portrait) and (max-height: 640px) {
+  .dem:not(:empty) { position: absolute; top: 42px; right: auto; left: 16px; }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  .mo { gap: 6px; }
+  .thu-nho { padding: 12px 18px 8px 36px; }
+  .thu-gui { margin-bottom: 0; }
+  .thu-than { line-height: 22px; }
+  .thu-ky { margin-top: 0; }
+  .thu-nv { display: none; }
+}
+@media (max-width: 360px) and (max-height: 560px) {
+  .thu-nv { top: -74px; right: -12px; width: 112px; }
+}
+@media (orientation: portrait) and (max-height: 500px) {
+  .mo { gap: 6px; padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+  .thu-nv, .dem:not(:empty) { display: none; }
+  .thu-nho { padding: 14px 16px 8px 34px; }
+  .thu-gui, .thu-ky { font-size: 1.5rem; }
+  .thu-than { line-height: 21px; }
+  .mo > .nut { min-height: 48px; }
+}
+
+.invite-welcome{width:min(100%,640px);padding:8px 0 6px;color:#344a3d;text-align:center}
+.invite-welcome p{margin:0 0 9px;font:500 clamp(21px,4vw,28px)/1.25 "Be Vietnam Pro", system-ui, sans-serif}
+.invite-welcome span{font-size:13px;line-height:1.7}
+@media(max-width:600px){
+ .invite-welcome{padding-top:8px}.invite-welcome span{font-size:12px}
+}
+}

@@ -1,0 +1,72 @@
+/* Hộp thoại mở ra và đóng lại đều có đà. Trước đây chỉ có @keyframes lúc mở, còn đóng thì biến mất
+   ngay lập tức — mở mềm mà đóng cụp nhìn còn chướng hơn là không có hiệu ứng nào.
+   Dùng transition + @starting-style + allow-discrete nên một luật lo cả hai chiều, không cần JS.
+   Trình duyệt cũ không hiểu allow-discrete thì bỏ qua êm, hộp thoại vẫn mở và đóng bình thường. */
+.choi, .closing-letter, .quality-gate, .ceremony-result, .story-invite {
+  opacity: 0;
+  translate: 0 12px;
+  transition:
+    opacity 240ms var(--ui-ease),
+    translate 240ms var(--ui-ease),
+    overlay 240ms var(--ui-ease) allow-discrete,
+    display 240ms var(--ui-ease) allow-discrete;
+}
+.choi[open], .closing-letter[open], .quality-gate[open], .ceremony-result[open], .story-invite[open] {
+  opacity: 1;
+  translate: 0 0;
+}
+@starting-style {
+  .choi[open], .closing-letter[open], .quality-gate[open], .ceremony-result[open], .story-invite[open] {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+/* allow-discrete giữ hộp thoại và nền mờ được vẽ thêm 240ms sau close(). Không tắt hit-test thì
+   trong quãng đó cú chạm đầu tiên lên cảnh rơi vào bóng ma của hộp vừa đóng và mất. */
+.choi:not([open]), .closing-letter:not([open]), .quality-gate:not([open]),
+.ceremony-result:not([open]), .story-invite:not([open]) { pointer-events: none; }
+
+/* Nền mờ đi cùng nhịp với hộp thoại, không bật tắt đột ngột. Màu nền thật do từng hộp tự đặt;
+   ở đây chỉ lo phần đi vào và đi ra. */
+.choi::backdrop, .closing-letter::backdrop, .quality-gate::backdrop,
+.ceremony-result::backdrop, .story-invite::backdrop {
+  opacity: 0;
+  transition:
+    opacity 240ms var(--ui-ease),
+    overlay 240ms var(--ui-ease) allow-discrete,
+    display 240ms var(--ui-ease) allow-discrete;
+}
+.choi[open]::backdrop, .closing-letter[open]::backdrop, .quality-gate[open]::backdrop,
+.ceremony-result[open]::backdrop, .story-invite[open]::backdrop { opacity: 1; }
+@starting-style {
+  .choi[open]::backdrop, .closing-letter[open]::backdrop, .quality-gate[open]::backdrop,
+  .ceremony-result[open]::backdrop, .story-invite[open]::backdrop { opacity: 0; }
+}
+
+/* Trên điện thoại các hộp lớn trượt lên từ cạnh dưới, nên quãng trượt dài hơn một chút. */
+@media (max-width: 760px) {
+  .memory-page, .closing-letter { translate: 0 26px; }
+  @starting-style { .memory-page[open], .closing-letter[open] { translate: 0 26px; } }
+}
+@media (max-width: 560px) {
+  .quality-gate { translate: 0 26px; }
+  @starting-style { .quality-gate[open] { translate: 0 26px; } }
+}
+
+/* Nút bấm trong các hộp này nảy nhẹ khi chạm, cho biết máy đã nhận lệnh. */
+.choi .nut, .closing-go, .quality-go, .quality-card, .choi-chon {
+  transition: transform 140ms var(--ui-ease), background-color 160ms, border-color 160ms, box-shadow 160ms;
+}
+.choi .nut:active:not(:disabled), .closing-go:active, .quality-go:active, .choi-chon:active:not(:disabled) {
+  transform: scale(.975);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .choi, .closing-letter, .quality-gate, .ceremony-result, .story-invite,
+  .choi::backdrop, .closing-letter::backdrop, .quality-gate::backdrop,
+  .ceremony-result::backdrop, .story-invite::backdrop,
+  .choi .nut, .closing-go, .quality-go, .quality-card, .choi-chon { transition: none; }
+  .choi, .closing-letter, .quality-gate, .ceremony-result, .story-invite { opacity: 1; translate: none; }
+  .choi .nut:active:not(:disabled), .closing-go:active, .quality-go:active, .choi-chon:active:not(:disabled) { transform: none; }
+}

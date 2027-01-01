@@ -1,0 +1,208 @@
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overscroll-behavior-y: none; }
+
+body {
+  margin: 0;
+  background: var(--giay);
+  color: var(--muc);
+  font: var(--c-than);
+  font-synthesis: none;
+}
+
+#app { min-height: 100vh; min-height: 100dvh; background: var(--bia); }
+
+h1, h2, h3, p, figure, fieldset, legend { margin: 0; padding: 0; }
+fieldset { border: 0; min-width: 0; }
+img { display: block; max-width: 100%; }
+h1:focus, [tabindex="-1"]:focus { outline: none; }
+
+.px { image-rendering: pixelated; }
+
+.khong-js { padding: var(--le); color: var(--nhan); }
+
+.tieu-de, .tieu-trang { text-wrap: balance; }
+.tieu-de { font: var(--t-38); }
+.tieu-de.dai { font-size: 2rem; }
+.tieu-trang { font: var(--t-30); }
+.tieu-24 { font: var(--t-24); }
+.chu-thich { font: var(--c-nho); color: var(--muc-2); }
+.chu-doc { max-width: 34em; font: var(--c-doc); }
+.loi { font: var(--c-nho); color: var(--dau); }
+
+:focus-visible { outline: 3px solid var(--muc); outline-offset: 2px; }
+
+/* Nút */
+.nut {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  margin-bottom: 4px;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 0;
+  background: var(--dau);
+  color: var(--nhan);
+  box-shadow: 0 4px 0 var(--dau-dam);
+  font: var(--c-nhan);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.nut-44 { min-height: 44px; padding: 8px 24px; }
+.nut-phu { background: var(--giay-2); color: var(--muc); box-shadow: 0 4px 0 var(--muc-2); }
+
+@media (hover: hover) {
+  .nut:hover { background: var(--dau-dam); }
+  .nut-phu:hover { background: var(--keo); }
+  .lien-ket:hover { color: var(--dau); }
+  .bia .lien-ket:hover { color: var(--keo); }
+}
+
+.nut:active { transform: translateY(4px); box-shadow: none; }
+.nut:disabled { background: var(--giay-2); color: var(--muc-2); box-shadow: none; transform: none; cursor: not-allowed; }
+.nut[aria-busy="true"] { cursor: progress; }
+.nut[aria-busy="true"]:active { transform: none; box-shadow: 0 4px 0 var(--dau-dam); }
+.nut-phu[aria-busy="true"]:active { box-shadow: 0 4px 0 var(--muc-2); }
+
+.lien-ket {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muc);
+  font: var(--c-nhan);
+  text-decoration: underline 2px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.lien-ket:active { color: var(--dau); }
+
+/* Ô nhập */
+.nhan-o { display: block; font: var(--c-nhan); }
+
+.o-nhap, .o-luu-but {
+  display: block;
+  width: 100%;
+  border: 3px solid var(--giay-2);
+  border-radius: 0;
+  background-color: var(--nhan);
+  color: var(--muc);
+}
+.o-nhap { padding: 8px 12px; font: var(--c-than); min-height: 48px; }
+.o-nhap:focus, .o-luu-but:focus { outline: 0; border-color: var(--muc); }
+[aria-invalid="true"].o-luu-but { border-color: var(--dau); }
+fieldset:disabled .o-nhap, fieldset:disabled .o-luu-but, fieldset:disabled .o-chon { background-color: var(--giay-2); }
+
+/* dòng 28px trùng dòng kẻ của giay-ke.png, kẻ cuộn theo chữ */
+.o-luu-but {
+  height: calc(28px * 6 + 6px);
+  padding: 0 12px 0 16px;
+  background-image: url('/art/giay-ke.png');
+  background-repeat: repeat-y;
+  background-position: -24px -4px;
+  background-attachment: local;
+  font: 700 1.375rem/28px var(--viet);
+  resize: vertical;
+}
+
+.o-chon {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 8px 12px;
+  background: var(--nhan);
+  font: var(--c-than);
+  cursor: pointer;
+}
+.o-chon:has(:checked) { background: var(--giay-2); }
+.o-chon input {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  border: 2px solid var(--muc);
+  border-radius: 0;
+  background: var(--nhan) center / 20px no-repeat;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.o-chon input:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 11l5 5L17 4' fill='none' stroke='%231B2F6B' stroke-width='3'/%3E%3C/svg%3E");
+}
+.o-chon input[aria-invalid="true"] { border-color: var(--dau); }
+
+.dem { display: flex; align-items: center; gap: 8px; }
+.dem-nut { width: 48px; min-height: 48px; padding: 0; }
+.dem-so { min-width: 48px; font: var(--c-ngay); text-align: center; }
+
+/* Ô bẫy bot, không dùng display:none vì bot hay bỏ qua ô đó */
+.o-bay { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Trang giấy */
+.trang-nen { min-height: 100vh; min-height: 100dvh; background: var(--bia); }
+
+.cot-giay, .trang-so {
+  background-color: var(--giay);
+  background-image: url('/art/giay-ke.png');
+  background-repeat: repeat-y;
+  background-position: -24px 0;
+}
+
+.cot-giay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  max-width: var(--cot);
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding: calc(var(--le) + env(safe-area-inset-top)) var(--le-phai) calc(32px + env(safe-area-inset-bottom)) var(--le-trai);
+}
+.cot-giay > * { width: 100%; max-width: var(--noi-dung); }
+
+/* Ảnh dán, băng keo */
+.anh-dan { position: relative; }
+.anh-dan { aspect-ratio: 4 / 3; background: var(--giay-2); transform: rotate(-1deg); }
+.anh-dan > img:first-child { width: 100%; height: 100%; object-fit: cover; }
+.anh-dan::before, .anh-dan::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: -8px;
+  width: 72px;
+  height: 24px;
+  background: url('/art/keo.png') center / 100% 100%;
+  image-rendering: pixelated;
+}
+.anh-dan::before { left: 16px; transform: rotate(-2deg); }
+.anh-dan::after { right: 16px; transform: rotate(2deg); }
+.vat-goc { position: absolute; right: -4px; bottom: -8px; }
+.vat-to { display: flex; justify-content: center; padding-block: 8px; }
+/* Màn thấp như 320x520: thu nhỏ đồ vật để chữ trang sổ khỏi phải cuộn nhiều. */
+@media (max-height: 560px) { .trang-so .vat-to img { width: 64px; height: 64px; } }
+
+.canh { position: relative; height: 268px; height: min(268px, 42dvh); overflow: hidden; }
+.canh img { position: absolute; top: 50%; left: 50%; width: 390px; height: 300px; max-width: none; transform: translate(-50%, -50%); }
+
+.dau {
+  display: grid;
+  place-items: center;
+  width: 5.2em; /* 104px ở mốc 20px, to theo chữ để chữ dấu không tràn vòng */
+  height: 5.2em;
+  border: 5px double var(--dau);
+  border-radius: 50%;
+  color: var(--dau);
+  font: var(--c-ngay);
+  line-height: 1.1;
+  text-align: center;
+  transform: rotate(-8deg);
+}

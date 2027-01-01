@@ -1,0 +1,40 @@
+.game-hub{width:min(100%,800px);margin:48px auto 0;border:0;border-radius:var(--ui-radius-lg);background:var(--ui-paper);color:var(--ui-text);box-shadow:none;overflow:hidden}
+.game-hub-head{padding:30px 28px 24px}.game-hub-kicker,.snake-game-eyebrow,.memory-game-eyebrow,.arcade-game-eyebrow{display:none}
+.game-hub-head h2{font:700 clamp(26px,4vw,34px)/1.3 var(--font-ui);color:var(--ui-ink)}
+.game-hub-intro{font-size:15px;line-height:1.8;color:var(--ui-text)}
+.game-hub-modes{gap:8px;padding:0 28px 24px}
+.game-hub-mode{min-height:86px;gap:5px;padding:14px 16px;border:0;border-radius:var(--ui-radius);background:var(--ui-soft);color:var(--ui-ink);box-shadow:none;font-family:var(--font-ui)}
+.game-hub-mode[aria-pressed=true]{background:var(--ui-ink);color:var(--ui-paper);box-shadow:none}
+.game-hub-mode-icon{display:none}.game-hub-mode strong{font-size:15px;line-height:1.5}.game-hub-mode small{font-size:13px;opacity:1}
+.game-hub-panel{padding:28px;border:0;background:var(--ui-paper)}
+.game-hub-panel:has(.memory-game){padding:0 28px 28px}
+.memory-game,.arcade-game,.snake-game{background:var(--ui-paper);color:var(--ui-text);font-family:var(--font-ui);box-shadow:none;border:0}
+.memory-game-header,.arcade-game-header{background:var(--ui-ink);color:var(--ui-paper);border:0;padding:24px;border-radius:var(--ui-radius) var(--ui-radius) 0 0}
+.memory-game-heading h2,.arcade-game-header h2,.arcade-game-title{font:700 clamp(24px,4vw,32px)/1.3 var(--font-ui);letter-spacing:-.025em}
+.memory-game-header p,.arcade-game-header p{font-size:14px;line-height:1.7}
+.memory-game-header-mark,.arcade-game-header-mark{display:none}
+.memory-game-body{padding:20px 0 0;background:var(--ui-paper)}
+.memory-game-meta{font-size:13px;gap:12px}.memory-game-best{font-size:13px;letter-spacing:0}.memory-game-hint{font-size:13px;line-height:1.7}
+.memory-game-console,.snake-game-console,.arcade-game-console{border:0;box-shadow:none;border-radius:var(--ui-radius);padding:20px;background:var(--ui-ink)}
+.memory-game-stat,.snake-game-stat,.arcade-game-stat{border:0;border-radius:4px;background:var(--ui-hover);padding:10px;color:var(--ui-paper);min-height:74px}
+.memory-game-stat>span,.snake-game-stat>span,.arcade-game-stat>span{font:600 11px/1.6 var(--font-ui);letter-spacing:0;text-transform:none}
+.memory-game-stat-value,.snake-game-value,.arcade-game-stat-value{font:700 clamp(21px,4vw,30px)/1.5 var(--font-ui);color:var(--ui-paper)}
+.memory-game-stat:first-child .memory-game-stat-value,.snake-game-stat:first-child .snake-game-value{color:var(--ui-accent)}
+.memory-game-control,.memory-game-replay,.snake-game-control,.snake-game-direction,.arcade-game-control{border:0!important;border-radius:var(--ui-radius);background:var(--ui-accent);color:var(--ui-ink);box-shadow:none;font:600 14px/1.5 var(--font-ui);min-height:46px}
+.memory-game-replay{background:var(--ui-hover);color:var(--ui-paper)}
+.memory-game-face{border-radius:var(--ui-radius);box-shadow:none!important}
+.memory-game-face-back{background:var(--ui-hover);border:1px solid #6885a5;color:var(--ui-accent)}
+.memory-game-face-front{border:0}.memory-game-card.is-matched .memory-game-face-front{box-shadow:inset 0 0 0 2px var(--ui-good)!important}
+.memory-game-card-emblem{font:700 clamp(30px,6vw,46px)/1.4 var(--font-ui);transform:none}
+.memory-game-symbol-name{font-size:12px;line-height:1.5}.memory-game-glyph{font-family:var(--font-ui)}
+.memory-game-status,.snake-game-message{font-size:14px;line-height:1.7;color:var(--ui-paper)}
+.memory-game-progress-piece.is-filled{background:var(--ui-accent)}
+.snake-game-heading h2{font:700 clamp(24px,4vw,32px)/1.3 var(--font-ui);color:var(--ui-ink);letter-spacing:-.025em}
+.snake-game-badge{border:0;background:var(--ui-soft);color:var(--ui-ink);border-radius:4px;letter-spacing:0;font-size:12px}
+.snake-game-instructions,.snake-game-footnote{font-size:14px;line-height:1.8;color:var(--ui-text)}
+.snake-game-board{border:0;box-shadow:none;border-radius:4px;overflow:hidden}.snake-game-overlay-title{font:700 26px/1.5 var(--font-ui);color:var(--ui-accent);letter-spacing:0}
+.snake-game-overlay-text{font:400 14px/1.7 var(--font-ui)}
+.snake-game-direction{font-size:22px}.snake-game-direction:active,.snake-game-control:active{transform:scale(.97)}
+.arcade-game-summary{border:0;box-shadow:none;font-family:var(--font-ui)}
+@media(hover:hover){.game-hub-mode:hover:not([aria-pressed=true]){background:var(--ui-accent-soft)}.memory-game-control:hover,.snake-game-control:hover,.snake-game-direction:hover{background:var(--ui-paper)}}
+@media(max-width:760px){.game-hub-head{padding:24px 20px 20px}.game-hub-modes{padding:0 20px 20px;gap:6px}.game-hub-mode{padding:11px 10px;min-height:80px}.game-hub-mode strong{font-size:13px}.game-hub-mode small{font-size:12px}.game-hub-panel{padding:20px}.game-hub-panel:has(.memory-game){padding:0 20px 20px}.memory-game-console,.snake-game-console,.arcade-game-console{padding:12px}.memory-game-symbol-name{font-size:10px}.memory-game-status{font-size:12px}}
